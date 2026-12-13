@@ -5,7 +5,7 @@ export const appConfig = {
   adminPassword: process.env.ADMIN_PASSWORD || "admin123",
 
   geminiApiKey: process.env.GEMINI_API_KEY || "",
-  geminiModel: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+  geminiModel: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
 
   vietqr: {
     bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || "MB",

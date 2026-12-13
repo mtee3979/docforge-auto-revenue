@@ -22,7 +22,7 @@ function slugify(text) {
 
 async function generateWithGemini(candidate, liveSignals) {
   const apiKey = process.env.GEMINI_API_KEY || "";
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   if (!apiKey) return null;
 
   const prompt = `Write an original, practical, zero-fluff SEO guide in ${
