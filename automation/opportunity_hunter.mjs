@@ -13,7 +13,12 @@ const ROOT = process.cwd();
 const OPP_FILE = path.join(ROOT, "data", "opportunities.json");
 const SPC_FILE = path.join(ROOT, "data", "machine4-spc.json");
 
-const { evaluateCandidateSixSigma, computeSpcSummary } = await import(
+const {
+  evaluateCandidateSixSigma,
+  computeSpcSummary,
+  BLOCKED_REPO_PATTERNS,
+  isSafeOpportunityUrl,
+} = await import(
   pathToFileURL(path.join(ROOT, "src", "lib", "sixsigma-hunter.ts")).href
 );
 
@@ -71,7 +76,7 @@ function stripHtml(html) {
 }
 
 // ============================================================================
-// TRACK A: OFFICIAL GITHUB SEARCH API FOR REAL CASH BOUNTIES (Algora / Bounty)
+// TRACK A: OFFICIAL GITHUB SEARCH API FOR REAL CASH BOUNTIES (Opire / Verified)
 // ============================================================================
 async function scanGitHubBounties() {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
@@ -81,50 +86,68 @@ async function scanGitHubBounties() {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
 
+  // Enforce 45-day creation window directly in GitHub Search (prevents 2023 zombie bumps)
+  const cutoffIso = new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
   const queries = [
-    'is:issue is:open no:assignee label:"💎 Bounty"',
-    'is:issue is:open no:assignee label:bounty',
-    'is:issue is:open no:assignee "algora.io" "$" in:body',
+    `is:issue is:open no:assignee created:>=${cutoffIso} comments:<15 "opire.dev" in:body`,
+    `is:issue is:open no:assignee created:>=${cutoffIso} comments:<15 label:"💎 Bounty"`,
+    `is:issue is:open no:assignee created:>=${cutoffIso} comments:<15 label:bounty "$" in:body`,
   ];
 
   const rawMap = new Map();
-  const repoStarCache = new Map();
+  const repoInfoCache = new Map();
 
   for (const q of queries) {
-    const url = `https://api.github.com/search/issues?q=${encodeURIComponent(q)}&sort=updated&order=desc&per_page=15`;
+    const url = `https://api.github.com/search/issues?q=${encodeURIComponent(q)}&sort=created&order=desc&per_page=15`;
     const data = await fetchJsonSafe(url, headers);
     const items = Array.isArray(data?.items) ? data.items : [];
     for (const item of items) {
       if (!item?.html_url || item.pull_request) continue;
       if (rawMap.has(item.html_url)) continue;
 
-      let repoStars = 25;
-      if (item.repository_url && repoStarCache.size < 18) {
-        if (repoStarCache.has(item.repository_url)) {
-          repoStars = repoStarCache.get(item.repository_url);
+      let repoMeta = { stars: 25, openIssues: 0, archived: false, lastPushDaysAgo: 0 };
+      if (item.repository_url && repoInfoCache.size < 20) {
+        if (repoInfoCache.has(item.repository_url)) {
+          repoMeta = repoInfoCache.get(item.repository_url);
         } else {
           const repoInfo = await fetchJsonSafe(item.repository_url, headers, 5000);
           if (repoInfo && typeof repoInfo.stargazers_count === "number") {
-            repoStars = repoInfo.archived ? 0 : repoInfo.stargazers_count;
-            repoStarCache.set(item.repository_url, repoStars);
+            const pushedMs = Date.parse(repoInfo.pushed_at || "");
+            const lastPushDaysAgo = Number.isFinite(pushedMs)
+              ? Math.max(0, Math.round((Date.now() - pushedMs) / (1000 * 60 * 60 * 24)))
+              : 0;
+            repoMeta = {
+              stars: repoInfo.archived ? 0 : repoInfo.stargazers_count,
+              openIssues: Number(repoInfo.open_issues_count || 0),
+              archived: Boolean(repoInfo.archived),
+              lastPushDaysAgo,
+            };
+            repoInfoCache.set(item.repository_url, repoMeta);
           }
         }
       }
 
       const labels = Array.isArray(item.labels) ? item.labels.map((l) => String(l.name || "")) : [];
       const repoSlug = String(item.repository_url || "").split("/repos/")[1] || "github";
+      const bodyStr = String(item.body || "").slice(0, 3500);
+      const isEscrowVerified = /opire\.dev|app\.opire\.dev/i.test(bodyStr);
 
       rawMap.set(item.html_url, {
         id: stableId(item.html_url),
         track: "BOUNTY",
-        source: `GitHub Bounty (${repoSlug})`,
+        source: isEscrowVerified ? `Opire Escrow (${repoSlug})` : `GitHub Bounty (${repoSlug})`,
         title: String(item.title || "").slice(0, 220),
-        body: String(item.body || "").slice(0, 3500),
+        body: bodyStr,
         url: item.html_url,
-        publishedAt: item.updated_at || item.created_at || new Date().toISOString(),
-        repoStars,
+        // CRITICAL 6σ FIX: Always use created_at (never updated_at) so bot comments cannot revive 2023 zombies
+        publishedAt: item.created_at || new Date().toISOString(),
+        repoStars: repoMeta.stars,
+        repoOpenIssues: repoMeta.openIssues,
+        repoLastPushDaysAgo: repoMeta.lastPushDaysAgo,
+        isEscrowVerified,
         commentCount: Number(item.comments || 0),
-        isOpen: item.state === "open",
+        isOpen: item.state === "open" && !repoMeta.archived,
         isLocked: Boolean(item.locked),
         isAssigned: Boolean(item.assignee || (Array.isArray(item.assignees) && item.assignees.length > 0)),
         labels,
@@ -132,7 +155,28 @@ async function scanGitHubBounties() {
     }
   }
 
-  return Array.from(rawMap.values());
+  // Secondary check: verify open competing PR count on up to 8 promising GitHub issues
+  const candidates = Array.from(rawMap.values());
+  let prChecks = 0;
+  for (const c of candidates) {
+    if (prChecks >= 8) break;
+    const preEval = evaluateCandidateSixSigma(c);
+    if (!preEval.passed) continue;
+    const m = c.url.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/issues\/(\d+)/i);
+    if (!m) continue;
+    prChecks++;
+    const prQuery = `is:pr is:open repo:${m[1]} ${m[2]}`;
+    const prData = await fetchJsonSafe(
+      `https://api.github.com/search/issues?q=${encodeURIComponent(prQuery)}&per_page=5`,
+      headers,
+      5000
+    );
+    if (prData && typeof prData.total_count === "number") {
+      c.linkedPrCount = prData.total_count;
+    }
+  }
+
+  return candidates;
 }
 
 // ============================================================================
@@ -336,9 +380,25 @@ export async function runSixSigmaOpportunityHunt() {
   const runId = `6S-${Date.now().toString(36).toUpperCase()}`;
   console.log(`[Machine 4 — Six Sigma Hunter] Starting ${runId}...`);
 
-  const existing = fs.existsSync(OPP_FILE)
+  const rawExisting = fs.existsSync(OPP_FILE)
     ? JSON.parse(fs.readFileSync(OPP_FILE, "utf8").replace(/^\uFEFF/, ""))
     : [];
+
+  // 6σ Re-Audit Purge Pass: evict stale/trap QUALIFIED entries while preserving active SUBMITTED/IN_PROGRESS/WON work
+  const preservedStatuses = new Set(["SUBMITTED", "IN_PROGRESS", "WON"]);
+  const existing = rawExisting.filter((item) => {
+    if (preservedStatuses.has(item.status)) return true;
+    if (!isSafeOpportunityUrl(item.url)) return false;
+    if (BLOCKED_REPO_PATTERNS.some((rx) => rx.test(String(item.url || "")))) return false;
+    if (/remotive\.com\/remote-jobs\/writing\//i.test(String(item.url || ""))) return false;
+    if (/\bcopywriter\b/i.test(String(item.title || ""))) return false;
+    const ageDays = Number.isFinite(Date.parse(item.publishedAt))
+      ? (Date.now() - Date.parse(item.publishedAt)) / (1000 * 60 * 60 * 24)
+      : 999;
+    const maxAge = item.track === "BOUNTY" ? 45 : 14;
+    if (ageDays > maxAge) return false;
+    return true;
+  });
   const existingById = new Map(existing.map((o) => [o.id, o]));
 
   const [bounties, gigs] = await Promise.all([scanGitHubBounties(), scanFreelanceGigs()]);

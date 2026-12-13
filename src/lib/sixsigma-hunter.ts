@@ -10,6 +10,9 @@ export type OpportunityTier = "GOLD" | "SILVER" | "REJECTED";
 export type DefectCode =
   | "DEFECT_URL_UNSAFE"
   | "DEFECT_SCAM_OR_UNPAID"
+  | "DEFECT_NON_CASH_REWARD"
+  | "DEFECT_BOT_SPAM_TRAP"
+  | "DEFECT_OVERSUBSCRIBED"
   | "DEFECT_FOR_HIRE_SELF_PROMO"
   | "DEFECT_FULLTIME_NON_FREELANCE"
   | "DEFECT_ASSIGNED_OR_CLOSED"
@@ -25,9 +28,14 @@ export interface RawOpportunityCandidate {
   title: string;
   body: string;
   url: string;
-  publishedAt: string; // ISO date string
+  publishedAt: string; // ISO date string (must be created_at, never updated_at)
   rewardUsdHint?: number;
   repoStars?: number;
+  repoOpenIssues?: number;
+  repoOpenPrs?: number;
+  linkedPrCount?: number;
+  repoLastPushDaysAgo?: number;
+  isEscrowVerified?: boolean;
   commentCount?: number;
   isOpen?: boolean;
   isLocked?: boolean;
@@ -95,6 +103,11 @@ export interface SixSigmaSpcRecord {
 const ALLOWED_HOSTS = new Set([
   "github.com",
   "www.github.com",
+  "opire.dev",
+  "app.opire.dev",
+  "earn.superteam.fun",
+  "superteam.fun",
+  "task-bounty.com",
   "algora.io",
   "console.algora.io",
   "polar.sh",
@@ -107,6 +120,24 @@ const ALLOWED_HOSTS = new Set([
   "jobicy.com",
   "remotive.com",
 ]);
+
+// Known AI-bot spam farms, benchmark traps, and testnet demo repos (verified 2026-12-13)
+export const BLOCKED_REPO_PATTERNS: RegExp[] = [
+  /github\.com\/claude-builders-bounty\//i,
+  /github\.com\/SecureBananaLabs\/bug-bounty/i,
+  /github\.com\/bshelby88\/raen-bounties/i,
+  /github\.com\/BrianSeong99\/journeyman/i,
+  /github\.com\/[^/]+\/bounty-plaza\b/i,
+];
+
+const PROMPT_INJECTION_OR_BOT_FARM_REGEX =
+  /(only\s+to\s+the\s+creator\s+of\s+this\s+issue|please\s+create\s+another\s+issue\s+with\s+the\s+same\s+contents|reissue\s+via\s+#\d+|star\s+https?:\/\/github\.com\/[^\s]+.*create\s+another\s+issue)/i;
+
+const NON_CASH_REWARD_PATTERNS: RegExp[] = [
+  /\bno\s+usdc(\s+payment)?\s+(is\s+)?(promised|implied|offered|provided)\b/i,
+  /\b(testnet\s+usdc|sepolia|devnet\s+tokens?|arc\s+testnet|0\.000\d+\s*usdc)\b/i,
+  /\b(30[\s-]?day\s+free.*dev\s+key|reward\s+is.*api\s+key|dev\s+key\s+only|credits?\s+only|points?\s+only|swag\s+only|merch\s+only)\b/i,
+];
 
 const SCAM_OR_UNPAID_PATTERNS: RegExp[] = [
   /\b(unpaid|no\s+pay|volunteer\s+only|for\s+exposure|revenue\s+share\s+only|rev[\s-]?share\s+only|equity\s+only|0\s*usd|\$0\b)/i,
@@ -133,7 +164,7 @@ const BLOCKED_ON_SITE_REGEX =
   /\b(on[\s-]?site\s+only|must\s+relocate|us\s+citizens?\s+only|security\s+clearance|physical\s+installation|warehouse\s+shift|forklift|driver\s+license)\b/i;
 
 const FULLTIME_CORPORATE_TITLE_REGEX =
-  /\b(staff\s+engineer|principal\s+engineer|distinguished\s+engineer|vp\s+of|vice\s+president|director\s+of|head\s+of|project\s+manager|program\s+manager|product\s+manager|account\s+executive|sales\s+manager|call\s+routing|contact\s+center|commercialization|recruiter|human\s+resources|customer\s+support|customer\s+service|call\s+center|virtual\s+assistant)\b/i;
+  /\b(staff\s+engineer|principal\s+engineer|distinguished\s+engineer|vp\s+of|vice\s+president|director\s+of|head\s+of|project\s+manager|program\s+manager|product\s+manager|account\s+executive|sales\s+manager|call\s+routing|contact\s+center|commercialization|recruiter|human\s+resources|customer\s+support|customer\s+service|call\s+center|virtual\s+assistant|copywriter|content\s+writer|ghostwriter|translator|proofreader|tutor)\b/i;
 
 export function isSafeOpportunityUrl(rawUrl: string): boolean {
   try {
@@ -243,16 +274,57 @@ export function evaluateCandidateSixSigma(
     };
   }
 
-  // POKA-YOKE GATE P2C: Reject Full-Time Corporate Salaried Roles masquerading as Freelance Gigs
+  // POKA-YOKE GATE P2D: Anti-Bot-Spam / Prompt-Injection / Benchmark-Farm Veto (6σ Gate v2)
+  const isBlockedRepo = BLOCKED_REPO_PATTERNS.some((rx) => rx.test(candidate.url));
+  const isPromptInjectionTrap = PROMPT_INJECTION_OR_BOT_FARM_REGEX.test(fullText);
+  const openPrs = typeof candidate.repoOpenPrs === "number" ? candidate.repoOpenPrs : 0;
+  const openIssues = typeof candidate.repoOpenIssues === "number" ? candidate.repoOpenIssues : 0;
+  const stars = typeof candidate.repoStars === "number" ? candidate.repoStars : 0;
+  const isSpamFloodedRepo =
+    candidate.track === "BOUNTY" &&
+    (openPrs > 50 ||
+      openIssues > 1000 && stars < 500 ||
+      (openIssues > 500 && stars < 100));
+  if (isBlockedRepo || isPromptInjectionTrap || isSpamFloodedRepo) {
+    return {
+      passed: false,
+      defectCode: "DEFECT_BOT_SPAM_TRAP",
+      defectReason: isBlockedRepo
+        ? "Repository is on the verified bot-spam / benchmark trap blocklist."
+        : isPromptInjectionTrap
+        ? "Issue body contains prompt-injection or recursive issue-spam farm instructions."
+        : `Bot-flooded repository rejected (openPrs=${openPrs}, openIssues=${openIssues}, stars=${stars}).`,
+      tier: "REJECTED",
+      ctq: emptyCtq,
+      estimatedRewardUsd: null,
+      matchedSkills: [],
+    };
+  }
+
+  // POKA-YOKE GATE P2E: Non-Cash / Testnet / Dev-Key-Only Veto (6σ Cash Gate)
+  if (candidate.track === "BOUNTY" && NON_CASH_REWARD_PATTERNS.some((rx) => rx.test(fullText))) {
+    return {
+      passed: false,
+      defectCode: "DEFECT_NON_CASH_REWARD",
+      defectReason: "Reward is non-cash (testnet tokens, dev key, points-only, or explicit no-USDC disclaimer).",
+      tier: "REJECTED",
+      ctq: emptyCtq,
+      estimatedRewardUsd: null,
+      matchedSkills: [],
+    };
+  }
+
+  // POKA-YOKE GATE P2C: Reject Full-Time Corporate Salaried Roles & Non-Tech Copywriting masquerading as Gigs
   if (candidate.track === "FREELANCE_GIG") {
     const isCorporateTitle = FULLTIME_CORPORATE_TITLE_REGEX.test(title);
+    const isNonTechWritingUrl = /remotive\.com\/remote-jobs\/writing\//i.test(candidate.url);
     const hasAnnualSalaryHint =
       typeof candidate.rewardUsdHint === "number" && candidate.rewardUsdHint > 5000;
-    if (isCorporateTitle || hasAnnualSalaryHint) {
+    if (isCorporateTitle || isNonTechWritingUrl || hasAnnualSalaryHint) {
       return {
         passed: false,
         defectCode: "DEFECT_FULLTIME_NON_FREELANCE",
-        defectReason: "Full-time corporate/managerial role or annual salary listing (not an actionable AI freelance gig).",
+        defectReason: "Full-time corporate/managerial/copywriting role or annual salary listing (not an actionable AI software gig).",
         tier: "REJECTED",
         ctq: emptyCtq,
         estimatedRewardUsd: null,
@@ -277,12 +349,27 @@ export function evaluateCandidateSixSigma(
     };
   }
 
-  // POKA-YOKE GATE P3B: Freshness Window (Bounties <= 90 days active, Gigs <= 14 days fresh)
+  // POKA-YOKE GATE P3D: Oversubscribed Competition Veto (comments > 15 or >= 2 competing PRs)
+  const rawComments = Math.max(0, Number(candidate.commentCount || 0));
+  const linkedPrs = Math.max(0, Number(candidate.linkedPrCount || 0));
+  if (candidate.track === "BOUNTY" && (rawComments > 15 || linkedPrs >= 2)) {
+    return {
+      passed: false,
+      defectCode: "DEFECT_OVERSUBSCRIBED",
+      defectReason: `Oversubscribed bounty rejected (comments=${rawComments} > 15 or competing PRs=${linkedPrs} >= 2).`,
+      tier: "REJECTED",
+      ctq: emptyCtq,
+      estimatedRewardUsd: null,
+      matchedSkills: [],
+    };
+  }
+
+  // POKA-YOKE GATE P3B: Freshness Window (Bounties <= 45 days since created_at, Gigs <= 14 days fresh)
   const publishedMs = Date.parse(candidate.publishedAt);
   const ageDays = Number.isFinite(publishedMs)
     ? Math.max(0, (nowMs - publishedMs) / (1000 * 60 * 60 * 24))
     : 999;
-  const maxAgeDays = candidate.track === "BOUNTY" ? 90 : 14;
+  const maxAgeDays = candidate.track === "BOUNTY" ? 45 : 14;
   if (ageDays > maxAgeDays) {
     return {
       passed: false,
@@ -356,15 +443,22 @@ export function evaluateCandidateSixSigma(
   // 5) Payer Credibility (0-15)
   let payerCredibility = 8;
   if (candidate.track === "BOUNTY") {
-    const stars = Math.max(0, Number(candidate.repoStars || 0));
-    payerCredibility = stars >= 500 ? 15 : stars >= 50 ? 13 : stars >= 5 ? 10 : 6;
+    const repoStars = Math.max(0, Number(candidate.repoStars || 0));
+    if (candidate.isEscrowVerified || /opire\.dev|superteam\.fun|task-bounty\.com/i.test(candidate.url)) {
+      payerCredibility = 15;
+    } else {
+      payerCredibility = repoStars >= 500 ? 15 : repoStars >= 50 ? 13 : repoStars >= 5 ? 10 : 6;
+    }
   } else {
     payerCredibility = /company|team|startup|remote|we\s+are|founded|saas/i.test(fullText) ? 13 : 9;
   }
 
   // 6) Payment & Fulfillment Fit (0-10)
   let paymentFit = 8;
-  if (candidate.track === "BOUNTY" && /algora|polar|bounty|opire|github/i.test(fullText + " " + labels.join(" "))) {
+  if (
+    candidate.track === "BOUNTY" &&
+    (candidate.isEscrowVerified || /opire|superteam|usdc|stripe|algora|polar|bounty|github/i.test(fullText + " " + labels.join(" ") + " " + candidate.url))
+  ) {
     paymentFit = 10;
   } else if (candidate.track === "FREELANCE_GIG") {
     paymentFit = /paypal|wise|stripe|invoice|usd|remote/i.test(fullText) ? 10 : 8;
