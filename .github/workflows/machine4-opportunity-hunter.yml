@@ -1,0 +1,51 @@
+name: Machine 4 — Six Sigma (6σ) Bounty & Freelance Hunter
+
+on:
+  schedule:
+    # Runs automatically every 6 hours (00:00, 06:00, 12:00, 18:00 UTC) even when your PC is OFF
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docforge-bot-commits
+  cancel-in-progress: false
+
+jobs:
+  six-sigma-opportunity-hunter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Gate 6σ Pre-Flight — Verify Poka-Yoke & CTQ Audit Suite
+        run: npm run audit:m4
+
+      - name: Run Machine 4 Six Sigma Bounty & Freelance Hunter
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+          NEXT_PUBLIC_PAYPAL_ME_URL: ${{ secrets.NEXT_PUBLIC_PAYPAL_ME_URL }}
+        run: npm run bot:hunt
+
+      - name: Commit Qualified Opportunities & Six Sigma SPC Telemetry
+        run: |
+          git config user.name "DocForge SixSigma Hunter"
+          git config user.email "hunter@docforge.local"
+          git add data/opportunities.json data/machine4-spc.json
+          if git diff --staged --quiet; then
+            echo "No new qualified opportunities in this cycle."
+          else
+            git commit -m "chore(m4-hunter): six-sigma qualified bounties, freelance gigs & SPC telemetry"
+            git pull --rebase origin main
+            git push
+          fi

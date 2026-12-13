@@ -104,6 +104,48 @@ interface DashboardData {
     tiktok30sScriptVi: string;
     ctaUrl: string;
   }>;
+  opportunities?: Array<{
+    id: string;
+    track: "BOUNTY" | "FREELANCE_GIG";
+    tier: "GOLD" | "SILVER";
+    source: string;
+    title: string;
+    url: string;
+    publishedAt: string;
+    discoveredAt: string;
+    estimatedRewardUsd: number | null;
+    rewardLabel: string;
+    matchedSkills: string[];
+    ctq: {
+      rewardClarity: number;
+      freshnessLowCompetition: number;
+      aiSolvability: number;
+      scopeClarity: number;
+      payerCredibility: number;
+      paymentFit: number;
+      total: number;
+    };
+    blueprintSummary: string;
+    proposalOrPrompt: string;
+    recommendedQuoteUsd?: number;
+    status: "QUALIFIED" | "IN_PROGRESS" | "SUBMITTED" | "WON" | "DISMISSED";
+    aiEngine: string;
+  }>;
+  machine4Spc?: Array<{
+    runId: string;
+    timestamp: string;
+    mode: string;
+    totalScanned: number;
+    bountiesScanned: number;
+    gigsScanned: number;
+    passedGold: number;
+    passedSilver: number;
+    rejectedCount: number;
+    firstPassYieldPct: number;
+    pipelineValueUsd: number;
+    defectPareto: Record<string, number>;
+    auditGateStatus: string;
+  }>;
 }
 
 export default function DashboardPage() {
@@ -113,6 +155,7 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [actionMsg, setActionMsg] = useState("");
+  const [oppFilter, setOppFilter] = useState<"ALL" | "BOUNTY" | "FREELANCE_GIG" | "GOLD">("ALL");
 
   async function loadStats(pass = password) {
     setLoading(true);
@@ -178,6 +221,21 @@ export default function DashboardPage() {
         "x-admin-password": password,
       },
       body: JSON.stringify({ id }),
+    });
+    await loadStats();
+  }
+
+  async function updateOpportunity(
+    id: string,
+    status: "QUALIFIED" | "IN_PROGRESS" | "SUBMITTED" | "WON" | "DISMISSED"
+  ) {
+    await fetch("/api/admin/opportunities", {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-password": password,
+      },
+      body: JSON.stringify({ id, status }),
     });
     await loadStats();
   }
@@ -305,6 +363,220 @@ export default function DashboardPage() {
           <p className="mt-1 text-xs text-slate-500">
             {m.pageviews} views • {m.toolRuns} tool runs • {m.subscribersCount || 0} subscribers
           </p>
+        </div>
+      </div>
+
+      {/* Machine 4: Six Sigma (6σ) Autonomous Bounty & Freelance Hunter */}
+      <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-md bg-slate-900 px-2 py-0.5 font-mono text-[11px] font-bold text-white">
+                6σ DMAIC
+              </span>
+              <h2 className="text-base font-extrabold text-slate-900">
+                Cỗ máy 4 — Săn Kèo Bounty USD &amp; Freelance Gigs (Tiêu chuẩn Six Sigma)
+              </h2>
+            </div>
+            <p className="mt-1 text-xs text-slate-500">
+              Tự quét GitHub/Algora Bounties &amp; tin thuê dịch vụ mỗi 6 giờ -&gt; Lọc 4 cổng Poka-Yoke chống kèo rác/lừa đảo/hết hạn -&gt; Chấm điểm CTQ 6 chiều (0–100) -&gt; AI soạn sẵn Phương án kỹ thuật &amp; Thư báo giá.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 text-xs">
+            {(
+              [
+                { id: "ALL", label: "Tất cả" },
+                { id: "BOUNTY", label: "Track A: Bounty USD" },
+                { id: "FREELANCE_GIG", label: "Track B: Freelance" },
+                { id: "GOLD", label: "Gold (>=80)" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setOppFilter(tab.id)}
+                className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                  oppFilter === tab.id
+                    ? "bg-slate-900 text-white"
+                    : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Six Sigma SPC Telemetry Bar */}
+        {data.machine4Spc && data.machine4Spc.length > 0 && (
+          <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-4">
+                <span>
+                  Lần quét gần nhất: <strong className="font-mono">{data.machine4Spc[0].runId}</strong>
+                </span>
+                <span>
+                  Đã quét: <strong>{data.machine4Spc[0].totalScanned}</strong> (Bounty: {data.machine4Spc[0].bountiesScanned} | Gig: {data.machine4Spc[0].gigsScanned})
+                </span>
+                <span className="text-emerald-700 font-semibold">
+                  Đạt 6σ CTQ: {data.machine4Spc[0].passedGold} Gold + {data.machine4Spc[0].passedSilver} Silver
+                </span>
+                <span className="text-rose-700 font-semibold">
+                  Poka-Yoke loại rác: {data.machine4Spc[0].rejectedCount}
+                </span>
+                <span className="text-indigo-700 font-bold">
+                  Pipeline ước tính: ${data.machine4Spc[0].pipelineValueUsd.toLocaleString("en-US")} USD
+                </span>
+              </div>
+              <span className="rounded bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-800">
+                FPY: {data.machine4Spc[0].firstPassYieldPct}%
+              </span>
+            </div>
+            {Object.keys(data.machine4Spc[0].defectPareto || {}).length > 0 && (
+              <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600">
+                <span className="font-semibold">Pareto loại lỗi (Poka-Yoke):</span>
+                {Object.entries(data.machine4Spc[0].defectPareto).map(([code, cnt]) => (
+                  <span key={code} className="rounded bg-white px-2 py-0.5 font-mono border border-slate-200">
+                    {code}: {cnt}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Qualified Opportunity Cards */}
+        <div className="mt-4 space-y-3">
+          {(() => {
+            const list = (data.opportunities || []).filter((o) => {
+              if (o.status === "DISMISSED") return false;
+              if (oppFilter === "BOUNTY") return o.track === "BOUNTY";
+              if (oppFilter === "FREELANCE_GIG") return o.track === "FREELANCE_GIG";
+              if (oppFilter === "GOLD") return o.tier === "GOLD";
+              return true;
+            });
+            if (list.length === 0) {
+              return (
+                <p className="rounded-xl bg-slate-50 p-4 text-xs text-slate-500">
+                  Chưa có kèo đạt chuẩn Six Sigma (CTQ &gt;= 65) ở bộ lọc này. Chạy <code>npm run bot:hunt</code> hoặc chờ GitHub Actions chạy mỗi 6 giờ.
+                </p>
+              );
+            }
+            return list.slice(0, 12).map((opp) => (
+              <div
+                key={opp.id}
+                className={`rounded-xl border p-4 text-xs space-y-2.5 ${
+                  opp.tier === "GOLD" ? "border-amber-300 bg-amber-50/20" : "border-slate-200 bg-white"
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`rounded px-2 py-0.5 font-bold ${
+                        opp.track === "BOUNTY"
+                          ? "bg-slate-900 text-white"
+                          : "bg-indigo-600 text-white"
+                      }`}
+                    >
+                      {opp.track === "BOUNTY" ? "BOUNTY USD" : "FREELANCE GIG"}
+                    </span>
+                    <span
+                      className={`rounded px-2 py-0.5 font-bold ${
+                        opp.tier === "GOLD"
+                          ? "bg-amber-100 text-amber-900 border border-amber-300"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {opp.tier} • CTQ {opp.ctq.total}/100
+                    </span>
+                    <span className="rounded bg-emerald-100 px-2 py-0.5 font-bold text-emerald-900">
+                      {opp.rewardLabel}
+                    </span>
+                    <span className="text-slate-500">{opp.source}</span>
+                    <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-600">
+                      {opp.status}
+                    </span>
+                  </div>
+                  <a
+                    href={opp.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:underline"
+                  >
+                    Mở kèo gốc <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+
+                <p className="text-sm font-bold text-slate-900">{opp.title}</p>
+
+                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  {opp.matchedSkills.map((s) => (
+                    <span key={s} className="rounded bg-indigo-50 px-2 py-0.5 font-medium text-indigo-800">
+                      {s}
+                    </span>
+                  ))}
+                  <span className="text-slate-400">
+                    [Reward:{opp.ctq.rewardClarity}/20 • Fresh:{opp.ctq.freshnessLowCompetition}/20 • AI:{opp.ctq.aiSolvability}/20 • Scope:{opp.ctq.scopeClarity}/15 • Trust:{opp.ctq.payerCredibility}/15 • Pay:{opp.ctq.paymentFit}/10]
+                  </span>
+                </div>
+
+                <div className="grid gap-2.5 md:grid-cols-2">
+                  <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
+                    <p className="font-bold text-slate-800">
+                      {opp.track === "BOUNTY" ? "Phương án kỹ thuật (Blueprint 6σ):" : "Kế hoạch giao hàng & Milestone 50/50:"}
+                    </p>
+                    <p className="mt-1 whitespace-pre-line text-slate-700">{opp.blueprintSummary}</p>
+                  </div>
+                  <div className="rounded-lg bg-slate-50 p-3 border border-slate-200">
+                    <p className="font-bold text-slate-800">
+                      {opp.track === "BOUNTY" ? "Prompt chạy Antigravity giải kèo & nộp PR:" : "Thư báo giá cá nhân hóa (duyệt trước khi gửi):"}
+                    </p>
+                    <p className="mt-1 whitespace-pre-line text-slate-700">{opp.proposalOrPrompt}</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => navigator.clipboard?.writeText(opp.proposalOrPrompt)}
+                    className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    {opp.track === "BOUNTY" ? "Copy Prompt giải kèo" : "Copy Thư chào hàng"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateOpportunity(opp.id, "IN_PROGRESS")}
+                    className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    Đang làm
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateOpportunity(opp.id, "SUBMITTED")}
+                    className="rounded-lg border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-800 hover:bg-indigo-100"
+                  >
+                    Đã nộp PR / Báo giá
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateOpportunity(opp.id, "WON")}
+                    className="rounded-lg bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-700"
+                  >
+                    Chốt kèo WON
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateOpportunity(opp.id, "DISMISSED")}
+                    className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-500 hover:bg-rose-50 hover:text-rose-600"
+                  >
+                    Bỏ qua
+                  </button>
+                </div>
+              </div>
+            ));
+          })()}
         </div>
       </div>
 

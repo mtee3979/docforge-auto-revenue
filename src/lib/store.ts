@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { appConfig } from "./config";
+import type { QualifiedOpportunity, SixSigmaSpcRecord, OpportunityStatus } from "./sixsigma-hunter";
 
 export interface OrderRecord {
   order_code: string;
@@ -117,6 +118,7 @@ interface LocalDbShape {
   leadStatuses: Record<string, "NEW" | "APPROVED" | "DISMISSED">;
   feedback: FeedbackRecord[];
   subscribers: SubscriberRecord[];
+  opportunityStatuses: Record<string, OpportunityStatus>;
 }
 
 function hasSupabase(): boolean {
@@ -161,7 +163,7 @@ function resolveLocalDbPath(): string {
 function readLocalDb(): LocalDbShape {
   const dbPath = resolveLocalDbPath();
   if (!fs.existsSync(dbPath)) {
-    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [], subscribers: [] };
+    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [], subscribers: [], opportunityStatuses: {} };
   }
   try {
     const parsed = JSON.parse(fs.readFileSync(dbPath, "utf8"));
@@ -172,9 +174,13 @@ function readLocalDb(): LocalDbShape {
       leadStatuses: parsed.leadStatuses && typeof parsed.leadStatuses === "object" ? parsed.leadStatuses : {},
       feedback: Array.isArray(parsed.feedback) ? parsed.feedback : [],
       subscribers: Array.isArray(parsed.subscribers) ? parsed.subscribers : [],
+      opportunityStatuses:
+        parsed.opportunityStatuses && typeof parsed.opportunityStatuses === "object"
+          ? parsed.opportunityStatuses
+          : {},
     };
   } catch {
-    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [], subscribers: [] };
+    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [], subscribers: [], opportunityStatuses: {} };
   }
 }
 
@@ -542,6 +548,43 @@ export async function listSubscribers(limit = 100): Promise<SubscriberRecord[]> 
   return readLocalDb().subscribers.slice(0, limit);
 }
 
+export function listMachine4Spc(): SixSigmaSpcRecord[] {
+  const filePath = path.join(process.cwd(), "data", "machine4-spc.json");
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function listOpportunities(): QualifiedOpportunity[] {
+  const filePath = path.join(process.cwd(), "data", "opportunities.json");
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8")) as QualifiedOpportunity[];
+    if (!Array.isArray(parsed)) return [];
+    const overrides = readLocalDb().opportunityStatuses;
+    return parsed.map((opp) => ({
+      ...opp,
+      status: overrides[opp.id] || opp.status,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function updateOpportunityStatus(
+  id: string,
+  status: OpportunityStatus
+): Promise<boolean> {
+  const db = readLocalDb();
+  db.opportunityStatuses[id] = status;
+  writeLocalDb(db);
+  return true;
+}
+
 export async function getDashboardSummary() {
   const [orders, events, leads, feedback, subscribers] = await Promise.all([
     listOrders(200),
@@ -553,6 +596,8 @@ export async function getDashboardSummary() {
   const runs = listAutomationRuns();
   const evolutionLogs = listEvolutionLogs();
   const seedingPacks = listSeedingPacks();
+  const opportunities = listOpportunities();
+  const machine4Spc = listMachine4Spc();
 
   const paidOrders = orders.filter((o) => o.status === "PAID");
   const pendingOrders = orders.filter((o) => o.status === "PENDING");
@@ -610,5 +655,7 @@ export async function getDashboardSummary() {
     feedback: feedback.slice(0, 30),
     evolutionLogs: evolutionLogs.slice(0, 20),
     seedingPacks: seedingPacks.slice(0, 12),
+    opportunities: opportunities.slice(0, 40),
+    machine4Spc: machine4Spc.slice(0, 15),
   };
 }

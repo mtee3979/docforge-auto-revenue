@@ -15,7 +15,9 @@
     "bot:seeding": "node automation/seeding_studio.mjs",
     "bot:all": "node automation/run_all.mjs",
     "audit:m1": "node tests/machine1-audit.mjs",
-    "bot:evolve": "node automation/machine1_evolver.mjs"
+    "audit:m4": "node tests/machine4-sixsigma-audit.mjs",
+    "bot:evolve": "node automation/machine1_evolver.mjs",
+    "bot:hunt": "node automation/opportunity_hunter.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

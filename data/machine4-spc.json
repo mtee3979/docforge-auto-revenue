@@ -1,0 +1,22 @@
+[
+  {
+    "runId": "6S-MXLUQVDA",
+    "timestamp": "2026-12-13T13:01:51.067Z",
+    "mode": "local-6sigma",
+    "totalScanned": 37,
+    "bountiesScanned": 19,
+    "gigsScanned": 18,
+    "passedGold": 7,
+    "passedSilver": 1,
+    "rejectedCount": 20,
+    "firstPassYieldPct": 21.6,
+    "pipelineValueUsd": 1142,
+    "defectPareto": {
+      "DEFECT_UNMATCHED_STACK": 10,
+      "DEFECT_SCAM_OR_UNPAID": 2,
+      "DEFECT_FULLTIME_NON_FREELANCE": 5,
+      "DEFECT_EXPIRED_STALE": 3
+    },
+    "auditGateStatus": "PASS"
+  }
+]
