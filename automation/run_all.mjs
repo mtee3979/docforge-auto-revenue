@@ -13,11 +13,15 @@ async function main() {
   console.log(`[DocForge Autonomous Loop] Starting ${runId}...`);
 
   const seoResult = await generateSeoPosts(Number(process.env.SEO_POSTS_PER_RUN || 1));
-  const socialResults = await distributePosts(seoResult.created);
-  const leadResult = await runLeadRadar();
   const seedingPack = await generateSeedingPack();
+  const socialResults = await distributePosts(seoResult.created, seedingPack);
+  const leadResult = await runLeadRadar();
 
   const socialSuccessCount = socialResults.filter((r) => r.ok).length;
+  const publishedChannels = socialResults
+    .filter((r) => r.ok)
+    .map((r) => r.channel)
+    .join(", ");
 
   const runLog = {
     runId,
@@ -30,8 +34,8 @@ async function main() {
     status: "SUCCESS",
     notes:
       seoResult.created.length > 0
-        ? `SEO: ${seoResult.created.map((p) => p.slug).join(", ")} | Seeding: ${seedingPack.packId} (${seedingPack.toolFocus})`
-        : `Seeding Pack: ${seedingPack.packId} (${seedingPack.toolFocus}) | Scanned leads & signals.`,
+        ? `SEO: ${seoResult.created.map((p) => p.slug).join(", ")} | Seeding: ${seedingPack.packId} | Auto-Published: ${publishedChannels || "none"}`
+        : `Seeding: ${seedingPack.packId} | Auto-Published: ${publishedChannels || "none"}`,
   };
 
   const history = fs.existsSync(RUNS_FILE)
