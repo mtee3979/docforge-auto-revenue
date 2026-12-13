@@ -1,0 +1,52 @@
+name: Machine 1 — Autonomous Self-Audit & Pro Evolution
+
+on:
+  schedule:
+    # Runs automatically daily at 22:00 Vietnam time (Zero-Idle Mandatory Evolution Policy)
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  machine1-self-evolution:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Gate G2 — Run Machine 1 Security & Unit Audit
+        run: npm run audit:m1
+
+      - name: Gate G3 — Verify Clean Production Build
+        run: npm run build
+
+      - name: Run Machine 1 Self-Evolver (Feedback + Audit + Pro Industry Research)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: npm run bot:evolve
+
+      - name: Commit Evolution Log & Spec Report
+        run: |
+          git config user.name "DocForge Machine1 Evolver"
+          git config user.email "evolver@docforge.local"
+          git add data/evolution-log.json docs/evolutions/
+          if git diff --staged --quiet; then
+            echo "No evolution artifacts changed."
+          else
+            git commit -m "chore(m1-evolve): autonomous security audit & pro benchmark evolution cycle"
+            git push
+          fi

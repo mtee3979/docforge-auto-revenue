@@ -1,0 +1,34 @@
+{
+  "name": "docforge-auto-revenue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DocForge AI — Full 3-in-1 Autonomous Revenue Loop (VN + Global): Micro-Tools Hub, Digital Store, Auto SEO/Social/Lead Radar, VietQR/Casso/Gumroad/PayPal Webhooks & Live P&L Dashboard",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "bot:radar": "node automation/market_radar.mjs",
+    "bot:seo": "node automation/seo_generator.mjs",
+    "bot:social": "node automation/social_distributor.mjs",
+    "bot:leads": "node automation/lead_radar.mjs",
+    "bot:all": "node automation/run_all.mjs",
+    "audit:m1": "node tests/machine1-audit.mjs",
+    "bot:evolve": "node automation/machine1_evolver.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.511.0",
+    "next": "^15.5.12",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.8",
+    "@types/node": "^22.15.29",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^4.1.8",
+    "typescript": "^5.8.3"
+  }
+}

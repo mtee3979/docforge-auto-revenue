@@ -1,0 +1,548 @@
+import fs from "fs";
+import path from "path";
+import { appConfig } from "./config";
+
+export interface OrderRecord {
+  order_code: string;
+  product_id: string;
+  product_name: string;
+  market: "VN" | "GLOBAL";
+  currency: "VND" | "USD";
+  amount: number;
+  customer_email?: string;
+  customer_name?: string;
+  payment_method: "VIETQR_CASSO" | "GUMROAD" | "PAYPAL" | "SANDBOX";
+  status: "PENDING" | "PAID" | "FAILED";
+  license_key?: string;
+  provider_tx_id?: string;
+  utm_source?: string;
+  created_at: string;
+  paid_at?: string;
+}
+
+export interface LicenseRecord {
+  license_key: string;
+  product_id: string;
+  order_code: string;
+  customer_email?: string;
+  active: boolean;
+  created_at: string;
+}
+
+export interface AnalyticsEvent {
+  event_type: "pageview" | "tool_run" | "ai_chat" | "checkout_open" | "purchase";
+  tool_name?: string;
+  locale?: string;
+  utm_source?: string;
+  path?: string;
+  created_at: string;
+}
+
+export interface LeadRecord {
+  id: string;
+  source: string;
+  title: string;
+  url: string;
+  snippet?: string;
+  matched_tool: string;
+  draft_reply: string;
+  status: "NEW" | "APPROVED" | "DISMISSED";
+  discovered_at: string;
+}
+
+export interface AutomationRun {
+  runId: string;
+  timestamp: string;
+  mode: string;
+  topicsDiscovered: number;
+  seoPostsCreated: number;
+  socialPostsPublished: number;
+  leadsFound: number;
+  status: string;
+  notes?: string;
+}
+
+export interface FeedbackRecord {
+  id: string;
+  tool_name: string;
+  category: "BUG" | "FEATURE" | "UX" | "AUTO_ERROR";
+  rating?: number;
+  message: string;
+  locale?: string;
+  status: "OPEN" | "RESOLVED";
+  created_at: string;
+}
+
+export interface EvolutionRecord {
+  cycleId: string;
+  timestamp: string;
+  trigger: string;
+  mode: string;
+  openFeedbackCount: number;
+  auditStatus: string;
+  proSourcesStudied: string[];
+  issuesDetected: string[];
+  improvementShipped: {
+    targetModule: string;
+    summary: string;
+    userImpact: string;
+    verification: string;
+  };
+  nextCycleHypothesis: string;
+}
+
+interface LocalDbShape {
+  orders: OrderRecord[];
+  licenses: LicenseRecord[];
+  events: AnalyticsEvent[];
+  leadStatuses: Record<string, "NEW" | "APPROVED" | "DISMISSED">;
+  feedback: FeedbackRecord[];
+}
+
+function hasSupabase(): boolean {
+  return Boolean(appConfig.supabase.url && appConfig.supabase.serviceRoleKey);
+}
+
+async function supabaseFetch(
+  table: string,
+  options: { method?: string; query?: string; body?: unknown; prefer?: string } = {}
+) {
+  const url = `${appConfig.supabase.url}/rest/v1/${table}${options.query ? `?${options.query}` : ""}`;
+  const res = await fetch(url, {
+    method: options.method || "GET",
+    headers: {
+      apikey: appConfig.supabase.serviceRoleKey,
+      Authorization: `Bearer ${appConfig.supabase.serviceRoleKey}`,
+      "Content-Type": "application/json",
+      ...(options.prefer ? { Prefer: options.prefer } : {}),
+    },
+    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    cache: "no-store",
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`Supabase error (${res.status}): ${text}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+function resolveLocalDbPath(): string {
+  const localPath = path.join(process.cwd(), "data", "runtime-db.json");
+  try {
+    fs.mkdirSync(path.dirname(localPath), { recursive: true });
+    fs.accessSync(path.dirname(localPath), fs.constants.W_OK);
+    return localPath;
+  } catch {
+    return path.join("/tmp", "docforge-runtime-db.json");
+  }
+}
+
+function readLocalDb(): LocalDbShape {
+  const dbPath = resolveLocalDbPath();
+  if (!fs.existsSync(dbPath)) {
+    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [] };
+  }
+  try {
+    const parsed = JSON.parse(fs.readFileSync(dbPath, "utf8"));
+    return {
+      orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+      licenses: Array.isArray(parsed.licenses) ? parsed.licenses : [],
+      events: Array.isArray(parsed.events) ? parsed.events : [],
+      leadStatuses: parsed.leadStatuses && typeof parsed.leadStatuses === "object" ? parsed.leadStatuses : {},
+      feedback: Array.isArray(parsed.feedback) ? parsed.feedback : [],
+    };
+  } catch {
+    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [] };
+  }
+}
+
+function writeLocalDb(data: LocalDbShape): void {
+  const dbPath = resolveLocalDbPath();
+  try {
+    fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), "utf8");
+  } catch {
+    // Ignore write failure on strictly read-only environments
+  }
+}
+
+export async function createOrder(order: OrderRecord): Promise<OrderRecord> {
+  if (hasSupabase()) {
+    await supabaseFetch("orders", {
+      method: "POST",
+      body: order,
+      prefer: "return=representation",
+    });
+    return order;
+  }
+  const db = readLocalDb();
+  db.orders.unshift(order);
+  writeLocalDb(db);
+  return order;
+}
+
+export async function getOrderByCode(orderCode: string): Promise<OrderRecord | null> {
+  const code = orderCode.trim().toUpperCase();
+  if (hasSupabase()) {
+    const rows = await supabaseFetch("orders", {
+      query: `order_code=eq.${encodeURIComponent(code)}&limit=1`,
+    });
+    return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+  }
+  const db = readLocalDb();
+  return db.orders.find((o) => o.order_code.toUpperCase() === code) || null;
+}
+
+export async function markOrderPaid(
+  orderCode: string,
+  details: {
+    licenseKey: string;
+    providerTxId?: string;
+    paymentMethod?: OrderRecord["payment_method"];
+  }
+): Promise<OrderRecord | null> {
+  const code = orderCode.trim().toUpperCase();
+  const paidAt = new Date().toISOString();
+
+  if (hasSupabase()) {
+    const updated = await supabaseFetch("orders", {
+      method: "PATCH",
+      query: `order_code=eq.${encodeURIComponent(code)}`,
+      body: {
+        status: "PAID",
+        license_key: details.licenseKey,
+        provider_tx_id: details.providerTxId || null,
+        ...(details.paymentMethod ? { payment_method: details.paymentMethod } : {}),
+        paid_at: paidAt,
+      },
+      prefer: "return=representation",
+    });
+    const order = Array.isArray(updated) && updated.length > 0 ? updated[0] : null;
+    if (order) {
+      await saveLicense({
+        license_key: details.licenseKey,
+        product_id: order.product_id,
+        order_code: order.order_code,
+        customer_email: order.customer_email,
+        active: true,
+        created_at: paidAt,
+      });
+    }
+    return order;
+  }
+
+  const db = readLocalDb();
+  const target = db.orders.find((o) => o.order_code.toUpperCase() === code);
+  if (!target) return null;
+  target.status = "PAID";
+  target.license_key = details.licenseKey;
+  target.provider_tx_id = details.providerTxId || target.provider_tx_id;
+  if (details.paymentMethod) target.payment_method = details.paymentMethod;
+  target.paid_at = paidAt;
+
+  if (!db.licenses.some((l) => l.license_key === details.licenseKey)) {
+    db.licenses.unshift({
+      license_key: details.licenseKey,
+      product_id: target.product_id,
+      order_code: target.order_code,
+      customer_email: target.customer_email,
+      active: true,
+      created_at: paidAt,
+    });
+  }
+  writeLocalDb(db);
+  return target;
+}
+
+export async function listOrders(limit = 50): Promise<OrderRecord[]> {
+  if (hasSupabase()) {
+    const rows = await supabaseFetch("orders", {
+      query: `order=created_at.desc&limit=${limit}`,
+    });
+    return Array.isArray(rows) ? rows : [];
+  }
+  const db = readLocalDb();
+  return db.orders.slice(0, limit);
+}
+
+export async function saveLicense(license: LicenseRecord): Promise<void> {
+  if (hasSupabase()) {
+    await supabaseFetch("licenses", {
+      method: "POST",
+      body: license,
+      prefer: "resolution=merge-duplicates",
+    });
+    return;
+  }
+  const db = readLocalDb();
+  if (!db.licenses.some((l) => l.license_key === license.license_key)) {
+    db.licenses.unshift(license);
+    writeLocalDb(db);
+  }
+}
+
+export async function getLicense(licenseKey: string): Promise<LicenseRecord | null> {
+  const key = licenseKey.trim().toUpperCase();
+  if (hasSupabase()) {
+    const rows = await supabaseFetch("licenses", {
+      query: `license_key=eq.${encodeURIComponent(key)}&limit=1`,
+    });
+    return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+  }
+  const db = readLocalDb();
+  return db.licenses.find((l) => l.license_key.toUpperCase() === key) || null;
+}
+
+export async function trackEvent(event: Omit<AnalyticsEvent, "created_at">): Promise<void> {
+  const fullEvent: AnalyticsEvent = {
+    ...event,
+    created_at: new Date().toISOString(),
+  };
+  if (hasSupabase()) {
+    await supabaseFetch("analytics_events", {
+      method: "POST",
+      body: fullEvent,
+    });
+    return;
+  }
+  const db = readLocalDb();
+  db.events.unshift(fullEvent);
+  if (db.events.length > 2000) db.events = db.events.slice(0, 2000);
+  writeLocalDb(db);
+}
+
+export async function listEvents(limit = 500): Promise<AnalyticsEvent[]> {
+  if (hasSupabase()) {
+    const rows = await supabaseFetch("analytics_events", {
+      query: `order=created_at.desc&limit=${limit}`,
+    });
+    return Array.isArray(rows) ? rows : [];
+  }
+  const db = readLocalDb();
+  return db.events.slice(0, limit);
+}
+
+export function listAutomationRuns(): AutomationRun[] {
+  const filePath = path.join(process.cwd(), "data", "automation-runs.json");
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function listLeads(): Promise<LeadRecord[]> {
+  const filePath = path.join(process.cwd(), "data", "leads.json");
+  let fileLeads: LeadRecord[] = [];
+  if (fs.existsSync(filePath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      if (Array.isArray(parsed)) fileLeads = parsed;
+    } catch {
+      fileLeads = [];
+    }
+  }
+
+  if (hasSupabase()) {
+    try {
+      const remoteLeads: LeadRecord[] = await supabaseFetch("leads", {
+        query: "order=discovered_at.desc&limit=50",
+      });
+      const map = new Map<string, LeadRecord>();
+      for (const l of fileLeads) map.set(l.id, l);
+      for (const l of remoteLeads || []) map.set(l.id, l);
+      return Array.from(map.values()).sort((a, b) =>
+        b.discovered_at.localeCompare(a.discovered_at)
+      );
+    } catch {
+      return fileLeads;
+    }
+  }
+
+  const db = readLocalDb();
+  return fileLeads.map((l) => ({
+    ...l,
+    status: db.leadStatuses[l.id] || l.status,
+  }));
+}
+
+export async function updateLeadStatus(
+  id: string,
+  status: "NEW" | "APPROVED" | "DISMISSED"
+): Promise<boolean> {
+  if (hasSupabase()) {
+    await supabaseFetch("leads", {
+      method: "PATCH",
+      query: `id=eq.${encodeURIComponent(id)}`,
+      body: { status },
+    });
+    return true;
+  }
+  const db = readLocalDb();
+  db.leadStatuses[id] = status;
+  writeLocalDb(db);
+  return true;
+}
+
+export function listEvolutionLogs(): EvolutionRecord[] {
+  const filePath = path.join(process.cwd(), "data", "evolution-log.json");
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveFeedback(record: FeedbackRecord): Promise<FeedbackRecord> {
+  if (hasSupabase()) {
+    await supabaseFetch("feedback", {
+      method: "POST",
+      body: record,
+      prefer: "return=representation",
+    });
+    return record;
+  }
+  const db = readLocalDb();
+  db.feedback.unshift(record);
+  if (db.feedback.length > 300) db.feedback = db.feedback.slice(0, 300);
+  writeLocalDb(db);
+
+  // Also mirror into data/feedback.json when writable locally so CLI evolver sees it immediately
+  const mirrorPath = path.join(process.cwd(), "data", "feedback.json");
+  try {
+    const existing: FeedbackRecord[] = fs.existsSync(mirrorPath)
+      ? JSON.parse(fs.readFileSync(mirrorPath, "utf8"))
+      : [];
+    existing.unshift(record);
+    fs.writeFileSync(mirrorPath, JSON.stringify(existing.slice(0, 300), null, 2), "utf8");
+  } catch {}
+  return record;
+}
+
+export async function listFeedback(limit = 40): Promise<FeedbackRecord[]> {
+  if (hasSupabase()) {
+    try {
+      const rows = await supabaseFetch("feedback", {
+        query: `order=created_at.desc&limit=${limit}`,
+      });
+      return Array.isArray(rows) ? rows : [];
+    } catch {
+      return [];
+    }
+  }
+  const db = readLocalDb();
+  const mirrorPath = path.join(process.cwd(), "data", "feedback.json");
+  let fileItems: FeedbackRecord[] = [];
+  if (fs.existsSync(mirrorPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(mirrorPath, "utf8"));
+      if (Array.isArray(parsed)) fileItems = parsed;
+    } catch {}
+  }
+  const byId = new Map<string, FeedbackRecord>();
+  for (const item of fileItems) byId.set(item.id, item);
+  for (const item of db.feedback) byId.set(item.id, item);
+  return Array.from(byId.values())
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, limit);
+}
+
+export async function resolveFeedback(id: string): Promise<boolean> {
+  if (hasSupabase()) {
+    await supabaseFetch("feedback", {
+      method: "PATCH",
+      query: `id=eq.${encodeURIComponent(id)}`,
+      body: { status: "RESOLVED" },
+    });
+    return true;
+  }
+  const db = readLocalDb();
+  const target = db.feedback.find((f) => f.id === id);
+  if (target) {
+    target.status = "RESOLVED";
+    writeLocalDb(db);
+  }
+  const mirrorPath = path.join(process.cwd(), "data", "feedback.json");
+  try {
+    if (fs.existsSync(mirrorPath)) {
+      const list = JSON.parse(fs.readFileSync(mirrorPath, "utf8")) as FeedbackRecord[];
+      const item = list.find((f) => f.id === id);
+      if (item) {
+        item.status = "RESOLVED";
+        fs.writeFileSync(mirrorPath, JSON.stringify(list, null, 2), "utf8");
+      }
+    }
+  } catch {}
+  return true;
+}
+
+export async function getDashboardSummary() {
+  const [orders, events, leads, feedback] = await Promise.all([
+    listOrders(200),
+    listEvents(1000),
+    listLeads(),
+    listFeedback(40),
+  ]);
+  const runs = listAutomationRuns();
+  const evolutionLogs = listEvolutionLogs();
+
+  const paidOrders = orders.filter((o) => o.status === "PAID");
+  const pendingOrders = orders.filter((o) => o.status === "PENDING");
+
+  const revenueVndDirect = paidOrders
+    .filter((o) => o.currency === "VND")
+    .reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+  const revenueUsdDirect = paidOrders
+    .filter((o) => o.currency === "USD")
+    .reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+  const totalRevenueVnd =
+    revenueVndDirect + Math.round(revenueUsdDirect * appConfig.finance.usdToVndRate);
+
+  const totalCostVnd =
+    appConfig.finance.monthlyInfraCostVnd + appConfig.finance.monthlyApiCostVnd;
+
+  const netProfitVnd = totalRevenueVnd - totalCostVnd;
+
+  const pageviews = events.filter((e) => e.event_type === "pageview").length;
+  const toolRuns = events.filter((e) => e.event_type === "tool_run").length;
+  const aiChats = events.filter((e) => e.event_type === "ai_chat").length;
+  const checkoutOpens = events.filter((e) => e.event_type === "checkout_open").length;
+
+  const utmCounts: Record<string, number> = {};
+  for (const e of events) {
+    const src = e.utm_source || "direct";
+    utmCounts[src] = (utmCounts[src] || 0) + 1;
+  }
+
+  return {
+    storageMode: hasSupabase() ? "SUPABASE_CLOUD" : "LOCAL_JSON",
+    metrics: {
+      pageviews,
+      toolRuns,
+      aiChats,
+      checkoutOpens,
+      pendingOrders: pendingOrders.length,
+      paidOrders: paidOrders.length,
+      conversionRatePct:
+        checkoutOpens > 0 ? Number(((paidOrders.length / checkoutOpens) * 100).toFixed(1)) : 0,
+      revenueVndDirect,
+      revenueUsdDirect: Number(revenueUsdDirect.toFixed(2)),
+      totalRevenueVnd,
+      totalCostVnd,
+      netProfitVnd,
+      usdToVndRate: appConfig.finance.usdToVndRate,
+    },
+    utmBreakdown: utmCounts,
+    recentOrders: orders.slice(0, 30),
+    automationRuns: runs.slice(0, 20),
+    leads: leads.slice(0, 30),
+    feedback: feedback.slice(0, 30),
+    evolutionLogs: evolutionLogs.slice(0, 20),
+  };
+}

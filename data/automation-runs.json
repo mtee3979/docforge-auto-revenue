@@ -1,0 +1,24 @@
+[
+  {
+    "runId": "run-mxlqi6ol",
+    "timestamp": "2026-12-13T11:02:18.547Z",
+    "mode": "local-cli",
+    "topicsDiscovered": 16,
+    "seoPostsCreated": 1,
+    "socialPostsPublished": 0,
+    "leadsFound": 0,
+    "status": "SUCCESS",
+    "notes": "Published SEO: cach-tao-bao-gia-dich-vu-kem-ma-vietqr-chuyen-nghiep-cho-freelancer-2026"
+  },
+  {
+    "runId": "init-seed",
+    "timestamp": "2026-12-13T10:00:00.000Z",
+    "mode": "seed",
+    "topicsDiscovered": 4,
+    "seoPostsCreated": 0,
+    "socialPostsPublished": 0,
+    "leadsFound": 0,
+    "status": "READY",
+    "notes": "Initial baseline seeded. Run `npm run bot:all` or GitHub Actions to start live autonomous cycles."
+  }
+]

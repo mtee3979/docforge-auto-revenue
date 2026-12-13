@@ -1,0 +1,97 @@
+[
+  {
+    "id": "pro-pass",
+    "slug": "docforge-pro-pass",
+    "badgeVi": "Phổ biến nhất",
+    "badgeEn": "Most Popular",
+    "nameVi": "Gói DocForge Pro Pass",
+    "nameEn": "DocForge Pro Pass",
+    "shortVi": "Mở khóa toàn bộ 4 công cụ không giới hạn + tải file sạch + bỏ watermark.",
+    "shortEn": "Unlock all 4 tools without limits, clean exports, and zero watermark.",
+    "priceVnd": 49000,
+    "priceUsd": 4.99,
+    "gumroadEnvKey": "NEXT_PUBLIC_GUMROAD_PRO_URL",
+    "featuresVi": [
+      "Chấm điểm CV chuẩn ATS không giới hạn + gợi ý viết lại từng dòng",
+      "Làm sạch file CSV/Excel không giới hạn số dòng + xuất UTF-8 chuẩn Excel",
+      "Tạo bộ đề trắc nghiệm & Flashcard Anki không giới hạn câu hỏi",
+      "Xuất Báo giá / Hóa đơn PDF gắn VietQR không watermark",
+      "Cấp mã License Key tự động trong 3 giây sau thanh toán"
+    ],
+    "featuresEn": [
+      "Unlimited ATS Resume scoring + keyword gap rewrite suggestions",
+      "Unlimited row cleaning for CSV/Excel exports with UTF-8 BOM support",
+      "Unlimited Study Quiz & Anki CSV flashcard generation",
+      "Watermark-free Freelance Invoice & Quotation PDFs",
+      "Instant automated License Key delivery after checkout"
+    ],
+    "deliverables": [
+      "pro-license-key",
+      "ats-resume-checklist",
+      "freelance-invoice-pack"
+    ]
+  },
+  {
+    "id": "career-excel-bundle",
+    "slug": "career-excel-productivity-kit",
+    "badgeVi": "Tiết kiệm 40%",
+    "badgeEn": "Save 40%",
+    "nameVi": "Bộ Công Cụ Sự Nghiệp & Bảng Tính Pro",
+    "nameEn": "Ultimate Career & Spreadsheet Kit",
+    "shortVi": "Bao gồm Pro Pass + Bộ Template CV chuẩn ATS + Bộ mẫu Excel quản lý P&L & công việc.",
+    "shortEn": "Includes Pro Pass + ATS Resume Templates + Ready-to-use P&L & Task CSV/Excel kits.",
+    "priceVnd": 79000,
+    "priceUsd": 7.99,
+    "gumroadEnvKey": "NEXT_PUBLIC_GUMROAD_BUNDLE_URL",
+    "featuresVi": [
+      "Bao gồm toàn bộ quyền lợi DocForge Pro Pass",
+      "Bộ mẫu CV chuẩn ATS (Việt + Anh) dễ vượt bộ lọc nhân sự",
+      "Mẫu bảng tính quản lý thu chi, P&L & theo dõi KPI (UTF-8 Excel)",
+      "Checklist 35 lỗi trình bày hồ sơ & báo giá hay làm mất khách"
+    ],
+    "featuresEn": [
+      "Full DocForge Pro Pass included",
+      "Bilingual ATS-friendly resume templates (EN + VI)",
+      "Ready-to-use P&L, budget, and KPI spreadsheet templates",
+      "35-point checklist for error-free proposals and resumes"
+    ],
+    "deliverables": [
+      "pro-license-key",
+      "ats-resume-checklist",
+      "pnl-spreadsheet-template",
+      "freelance-invoice-pack"
+    ]
+  },
+  {
+    "id": "automation-blueprint",
+    "slug": "ai-automation-solopreneur-kit",
+    "badgeVi": "Toàn diện",
+    "badgeEn": "All-in-One",
+    "nameVi": "Bộ Playbook Tự Động Hóa AI & Kinh Doanh Số",
+    "nameEn": "AI Automation & Digital Business Playbook",
+    "shortVi": "Trọn bộ Pro Pass + Templates + Tài liệu hướng dẫn dựng phễu SEO/Webhook/P&L 24/7.",
+    "shortEn": "Pro Pass + All Templates + Complete blueprint for 24/7 SEO, Webhook & P&L workflows.",
+    "priceVnd": 129000,
+    "priceUsd": 12.99,
+    "gumroadEnvKey": "NEXT_PUBLIC_GUMROAD_BUNDLE_URL",
+    "featuresVi": [
+      "Toàn bộ quyền lợi Pro Pass + Bộ Công Cụ Sự Nghiệp & Bảng Tính",
+      "Tài liệu kiến trúc hệ thống tự động hóa 0 đồng trên Cloud (GitHub Actions + Vercel)",
+      "Bộ 50 câu lệnh Prompt thực chiến cho SEO, phân tích dữ liệu và chăm sóc khách hàng",
+      "Mẫu bảng tính P&L & báo cáo đo lường phễu chuyển đổi (Conversion Funnel)"
+    ],
+    "featuresEn": [
+      "Everything in Pro Pass + Ultimate Career & Spreadsheet Kit",
+      "Zero-cost Cloud automation architecture guide (GitHub Actions + Vercel)",
+      "50 production prompts for SEO, data cleanup, and customer onboarding",
+      "Conversion Funnel & P&L reporting CSV workbook"
+    ],
+    "deliverables": [
+      "pro-license-key",
+      "ats-resume-checklist",
+      "pnl-spreadsheet-template",
+      "freelance-invoice-pack",
+      "ai-automation-prompts"
+    ]
+  }
+]

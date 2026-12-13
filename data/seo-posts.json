@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "cach-tao-bao-gia-dich-vu-kem-ma-vietqr-chuyen-nghiep-cho-freelancer-2026",
+    "lang": "vi",
+    "title": "Cách tạo báo giá dịch vụ kèm mã VietQR chuyên nghiệp cho Freelancer 2026",
+    "excerpt": "Hướng dẫn chi tiết cách giải quyết bài toán tạo báo giá freelancer nhanh chóng, giảm lỗi thủ công và áp dụng ngay công cụ miễn phí trên DocForge AI.",
+    "publishedAt": "2026-12-13T11:02:17.197Z",
+    "toolTarget": "invoice-qr",
+    "keywords": [
+      "tạo báo giá freelancer",
+      "hóa đơn gắn VietQR",
+      "mẫu báo giá dịch vụ PDF",
+      "thu tiền tự động"
+    ],
+    "source": "editorial-template",
+    "sections": [
+      {
+        "heading": "Vì sao quy trình thủ công thường mất thời gian và dễ sai sót?",
+        "body": "Khi xử lý tạo báo giá freelancer theo cách thủ công, người làm thường tốn từ 30 đến 90 phút cho việc định dạng, kiểm tra trùng lặp và đối chiếu từng dòng dữ liệu. Chỉ một sai lệch nhỏ về định dạng chữ, số liệu hoặc thiếu từ khóa quan trọng cũng có thể ảnh hưởng trực tiếp tới kết quả công việc."
+      },
+      {
+        "heading": "Quy trình 3 bước chuẩn hóa nhanh trong 5 phút",
+        "body": "Bước 1: Tập hợp dữ liệu đầu vào gốc gọn gàng theo từng mục rõ ràng. Bước 2: Dùng công cụ tự động kiểm tra và lọc các lỗi phổ biến (tạo báo giá freelancer, hóa đơn gắn VietQR, mẫu báo giá dịch vụ PDF, thu tiền tự động). Bước 3: Xuất tệp kết quả chuẩn hóa (UTF-8 / PDF / báo cáo rõ ràng) và kiểm tra lại một lượt trước khi gửi đi."
+      },
+      {
+        "heading": "Thực hành ngay miễn phí trên DocForge AI",
+        "body": "Bạn có thể mở ngay công cụ invoice-qr miễn phí ngay trên trình duyệt tại DocForge AI để chạy thử dữ liệu thật của mình. Khi cần mở khóa không giới hạn số lượng và tải trọn bộ mẫu chuyên nghiệp, gói Pro Pass sẽ tự động kích hoạt trong 3 giây qua VietQR."
+      }
+    ]
+  },
+  {
+    "slug": "cach-toi-uu-cv-vuot-qua-he-thong-loc-ats-2026",
+    "lang": "vi",
+    "title": "Cách tối ưu CV vượt qua hệ thống lọc ATS tự động trong 5 phút",
+    "excerpt": "Hơn 70% hồ sơ xin việc bị loại ngay từ vòng lọc tự động vì thiếu từ khóa ngành và lỗi cấu trúc. Hướng dẫn chấm điểm ATS miễn phí và sửa lỗi ngay.",
+    "publishedAt": "2026-12-10T08:00:00.000Z",
+    "toolTarget": "cv-ats",
+    "keywords": [
+      "chấm điểm CV ATS",
+      "tối ưu CV xin việc",
+      "mẫu CV chuẩn ATS",
+      "từ khóa JD"
+    ],
+    "source": "seed",
+    "sections": [
+      {
+        "heading": "Vì sao CV đẹp mắt vẫn bị loại ngay vòng đầu?",
+        "body": "Phần lớn doanh nghiệp vừa và lớn sử dụng phần mềm ATS (Applicant Tracking System) để quét văn bản trong CV trước khi nhà tuyển dụng đọc. Nếu CV chứa nhiều bảng lồng nhau, biểu tượng đồ họa thay chữ, hoặc thiếu các từ khóa chuyên môn có trong Mô tả công việc (JD), điểm khớp sẽ thấp và hồ sơ bị đẩy xuống cuối danh sách."
+      },
+      {
+        "heading": "4 nguyên tắc vàng để tăng điểm ATS lên trên 80%",
+        "body": "1) Đối chiếu trực tiếp từng kỹ năng và công cụ trong JD để đưa đúng thuật ngữ vào mục Kinh nghiệm và Kỹ năng. 2) Dùng động từ hành động đi kèm con số định lượng (ví dụ: giảm 35% thời gian xử lý báo cáo). 3) Giữ bố cục 1 cột rõ ràng, tiêu đề mục chuẩn như Kinh nghiệm làm việc, Học vấn, Kỹ năng. 4) Kiểm tra lại độ phủ từ khóa bằng công cụ chấm điểm ATS trước khi nộp."
+      },
+      {
+        "heading": "Kiểm tra điểm CV miễn phí ngay trên trình duyệt",
+        "body": "Bạn có thể dán nội dung CV và JD vào công cụ Chấm điểm CV ATS của DocForge AI để xem ngay tỷ lệ khớp từ khóa, danh sách từ khóa còn thiếu và gợi ý câu thành tích có số liệu."
+      }
+    ]
+  },
+  {
+    "slug": "cach-lam-sach-du-lieu-excel-csv-khong-loi-font-tieng-viet",
+    "lang": "vi",
+    "title": "Cách lọc trùng và làm sạch file CSV/Excel không bị lỗi font tiếng Việt",
+    "excerpt": "Giải pháp xử lý nhanh danh sách khách hàng, bảng tính bị trùng dòng, dư khoảng trắng, sai định dạng SĐT và xuất file CSV mở thẳng bằng Excel không lỗi chữ.",
+    "publishedAt": "2026-12-11T08:00:00.000Z",
+    "toolTarget": "csv-cleaner",
+    "keywords": [
+      "làm sạch file Excel",
+      "lọc trùng CSV",
+      "xuất CSV không lỗi font tiếng Việt",
+      "chuẩn hóa số điện thoại Excel"
+    ],
+    "source": "seed",
+    "sections": [
+      {
+        "heading": "3 lỗi dữ liệu làm hỏng báo cáo và chiến dịch chăm sóc khách hàng",
+        "body": "Khi xuất dữ liệu từ form đăng ký hoặc phần mềm bán hàng, file CSV thường gặp tình trạng lặp dòng khách hàng, thừa dấu cách đầu cuối, viết hoa lộn xộn và mất số 0 đầu số điện thoại Việt Nam. Ngoài ra, mở file CSV thiếu UTF-8 BOM trên Microsoft Excel Windows khiến toàn bộ dấu tiếng Việt bị biến thành ký tự lạ."
+      },
+      {
+        "heading": "Quy trình làm sạch 1 chạm với UTF-8 BOM",
+        "body": "Thay vì viết nhiều công thức TRIM, PROPER, REMOVE DUPLICATES thủ công, bạn chỉ cần dán dữ liệu hoặc tải file CSV vào công cụ Làm sạch CSV/Excel của DocForge AI. Hệ thống tự động loại bỏ dòng trùng lặp, chuẩn hóa khoảng trắng, sửa định dạng SĐT/email và xuất file có sẵn mã UTF-8 BOM để mở trực tiếp trên Excel hoàn hảo."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-score-your-resume-against-any-job-description-free",
+    "lang": "en",
+    "title": "How to Score Your Resume Against Any Job Description for ATS in 3 Minutes",
+    "excerpt": "Learn why qualified candidates get filtered out by Applicant Tracking Systems and use a free instant ATS keyword gap analyzer before applying.",
+    "publishedAt": "2026-12-11T12:00:00.000Z",
+    "toolTarget": "cv-ats",
+    "keywords": [
+      "free ATS resume checker",
+      "resume keyword match",
+      "beat ATS screening",
+      "job description keyword scanner"
+    ],
+    "source": "seed",
+    "sections": [
+      {
+        "heading": "How Modern ATS Parsers Evaluate Resumes",
+        "body": "Recruiters filter hundreds of applicants by searching for exact skill clusters, role titles, and measurable achievements. Even strong candidates miss interviews when their resume describes the same skill with vague phrasing instead of the exact terminology listed in the job posting."
+      },
+      {
+        "heading": "A Fast 3-Step Optimization Workflow",
+        "body": "Step 1: Paste the target job description and your current resume text into the DocForge AI ATS Resume Scorer. Step 2: Review the missing high-priority keywords and quantify at least three bullet points with clear numbers or percentages. Step 3: Export your tailored summary and re-check until your keyword alignment score exceeds 75%."
+      }
+    ]
+  },
+  {
+    "slug": "turn-lecture-notes-into-anki-flashcards-and-practice-quizzes",
+    "lang": "en",
+    "title": "How to Turn Messy Lecture Notes Into Active-Recall Quizzes and Anki Flashcards",
+    "excerpt": "Passive re-reading wastes hours before exams. Convert raw class notes into structured multiple-choice questions and import-ready Anki CSV flashcards automatically.",
+    "publishedAt": "2026-12-12T08:00:00.000Z",
+    "toolTarget": "quiz-maker",
+    "keywords": [
+      "notes to flashcards",
+      "Anki CSV generator",
+      "active recall quiz maker",
+      "study automation tool"
+    ],
+    "source": "seed",
+    "sections": [
+      {
+        "heading": "Why Active Recall Beats Highlighting Every Time",
+        "body": "Cognitive science consistently shows that testing yourself on key definitions, formulas, and cause-effect relationships produces much higher exam retention than passively re-reading slides. The biggest friction is spending hours manually typing flashcards."
+      },
+      {
+        "heading": "Generate Quizzes and Anki Decks in Seconds",
+        "body": "Paste your lecture outline, textbook summary, or key definitions into the DocForge AI Notes-to-Quiz tool. It extracts core concepts, generates interactive practice questions immediately in your browser, and exports a clean CSV file ready to import directly into Anki."
+      }
+    ]
+  }
+]

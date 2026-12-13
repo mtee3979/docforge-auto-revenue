@@ -1,0 +1,53 @@
+name: DocForge 24/7 Autonomous Growth Engine
+
+on:
+  schedule:
+    # Runs automatically twice daily (08:00 & 20:00 Vietnam time) even when your PC is OFF
+    - cron: "0 1,13 * * *"
+  workflow_dispatch:
+    inputs:
+      posts_per_run:
+        description: "Number of new SEO posts to publish in this run"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+jobs:
+  autonomous-growth-loop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Cỗ máy 2 (Market Radar + Auto SEO + Official Social APIs + Lead Radar)
+        env:
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          FACEBOOK_PAGE_ACCESS_TOKEN: ${{ secrets.FACEBOOK_PAGE_ACCESS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          SEO_POSTS_PER_RUN: ${{ github.event.inputs.posts_per_run || '1' }}
+        run: node automation/run_all.mjs
+
+      - name: Auto-commit new SEO posts, leads & run logs (triggers Vercel auto-deploy)
+        run: |
+          git config user.name "DocForge Growth Bot"
+          git config user.email "bot@docforge.local"
+          git add data/seo-posts.json data/leads.json data/automation-runs.json
+          if git diff --staged --quiet; then
+            echo "No new data changes to commit."
+          else
+            git commit -m "chore(bot): autonomous SEO, leads & growth telemetry update"
+            git push
+          fi

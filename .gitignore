@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# next.js
+.next/
+out/
+build/
+
+# local env files
+.env
+.env*.local
+
+# runtime local db (auto-generated during local testing)
+data/runtime-db.json
+
+# logs
+*.log
+npm-debug.log*
+.DS_Store
