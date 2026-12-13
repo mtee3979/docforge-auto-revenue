@@ -153,8 +153,66 @@ export default function StorePage() {
         ))}
       </div>
 
+      {/* Free vs Pro Comparison Matrix (Baymard SaaS CRO Best Practice) */}
+      <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-extrabold text-slate-900">
+              {locale === "vi"
+                ? "So sánh nhanh: Bản Miễn phí vs Gói Pro (Mua 1 lần)"
+                : "Quick Comparison: Free Tier vs One-Time Pro Pass"}
+            </h2>
+            <p className="text-xs text-slate-500">
+              {locale === "vi"
+                ? "Không thu phí duy trì hàng tháng — cập nhật liên tục mọi nâng cấp mới của Cỗ máy 1."
+                : "Zero monthly subscription — includes every daily Machine 1 upgrade automatically."}
+            </p>
+          </div>
+          <Link
+            href="/changelog"
+            className="text-xs font-semibold text-indigo-600 hover:underline"
+          >
+            {locale === "vi" ? "Xem nhật ký cập nhật hàng ngày ->" : "View daily changelog ->"}
+          </Link>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <tr>
+                <th className="px-3 py-2.5 font-bold">{locale === "vi" ? "Tính năng" : "Capability"}</th>
+                <th className="px-3 py-2.5 font-bold">{locale === "vi" ? "Miễn phí (0₫)" : "Free ($0)"}</th>
+                <th className="px-3 py-2.5 font-bold text-indigo-800">{locale === "vi" ? "Pro Pass (49k / 4.99 USD)" : "Pro Pass ($4.99)"}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td className="px-3 py-2.5 font-semibold">1. ATS CV Scorer</td>
+                <td className="px-3 py-2.5">{locale === "vi" ? "Điểm tổng + 5 từ khóa thiếu" : "Score + top 5 missing keywords"}</td>
+                <td className="px-3 py-2.5 font-semibold text-emerald-700">{locale === "vi" ? "Đầy đủ từ khóa + Mẫu viết Google XYZ + Xuất báo cáo .txt" : "Full keyword gap + Google XYZ rewrites + .txt export"}</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2.5 font-semibold">2. Excel/CSV Cleaner</td>
+                <td className="px-3 py-2.5">{locale === "vi" ? "Tối đa 50 dòng + Sửa lỗi tên miền Email" : "Up to 50 rows + Email typo auto-fix"}</td>
+                <td className="px-3 py-2.5 font-semibold text-emerald-700">{locale === "vi" ? "Không giới hạn số dòng + OWASP CSV Safe + UTF-8 BOM" : "Unlimited rows + OWASP Formula Defense + UTF-8 BOM"}</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2.5 font-semibold">3. Study Quiz &amp; Anki</td>
+                <td className="px-3 py-2.5">{locale === "vi" ? "Tối đa 5 câu trắc nghiệm" : "Up to 5 interactive questions"}</td>
+                <td className="px-3 py-2.5 font-semibold text-emerald-700">{locale === "vi" ? "Không giới hạn + Xuất Anki 2.1.54+ Basic & Cloze + Tags" : "Unlimited + Anki 2.1.54+ Basic & Cloze CSV + Tags"}</td>
+              </tr>
+              <tr>
+                <td className="px-3 py-2.5 font-semibold">4. Invoice + VietQR PDF</td>
+                <td className="px-3 py-2.5">{locale === "vi" ? "Có dòng watermark nhỏ cuối trang" : "Includes small footer watermark"}</td>
+                <td className="px-3 py-2.5 font-semibold text-emerald-700">{locale === "vi" ? "Sạch 100% không watermark + Bộ 35 Checklist Báo giá/CV" : "100% watermark-free + 35-Point ATS & Proposal Checklist"}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       {!isPro && (
-        <div className="mt-8 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600">
+        <div className="mt-6 flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600">
           <Lock className="h-4 w-4 shrink-0 text-slate-400" />
           <span>
             {locale === "vi"

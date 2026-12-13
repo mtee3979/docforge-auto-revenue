@@ -31,6 +31,7 @@ interface DashboardData {
     totalCostVnd: number;
     netProfitVnd: number;
     usdToVndRate: number;
+    subscribersCount?: number;
   };
   utmBreakdown: Record<string, number>;
   recentOrders: Array<{
@@ -91,6 +92,17 @@ interface DashboardData {
       verification: string;
     };
     nextCycleHypothesis: string;
+  }>;
+  seedingPacks?: Array<{
+    packId: string;
+    createdAt: string;
+    toolFocus: string;
+    theme: string;
+    engine: string;
+    fbGroupVi: string;
+    linkedinThreadsEn: string;
+    tiktok30sScriptVi: string;
+    ctaUrl: string;
   }>;
 }
 
@@ -288,10 +300,10 @@ export default function DashboardPage() {
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <p className="text-xs font-semibold uppercase text-slate-500">Traffic &amp; Tài sản SEO</p>
+          <p className="text-xs font-semibold uppercase text-slate-500">Traffic, SEO &amp; Retention</p>
           <p className="mt-2 text-2xl font-extrabold text-slate-900">{data.seoPostsCount} bài SEO</p>
           <p className="mt-1 text-xs text-slate-500">
-            {m.pageviews} views • {m.toolRuns} lượt dùng tool • {m.aiChats} chat AI
+            {m.pageviews} views • {m.toolRuns} tool runs • {m.subscribersCount || 0} subscribers
           </p>
         </div>
       </div>
@@ -577,6 +589,95 @@ export default function DashboardPage() {
               </p>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Commercial Seeding Studio (Daily Multi-Platform Packs + UTM Attribution) */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">
+              Commercial Seeding Studio (Tự sinh mỗi 12 giờ — Copy 1-Click, Không Spam Nick Ảo)
+            </h2>
+            <p className="mt-1 text-xs text-slate-500">
+              AI tự viết bộ bài chia sẻ giá trị gắn sẵn link UTM theo dõi chuyển đổi cho Facebook Group VN, LinkedIn/Threads Quốc tế và kịch bản quay màn hình 30 giây TikTok/Reels.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-1.5 text-[11px]">
+            {Object.entries(data.utmBreakdown || {}).slice(0, 6).map(([src, count]) => (
+              <span key={src} className="rounded-full bg-slate-100 px-2.5 py-0.5 font-mono text-slate-700">
+                utm={src}: {count}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-4">
+          {!data.seedingPacks || data.seedingPacks.length === 0 ? (
+            <p className="rounded-xl bg-slate-50 p-4 text-xs text-slate-500">
+              Chưa có gói Seeding nào. Chạy <code>npm run bot:seeding</code> hoặc chờ GitHub Actions chạy định kỳ.
+            </p>
+          ) : (
+            data.seedingPacks.slice(0, 4).map((pack) => (
+              <div key={pack.packId} className="rounded-xl border border-slate-200 p-4 text-xs space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono font-bold text-slate-900">{pack.packId}</span>
+                    <span className="rounded bg-indigo-50 px-2 py-0.5 font-semibold text-indigo-800">
+                      Tool: {pack.toolFocus}
+                    </span>
+                    <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-600">{pack.engine}</span>
+                  </div>
+                  <span className="font-mono text-slate-400">{pack.createdAt.replace("T", " ").slice(0, 16)}</span>
+                </div>
+                <p className="font-semibold text-slate-900">{pack.theme}</p>
+
+                <div className="grid gap-3 md:grid-cols-3">
+                  <div className="rounded-lg bg-slate-50 p-3 flex flex-col justify-between">
+                    <div>
+                      <p className="font-bold text-slate-800">1. Facebook Group (VN Storytelling)</p>
+                      <p className="mt-1.5 whitespace-pre-line text-slate-700">{pack.fbGroupVi}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard?.writeText(pack.fbGroupVi)}
+                      className="mt-2 inline-flex items-center gap-1 self-start rounded bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800"
+                    >
+                      <Copy className="h-3 w-3" /> Copy bài FB Group
+                    </button>
+                  </div>
+
+                  <div className="rounded-lg bg-slate-50 p-3 flex flex-col justify-between">
+                    <div>
+                      <p className="font-bold text-slate-800">2. LinkedIn / Threads (Global EN)</p>
+                      <p className="mt-1.5 whitespace-pre-line text-slate-700">{pack.linkedinThreadsEn}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard?.writeText(pack.linkedinThreadsEn)}
+                      className="mt-2 inline-flex items-center gap-1 self-start rounded bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800"
+                    >
+                      <Copy className="h-3 w-3" /> Copy EN Post
+                    </button>
+                  </div>
+
+                  <div className="rounded-lg bg-slate-50 p-3 flex flex-col justify-between">
+                    <div>
+                      <p className="font-bold text-slate-800">3. Kịch bản TikTok / Reels 30s</p>
+                      <p className="mt-1.5 whitespace-pre-line text-slate-700">{pack.tiktok30sScriptVi}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => navigator.clipboard?.writeText(pack.tiktok30sScriptVi)}
+                      className="mt-2 inline-flex items-center gap-1 self-start rounded bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-slate-800"
+                    >
+                      <Copy className="h-3 w-3" /> Copy Script 30s
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>

@@ -303,6 +303,20 @@ async function runAudit() {
     "CSV deduplication avoids delimiter collision on cells containing '||'"
   );
 
+  const emailTypoCsv = "Name,Email\nAn,AN@GMIAL.COM\nBinh,binh@yaho.com\nChi,chi@outlok.com";
+  const cleanedTypo = engine.cleanCsvData(
+    emailTypoCsv,
+    { deduplicate: true, trimSpaces: true, normalizeVnPhone: false, lowercaseEmails: true, fixEmailTypos: true, titleCaseNames: true },
+    true
+  );
+  check(
+    cleanedTypo.emailTyposFixed === 3 &&
+      cleanedTypo.rows[0][1] === "an@gmail.com" &&
+      cleanedTypo.rows[1][1] === "binh@yahoo.com" &&
+      cleanedTypo.rows[2][1] === "chi@outlook.com",
+    "CSV CRM email typo auto-fixer corrects gmial.com, yaho.com & outlok.com cleanly"
+  );
+
   // Test 1C: Quiz & Anki Flashcard Maker (Free cap vs Pro unlimited + Anki Cloze & Tags)
   const sampleNotes = Array.from({ length: 8 }, (_, i) => `Concept ${i + 1}: Detailed definition number ${i + 1} for study`).join("\n");
   const quizFree = engine.generateStudyQuiz(sampleNotes, false);

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, KeyRound, Globe, BarChart3, ShoppingBag, BookOpen, Wrench, X } from "lucide-react";
+import { Sparkles, KeyRound, Globe, BarChart3, ShoppingBag, BookOpen, Wrench, X, History } from "lucide-react";
 import { useApp } from "./LanguageProvider";
 
 export function Navbar() {
@@ -18,7 +18,8 @@ export function Navbar() {
     { href: "/", labelVi: "4 Công cụ AI", labelEn: "4 AI Tools", icon: Wrench },
     { href: "/store", labelVi: "Cửa hàng Số", labelEn: "Digital Store", icon: ShoppingBag },
     { href: "/blog", labelVi: "Thư viện SEO", labelEn: "SEO Guides", icon: BookOpen },
-    { href: "/dashboard", labelVi: "P&L Dashboard", labelEn: "P&L Dashboard", icon: BarChart3 },
+    { href: "/changelog", labelVi: "Cập nhật", labelEn: "Updates", icon: History },
+    { href: "/dashboard", labelVi: "P&L", labelEn: "P&L", icon: BarChart3 },
   ];
 
   async function handleActivate(e: React.FormEvent) {

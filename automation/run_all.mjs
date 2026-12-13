@@ -4,6 +4,7 @@ import path from "path";
 import { generateSeoPosts } from "./seo_generator.mjs";
 import { distributePosts } from "./social_distributor.mjs";
 import { runLeadRadar } from "./lead_radar.mjs";
+import { generateSeedingPack } from "./seeding_studio.mjs";
 
 const RUNS_FILE = path.join(process.cwd(), "data", "automation-runs.json");
 
@@ -14,6 +15,7 @@ async function main() {
   const seoResult = await generateSeoPosts(Number(process.env.SEO_POSTS_PER_RUN || 1));
   const socialResults = await distributePosts(seoResult.created);
   const leadResult = await runLeadRadar();
+  const seedingPack = await generateSeedingPack();
 
   const socialSuccessCount = socialResults.filter((r) => r.ok).length;
 
@@ -28,8 +30,8 @@ async function main() {
     status: "SUCCESS",
     notes:
       seoResult.created.length > 0
-        ? `Published SEO: ${seoResult.created.map((p) => p.slug).join(", ")}`
-        : "All curated backlog topics already published; scanned leads & signals.",
+        ? `SEO: ${seoResult.created.map((p) => p.slug).join(", ")} | Seeding: ${seedingPack.packId} (${seedingPack.toolFocus})`
+        : `Seeding Pack: ${seedingPack.packId} (${seedingPack.toolFocus}) | Scanned leads & signals.`,
   };
 
   const history = fs.existsSync(RUNS_FILE)

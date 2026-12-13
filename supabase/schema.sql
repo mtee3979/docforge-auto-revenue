@@ -63,6 +63,13 @@ create table if not exists feedback (
   created_at timestamptz not null default now()
 );
 
+create table if not exists subscribers (
+  email text primary key,
+  locale text default 'vi',
+  utm_source text default 'direct',
+  created_at timestamptz not null default now()
+);
+
 create index if not exists idx_orders_status on orders(status);
 create index if not exists idx_events_type on analytics_events(event_type);
 create index if not exists idx_leads_status on leads(status);

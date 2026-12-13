@@ -91,12 +91,32 @@ export interface EvolutionRecord {
   nextCycleHypothesis: string;
 }
 
+export interface SubscriberRecord {
+  email: string;
+  locale: string;
+  utm_source: string;
+  created_at: string;
+}
+
+export interface SeedingPack {
+  packId: string;
+  createdAt: string;
+  toolFocus: string;
+  theme: string;
+  engine: string;
+  fbGroupVi: string;
+  linkedinThreadsEn: string;
+  tiktok30sScriptVi: string;
+  ctaUrl: string;
+}
+
 interface LocalDbShape {
   orders: OrderRecord[];
   licenses: LicenseRecord[];
   events: AnalyticsEvent[];
   leadStatuses: Record<string, "NEW" | "APPROVED" | "DISMISSED">;
   feedback: FeedbackRecord[];
+  subscribers: SubscriberRecord[];
 }
 
 function hasSupabase(): boolean {
@@ -141,7 +161,7 @@ function resolveLocalDbPath(): string {
 function readLocalDb(): LocalDbShape {
   const dbPath = resolveLocalDbPath();
   if (!fs.existsSync(dbPath)) {
-    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [] };
+    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [], subscribers: [] };
   }
   try {
     const parsed = JSON.parse(fs.readFileSync(dbPath, "utf8"));
@@ -151,9 +171,10 @@ function readLocalDb(): LocalDbShape {
       events: Array.isArray(parsed.events) ? parsed.events : [],
       leadStatuses: parsed.leadStatuses && typeof parsed.leadStatuses === "object" ? parsed.leadStatuses : {},
       feedback: Array.isArray(parsed.feedback) ? parsed.feedback : [],
+      subscribers: Array.isArray(parsed.subscribers) ? parsed.subscribers : [],
     };
   } catch {
-    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [] };
+    return { orders: [], licenses: [], events: [], leadStatuses: {}, feedback: [], subscribers: [] };
   }
 }
 
@@ -480,15 +501,58 @@ export async function resolveFeedback(id: string): Promise<boolean> {
   return true;
 }
 
+export function listSeedingPacks(): SeedingPack[] {
+  const filePath = path.join(process.cwd(), "data", "seeding-packs.json");
+  if (!fs.existsSync(filePath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveSubscriber(sub: SubscriberRecord): Promise<void> {
+  if (hasSupabase()) {
+    await supabaseFetch("subscribers", {
+      method: "POST",
+      body: sub,
+      prefer: "resolution=merge-duplicates",
+    });
+    return;
+  }
+  const db = readLocalDb();
+  if (!db.subscribers.some((s) => s.email === sub.email)) {
+    db.subscribers.unshift(sub);
+    writeLocalDb(db);
+  }
+}
+
+export async function listSubscribers(limit = 100): Promise<SubscriberRecord[]> {
+  if (hasSupabase()) {
+    try {
+      const rows = await supabaseFetch("subscribers", {
+        query: `order=created_at.desc&limit=${limit}`,
+      });
+      return Array.isArray(rows) ? rows : [];
+    } catch {
+      return [];
+    }
+  }
+  return readLocalDb().subscribers.slice(0, limit);
+}
+
 export async function getDashboardSummary() {
-  const [orders, events, leads, feedback] = await Promise.all([
+  const [orders, events, leads, feedback, subscribers] = await Promise.all([
     listOrders(200),
     listEvents(1000),
     listLeads(),
     listFeedback(40),
+    listSubscribers(100),
   ]);
   const runs = listAutomationRuns();
   const evolutionLogs = listEvolutionLogs();
+  const seedingPacks = listSeedingPacks();
 
   const paidOrders = orders.filter((o) => o.status === "PAID");
   const pendingOrders = orders.filter((o) => o.status === "PENDING");
@@ -537,6 +601,7 @@ export async function getDashboardSummary() {
       totalCostVnd,
       netProfitVnd,
       usdToVndRate: appConfig.finance.usdToVndRate,
+      subscribersCount: subscribers.length,
     },
     utmBreakdown: utmCounts,
     recentOrders: orders.slice(0, 30),
@@ -544,5 +609,6 @@ export async function getDashboardSummary() {
     leads: leads.slice(0, 30),
     feedback: feedback.slice(0, 30),
     evolutionLogs: evolutionLogs.slice(0, 20),
+    seedingPacks: seedingPacks.slice(0, 12),
   };
 }

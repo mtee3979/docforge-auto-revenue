@@ -64,13 +64,42 @@ Active Recall: A study method where learners actively test themselves on materia
 Programmatic SEO: Generating structured, search-intent web pages from data templates to capture organic search traffic at scale.`;
 
 export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab }) {
-  const { locale, isPro, trackClientEvent } = useApp();
+  const { locale, isPro, utmSource, trackClientEvent } = useApp();
   const [activeTab, setActiveTab] = useState<ToolTab>(initialTab);
 
-  // Tool 1: ATS CV state
+  // Tool 1: ATS CV state + local score progression history (retention stickiness)
   const [cvText, setCvText] = useState(SAMPLE_CV);
   const [jdText, setJdText] = useState(SAMPLE_JD);
   const [atsRan, setAtsRan] = useState(true);
+  const [atsHistory, setAtsHistory] = useState<Array<{ score: number; at: string }>>([]);
+
+  // Retention subscriber strip state
+  const [subEmail, setSubEmail] = useState("");
+  const [subDone, setSubDone] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("docforge_ats_history");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) setAtsHistory(parsed.slice(0, 5));
+      }
+    } catch {}
+  }, []);
+
+  async function submitSubscriber(e: React.FormEvent) {
+    e.preventDefault();
+    if (!subEmail.trim()) return;
+    const res = await fetch("/api/subscribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: subEmail.trim(), locale, utm_source: utmSource }),
+    });
+    if (res.ok) {
+      setSubDone(true);
+      setSubEmail("");
+    }
+  }
 
   // Tool 2: CSV Cleaner state
   const [csvRaw, setCsvRaw] = useState(SAMPLE_CSV);
@@ -254,12 +283,33 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               onClick={() => {
                 setAtsRan(true);
                 trackClientEvent("tool_run", "cv-ats");
+                const fresh = analyzeCvAgainstJd(cvText, jdText, isPro);
+                const next = [
+                  { score: fresh.score, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) },
+                  ...atsHistory,
+                ].slice(0, 5);
+                setAtsHistory(next);
+                try {
+                  localStorage.setItem("docforge_ats_history", JSON.stringify(next));
+                } catch {}
               }}
               className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
             >
-              {locale === "vi" ? "Chấm điểm lại" : "Re-score Now"}
+              {locale === "vi" ? "Chấm điểm & Lưu tiến độ" : "Score & Save Progress"}
             </button>
           </div>
+          {atsHistory.length > 0 && (
+            <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs text-slate-600">
+              <span className="font-semibold text-slate-800">
+                {locale === "vi" ? "Lịch sử tiến độ CV của bạn:" : "Your saved CV score history:"}
+              </span>
+              {atsHistory.map((h, i) => (
+                <span key={i} className="rounded bg-white px-2 py-0.5 font-mono border border-slate-200">
+                  {h.score}/100 ({h.at})
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="grid gap-4 md:grid-cols-2">
             <div>
@@ -462,6 +512,12 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               <span>
                 {locale === "vi" ? "Email đã sửa:" : "Emails fixed:"} <strong>{csvResult.emailsFixed}</strong>
               </span>
+              {csvResult.emailTyposFixed > 0 && (
+                <span className="text-indigo-700 font-semibold">
+                  {locale === "vi" ? "Sửa lỗi gõ tên miền:" : "Domain typos fixed:"}{" "}
+                  <strong>{csvResult.emailTyposFixed}</strong>
+                </span>
+              )}
               {csvResult.formulasNeutralized > 0 && (
                 <span className="inline-flex items-center gap-1 text-emerald-700">
                   <ShieldCheck className="h-3.5 w-3.5" />
@@ -1016,6 +1072,47 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                   : "Submit to Evolver"}
               </button>
             </div>
+          </form>
+        )}
+      </div>
+
+      {/* Retention Loop: Daily Upgrades & Free Templates Newsletter Strip */}
+      <div className="no-print mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-indigo-200 bg-indigo-50/70 px-5 py-3.5">
+        <div className="text-xs text-slate-700">
+          <p className="font-bold text-slate-900">
+            {locale === "vi"
+              ? "Cỗ máy 1 tự cập nhật mỗi ngày — Nhận thông báo tính năng mới & mẫu miễn phí"
+              : "Updated daily by AI — Get notified on new Pro tools & free weekly templates"}
+          </p>
+          <p className="mt-0.5 text-slate-600">
+            {locale === "vi" ? "Xem những gì vừa được nâng cấp hôm nay tại " : "See what shipped today in our "}
+            <Link href="/changelog" className="font-semibold text-indigo-700 underline">
+              {locale === "vi" ? "Nhật ký cập nhật (/changelog)" : "Daily Changelog"}
+            </Link>
+            .
+          </p>
+        </div>
+
+        {subDone ? (
+          <span className="rounded-lg bg-emerald-100 px-3 py-1.5 text-xs font-bold text-emerald-800">
+            {locale === "vi" ? "Đã đăng ký nhận cập nhật!" : "Subscribed!"}
+          </span>
+        ) : (
+          <form onSubmit={submitSubscriber} className="flex flex-wrap gap-2">
+            <input
+              type="email"
+              required
+              value={subEmail}
+              onChange={(e) => setSubEmail(e.target.value)}
+              placeholder={locale === "vi" ? "Email nhận mẫu mới (0 spam)..." : "Your email (zero spam)..."}
+              className="w-56 rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs focus:border-indigo-600 focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+            >
+              {locale === "vi" ? "Theo dõi cập nhật" : "Get Updates"}
+            </button>
           </form>
         )}
       </div>

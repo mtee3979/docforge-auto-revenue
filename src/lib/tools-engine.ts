@@ -203,6 +203,7 @@ export interface CsvCleanOptions {
   trimSpaces: boolean;
   normalizeVnPhone: boolean;
   lowercaseEmails: boolean;
+  fixEmailTypos?: boolean;
   titleCaseNames: boolean;
 }
 
@@ -214,9 +215,37 @@ export interface CsvCleanResult {
   duplicatesRemoved: number;
   phonesFixed: number;
   emailsFixed: number;
+  emailTyposFixed: number;
   formulasNeutralized: number;
   truncatedFreeLimit: boolean;
   csvOutputWithBom: string;
+}
+
+const COMMON_EMAIL_DOMAIN_TYPOS: Record<string, string> = {
+  "gmial.com": "gmail.com",
+  "gamil.com": "gmail.com",
+  "gnail.com": "gmail.com",
+  "gmaill.com": "gmail.com",
+  "gmail.con": "gmail.com",
+  "gmail.co": "gmail.com",
+  "gmail.cm": "gmail.com",
+  "yaho.com": "yahoo.com",
+  "yahoo.con": "yahoo.com",
+  "yahooo.com": "yahoo.com",
+  "outlok.com": "outlook.com",
+  "outlook.con": "outlook.com",
+  "hotmial.com": "hotmail.com",
+  "hotmal.com": "hotmail.com",
+  "iclod.com": "icloud.com",
+};
+
+function fixCommonEmailTypo(lowerEmail: string): { value: string; fixedTypo: boolean } {
+  const atIdx = lowerEmail.lastIndexOf("@");
+  if (atIdx <= 0) return { value: lowerEmail, fixedTypo: false };
+  const domain = lowerEmail.slice(atIdx + 1);
+  const replacement = COMMON_EMAIL_DOMAIN_TYPOS[domain];
+  if (!replacement) return { value: lowerEmail, fixedTypo: false };
+  return { value: `${lowerEmail.slice(0, atIdx + 1)}${replacement}`, fixedTypo: true };
 }
 
 // Quote-aware delimiter detector that ignores delimiters & newlines inside RFC-4180 quoted headers
@@ -409,6 +438,7 @@ export function cleanCsvData(
       duplicatesRemoved: 0,
       phonesFixed: 0,
       emailsFixed: 0,
+      emailTyposFixed: 0,
       formulasNeutralized: 0,
       truncatedFreeLimit: false,
       csvOutputWithBom: "",
@@ -426,6 +456,7 @@ export function cleanCsvData(
       duplicatesRemoved: 0,
       phonesFixed: 0,
       emailsFixed: 0,
+      emailTyposFixed: 0,
       formulasNeutralized: 0,
       truncatedFreeLimit: false,
       csvOutputWithBom: "",
@@ -458,11 +489,13 @@ export function cleanCsvData(
   let duplicatesRemoved = 0;
   let phonesFixed = 0;
   let emailsFixed = 0;
+  let emailTyposFixed = 0;
   let formulasNeutralized = headers.filter((h) => neutralizeFormulaCell(h).neutralized).length;
 
   for (const rawCells of activeRows) {
     let rowPhonesFixed = 0;
     let rowEmailsFixed = 0;
+    let rowEmailTyposFixed = 0;
     let rowFormulasNeutralized = 0;
 
     const cells = headers.map((_, idx) => {
@@ -472,14 +505,21 @@ export function cleanCsvData(
         cell = cell.trim().replace(/[ \t]{2,}/g, " ");
       }
       if (
-        options.lowercaseEmails &&
+        (options.lowercaseEmails || options.fixEmailTypos !== false) &&
         cell.length <= 254 &&
         cell.includes("@") &&
         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cell)
       ) {
-        const lower = cell.toLowerCase();
-        if (lower !== cell) rowEmailsFixed++;
-        cell = lower;
+        let updated = options.lowercaseEmails ? cell.toLowerCase() : cell;
+        if (options.fixEmailTypos !== false) {
+          const typoFix = fixCommonEmailTypo(updated.toLowerCase());
+          if (typoFix.fixedTypo) {
+            rowEmailTyposFixed++;
+            updated = typoFix.value;
+          }
+        }
+        if (updated !== cell) rowEmailsFixed++;
+        cell = updated;
       }
       const shouldCheckPhone =
         options.normalizeVnPhone &&
@@ -514,6 +554,7 @@ export function cleanCsvData(
 
     phonesFixed += rowPhonesFixed;
     emailsFixed += rowEmailsFixed;
+    emailTyposFixed += rowEmailTyposFixed;
     formulasNeutralized += rowFormulasNeutralized;
     cleanedRows.push(cells);
   }
@@ -531,6 +572,7 @@ export function cleanCsvData(
     duplicatesRemoved,
     phonesFixed,
     emailsFixed,
+    emailTyposFixed,
     formulasNeutralized,
     truncatedFreeLimit,
     csvOutputWithBom: `\uFEFF${csvBody}`,

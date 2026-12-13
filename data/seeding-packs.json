@@ -1,0 +1,13 @@
+[
+  {
+    "packId": "SEED-20261213-01",
+    "createdAt": "2026-12-13T12:38:45.417Z",
+    "toolFocus": "cv-ats",
+    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Nhiều bạn thắc mắc tại sao portfolio thiết kế cực kỳ bắt mắt, layout sáng tạo nhưng vẫn rớt vòng gửi xe công ty công nghệ. Lý do đơn giản: hệ thống ATS (Applicant Tracking System) không đọc được các định dạng phức tạp như text box, bảng biểu nhiều cột hay đồ họa chìm.\n\n3 mẹo tối ưu CV để qua cửa ATS:\n1. Dùng định dạng 1 cột đơn giản, tránh xa đồ họa rườm rà.\n2. Chèn keyword chính xác từ JD vào phần kinh nghiệm.\n3. Lưu file dạng PDF chuẩn text-selectable (không phải scan ảnh).\n\nĐể biết CV của mình đang bị lỗi format nào mà ATS dễ bỏ sót, mình hay tự test nhanh bằng bộ công cụ check ATS của DocForge AI hoàn toàn miễn phí tại đây: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools",
+    "linkedinThreadsEn": "Spent hours designing a gorgeous two-column resume only to get auto-rejected in seconds? Your layout might be killing your chances with ATS (Applicant Tracking System) parsers. Keep it single-column, ditch text boxes, and match the job description keywords. Test how readable your CV actually is before hitting apply using our free checker at https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Tại sao CV màu mè, thiết kế Canva cực đẹp của bạn lại bị AI của công ty từ chối ngay lập tức? Xem ngay clip này.\n[3-23s Demo] Đây là giao diện CV 2 cột nhiều hình ảnh khi máy quét ATS đọc: toàn bộ chữ bị đảo lộn vị trí, mất sạch kinh nghiệm. Thay vì đoán mò, bạn chỉ cần truy cập DocForge AI, kéo thả CV vào mục quét ATS để hệ thống tự động chỉ ra lỗi format và chấm điểm tỉ lệ vượt qua vòng lọc hồ sơ ngay lập tức.\n[23-30s CTA] Link công cụ hoàn toàn miễn phí mình để ngay ở phần bio/mô tả bên dưới nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
+  }
+]
