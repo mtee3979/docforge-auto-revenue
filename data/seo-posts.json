@@ -1,5 +1,34 @@
 [
   {
+    "slug": "bien-ghi-chu-mon-hoc-thanh-bo-cau-hoi-trac-nghiem-va-flashcard-anki-tu-dong",
+    "lang": "vi",
+    "title": "Biến Ghi Chú Thành Trắc Nghiệm & Anki Tự Động Miễn Phí",
+    "excerpt": "Hướng dẫn cách tạo đề trắc nghiệm từ ghi chú và xuất flashcard Anki CSV tự động giúp ôn thi đại học hiệu quả với phương pháp Active Recall.",
+    "publishedAt": "2026-12-13T14:27:09.592Z",
+    "toolTarget": "quiz-maker",
+    "keywords": [
+      "tạo đề trắc nghiệm từ ghi chú",
+      "xuất flashcard Anki CSV",
+      "phương pháp Active Recall",
+      "ôn thi đại học hiệu quả"
+    ],
+    "source": "gemini:gemini-3.5-flash-lite",
+    "sections": [
+      {
+        "heading": "Hiệu quả ôn thi đại học với phương pháp Active Recall và Flashcard",
+        "body": "Ôn thi đại học khối lượng kiến thức khổng lồ đòi hỏi phương pháp khoa học thay vì đọc lại tài liệu thụ động. Phương pháp Active Recall (chủ động hồi tưởng) kích thích não bộ truy xuất thông tin, kết hợp cùng Spaced Repetition (lặp lại ngắt quãng) qua Anki giúp ghi nhớ sâu đến 90% kiến thức dài hạn. Thay vì mất hàng giờ tự viết thẻ thủ công hay soạn câu hỏi kiểm tra, việc tự động hóa khâu chuẩn bị tài liệu sẽ giúp bạn tối ưu hóa thời gian, tập trung hoàn toàn vào việc tư duy và giải đề."
+      },
+      {
+        "heading": "Quy trình 3 bước tạo đề trắc nghiệm từ ghi chú và xuất file Anki CSV",
+        "body": "Đầu tiên, hãy tổng hợp toàn bộ tài liệu, slide bài giảng hoặc tóm tắt lý thuyết môn học thành một văn bản sạch. Bước thứ hai, phân tích văn bản để trích xuất các khái niệm cốt lõi, định nghĩa và công thức quan trọng thành câu hỏi. Cuối cùng, định dạng dữ liệu thành các trường câu hỏi và câu trả lời để xuất file CSV. File này sau đó được nhập trực tiếp vào phần mềm Anki hoặc các nền tảng trắc nghiệm trực tuyến chỉ với vài cú nhấp chuột, sẵn sàng cho các phiên luyện tập hàng ngày."
+      },
+      {
+        "heading": "Tự động hóa toàn bộ quy trình với DocForge AI Quiz Maker miễn phí",
+        "body": "Đừng tốn thời gian soạn thảo thủ công khi bạn có thể làm điều này trong vài giây. Truy cập ngay công cụ quiz-maker trên DocForge AI, dán đoạn ghi chú môn học của bạn vào hệ thống. AI sẽ tự động phân tích ngữ cảnh, tạo ra bộ câu hỏi trắc nghiệm chuẩn xác và hỗ trợ xuất flashcard Anki CSV hoàn toàn miễn phí, không cần đăng ký phức tạp."
+      }
+    ]
+  },
+  {
     "slug": "how-to-clean-messy-csv-files-and-remove-duplicates-before-importing-to-excel",
     "lang": "en",
     "title": "How to Clean Messy CSV Files & Remove Duplicates for Excel",
