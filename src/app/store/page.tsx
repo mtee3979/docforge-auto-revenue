@@ -148,6 +148,14 @@ export default function StorePage() {
               >
                 {locale === "vi" ? "Thanh toán Quốc tế (Gumroad / PayPal)" : "Global Checkout (Gumroad / PayPal)"}
               </Link>
+              <Link
+                href={`/checkout?product=${p.id}&market=SOLANA_DEVNET`}
+                className="block rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-center text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+              >
+                {locale === "vi"
+                  ? `Thanh toán Solana Devnet (${p.priceUsd.toFixed(2)} USDC)`
+                  : `Pay with Solana Devnet (${p.priceUsd.toFixed(2)} USDC)`}
+              </Link>
             </div>
           </div>
         ))}

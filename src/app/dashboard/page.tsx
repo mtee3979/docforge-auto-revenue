@@ -24,6 +24,8 @@ interface DashboardData {
     checkoutOpens: number;
     pendingOrders: number;
     paidOrders: number;
+    solanaDevnetPaidOrders?: number;
+    solanaDevnetUsdcVolume?: number;
     conversionRatePct: number;
     revenueVndDirect: number;
     revenueUsdDirect: number;
@@ -332,6 +334,9 @@ export default function DashboardPage() {
           </p>
           <p className="mt-1 text-xs text-slate-500">
             VN: {m.revenueVndDirect.toLocaleString("vi-VN")}₫ | Global: ${m.revenueUsdDirect} USD
+          </p>
+          <p className="mt-0.5 text-[11px] font-medium text-emerald-700">
+            Solana Devnet Test: {m.solanaDevnetPaidOrders ?? 0} orders ({(m.solanaDevnetUsdcVolume ?? 0).toFixed(2)} USDC — excluded from fiat P&amp;L)
           </p>
         </div>
 

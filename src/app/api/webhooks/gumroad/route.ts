@@ -47,6 +47,12 @@ export async function POST(req: NextRequest) {
 
     let orderCode = customOrderCode;
     const existing = orderCode ? await getOrderByCode(orderCode) : null;
+    if (existing && existing.market !== "GLOBAL") {
+      return NextResponse.json(
+        { error: `Order ${existing.order_code} belongs to ${existing.market} rail, not Gumroad GLOBAL.` },
+        { status: 409 }
+      );
+    }
 
     if (!existing) {
       orderCode = orderCode || generateOrderCode();

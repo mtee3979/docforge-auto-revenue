@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, KeyRound, Globe, BarChart3, ShoppingBag, BookOpen, Wrench, X, History } from "lucide-react";
+import { Sparkles, KeyRound, Globe, BarChart3, ShoppingBag, BookOpen, Wrench, X, History, Coins } from "lucide-react";
 import { useApp } from "./LanguageProvider";
 
 export function Navbar() {
@@ -16,6 +16,7 @@ export function Navbar() {
 
   const navItems = [
     { href: "/", labelVi: "4 Công cụ AI", labelEn: "4 AI Tools", icon: Wrench },
+    { href: "/solana", labelVi: "Pay-Sol & MCP", labelEn: "Pay-Sol & MCP", icon: Coins },
     { href: "/store", labelVi: "Cửa hàng Số", labelEn: "Digital Store", icon: ShoppingBag },
     { href: "/blog", labelVi: "Thư viện SEO", labelEn: "SEO Guides", icon: BookOpen },
     { href: "/changelog", labelVi: "Cập nhật", labelEn: "Updates", icon: History },

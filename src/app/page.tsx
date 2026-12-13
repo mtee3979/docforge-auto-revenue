@@ -37,6 +37,12 @@ export default function HomePage() {
               >
                 Xem gói Pro &amp; Sản phẩm số (từ 49k / 4.99 USD)
               </Link>
+              <Link
+                href="/solana"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-300 bg-emerald-50 px-5 py-3 text-sm font-semibold text-emerald-900 hover:bg-emerald-100"
+              >
+                DocForge Pay-Sol (Solana Devnet USDC + AI/MCP)
+              </Link>
             </div>
           </div>
 
@@ -131,6 +137,12 @@ export default function HomePage() {
                   className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-center text-xs font-semibold text-slate-800 hover:bg-slate-50"
                 >
                   Global Checkout (${p.priceUsd.toFixed(2)} — Card / PayPal)
+                </Link>
+                <Link
+                  href={`/checkout?product=${p.id}&market=SOLANA_DEVNET`}
+                  className="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-center text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+                >
+                  Solana Devnet USDC ({p.priceUsd.toFixed(2)} USDC — 0đ Test)
                 </Link>
               </div>
             </div>

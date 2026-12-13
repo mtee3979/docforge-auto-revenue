@@ -23,6 +23,12 @@ export async function POST(req: NextRequest) {
     const txId = String(resource.id || `PP-${Date.now()}`);
 
     const existing = customCode ? await getOrderByCode(customCode) : null;
+    if (existing && existing.market !== "GLOBAL") {
+      return NextResponse.json(
+        { error: `Order ${existing.order_code} belongs to ${existing.market} rail, not PayPal GLOBAL.` },
+        { status: 409 }
+      );
+    }
     const orderCode = existing?.order_code || customCode || generateOrderCode();
     const productId = existing?.product_id || "pro-pass";
 

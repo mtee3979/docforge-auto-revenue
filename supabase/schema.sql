@@ -7,12 +7,12 @@ create table if not exists orders (
   order_code text primary key,
   product_id text not null,
   product_name text not null,
-  market text not null default 'VN', -- 'VN' | 'GLOBAL'
-  currency text not null default 'VND', -- 'VND' | 'USD'
+  market text not null default 'VN', -- 'VN' | 'GLOBAL' | 'SOLANA_DEVNET'
+  currency text not null default 'VND', -- 'VND' | 'USD' | 'USDC'
   amount numeric not null,
   customer_email text,
   customer_name text,
-  payment_method text not null default 'VIETQR_CASSO', -- 'VIETQR_CASSO' | 'GUMROAD' | 'PAYPAL' | 'SANDBOX'
+  payment_method text not null default 'VIETQR_CASSO', -- 'VIETQR_CASSO' | 'GUMROAD' | 'PAYPAL' | 'SOLANA_DEVNET_USDC' | 'SANDBOX'
   status text not null default 'PENDING', -- 'PENDING' | 'PAID' | 'FAILED'
   license_key text,
   provider_tx_id text,
@@ -71,6 +71,7 @@ create table if not exists subscribers (
 );
 
 create index if not exists idx_orders_status on orders(status);
+create unique index if not exists idx_orders_provider_tx_id_unique on orders(provider_tx_id) where provider_tx_id is not null;
 create index if not exists idx_events_type on analytics_events(event_type);
 create index if not exists idx_leads_status on leads(status);
 create index if not exists idx_feedback_status on feedback(status);

@@ -16,18 +16,22 @@
     "bot:all": "node automation/run_all.mjs",
     "audit:m1": "node tests/machine1-audit.mjs",
     "audit:m4": "node tests/machine4-sixsigma-audit.mjs",
+    "audit:solana": "node tests/solana-mcp-audit.mjs",
+    "mcp:stdio": "node mcp/docforge-pay-sol-mcp.mjs",
     "bot:evolve": "node automation/machine1_evolver.mjs",
     "bot:hunt": "node automation/opportunity_hunter.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",
     "next": "^15.5.12",
+    "qrcode": "^1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.8",
     "@types/node": "^22.15.29",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.5",
     "postcss": "^8.5.4",

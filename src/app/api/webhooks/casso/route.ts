@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { appConfig } from "@/lib/config";
 import { generateLicenseKey } from "@/lib/license";
-import { getOrderByCode, markOrderPaid, trackEvent } from "@/lib/store";
+import { getOrderByCode, getOrderByProviderTxId, markOrderPaid, trackEvent } from "@/lib/store";
 
 interface NormalizedBankTx {
   description: string;
@@ -95,8 +95,18 @@ export async function POST(req: NextRequest) {
       const orderCode = match[0];
       const order = await getOrderByCode(orderCode);
       if (!order) continue;
+      // Strict market/currency guard: Casso VND transfers must NEVER settle SOLANA_DEVNET (USDC) or GLOBAL (USD) orders
+      if (order.market !== "VN" || order.currency !== "VND") {
+        processed.push({ orderCode, status: "WRONG_MARKET" });
+        continue;
+      }
       if (order.status === "PAID") {
         processed.push({ orderCode, status: "ALREADY_PAID", licenseKey: order.license_key });
+        continue;
+      }
+      const existingTxOrder = await getOrderByProviderTxId(tx.txId);
+      if (existingTxOrder && existingTxOrder.order_code !== order.order_code) {
+        processed.push({ orderCode, status: "TX_REPLAY" });
         continue;
       }
 
@@ -106,11 +116,15 @@ export async function POST(req: NextRequest) {
       }
 
       const licenseKey = generateLicenseKey(order.product_id, order.order_code);
-      await markOrderPaid(order.order_code, {
+      const settled = await markOrderPaid(order.order_code, {
         licenseKey,
         providerTxId: tx.txId,
         paymentMethod: "VIETQR_CASSO",
       });
+      if (!settled) {
+        processed.push({ orderCode, status: "ALREADY_PAID" });
+        continue;
+      }
 
       await trackEvent({
         event_type: "purchase",

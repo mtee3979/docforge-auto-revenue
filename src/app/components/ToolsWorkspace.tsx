@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useApp } from "./LanguageProvider";
+import { SolanaPayQr } from "./SolanaPayQr";
 import {
   analyzeCvAgainstJd,
   cleanCsvData,
@@ -24,6 +25,42 @@ import {
   calculateInvoiceTotals,
   type InvoiceItem,
 } from "@/lib/tools-engine";
+
+const BASE58_CHARS = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+const BASE58_INDEX = new Map<string, number>();
+for (let i = 0; i < BASE58_CHARS.length; i++) BASE58_INDEX.set(BASE58_CHARS[i], i);
+
+function isValidBase58SolanaPubkey(raw: string): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 64) return false;
+  let leadingZeros = 0;
+  while (leadingZeros < trimmed.length && trimmed[leadingZeros] === "1") leadingZeros++;
+  let acc = 0n;
+  for (let i = 0; i < trimmed.length; i++) {
+    const v = BASE58_INDEX.get(trimmed[i]);
+    if (v === undefined) return false;
+    acc = acc * 58n + BigInt(v);
+  }
+  let byteLen = 0;
+  while (acc > 0n) {
+    byteLen++;
+    acc >>= 8n;
+  }
+  return leadingZeros + byteLen === 32;
+}
+
+const FALLBACK_SOLANA_DEVNET_USDC_MINT = "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU";
+const FALLBACK_INVOICE_SOLANA_WALLET = "DJgiXo4j9kMWy7Kv28dwzJKv4nMxjjGEw84hVYFYrxpo";
+
+const ENV_SOLANA_MINT = (process.env.NEXT_PUBLIC_SOLANA_USDC_MINT || "").trim();
+const SOLANA_DEVNET_USDC_MINT_PUBLIC = isValidBase58SolanaPubkey(ENV_SOLANA_MINT)
+  ? ENV_SOLANA_MINT
+  : FALLBACK_SOLANA_DEVNET_USDC_MINT;
+
+const ENV_SOLANA_WALLET = (process.env.NEXT_PUBLIC_SOLANA_RECIPIENT_WALLET || "").trim();
+const DEFAULT_INVOICE_SOLANA_WALLET = isValidBase58SolanaPubkey(ENV_SOLANA_WALLET)
+  ? ENV_SOLANA_WALLET
+  : FALLBACK_INVOICE_SOLANA_WALLET;
 
 type ToolTab = "cv-ats" | "csv-cleaner" | "quiz-maker" | "invoice-qr";
 
@@ -117,13 +154,17 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
   const [ankiMode, setAnkiMode] = useState<"cloze" | "basic">("cloze");
   const [ankiDeckTag, setAnkiDeckTag] = useState("docforge study_quiz");
 
-  // Tool 4: Invoice + VietQR state
+  // Tool 4: Invoice + VietQR / Solana Devnet USDC state
   const [sellerName, setSellerName] = useState("Nguyen Van Minh Studio");
   const [clientName, setClientName] = useState("Cong ty TNHH ABC");
   const [invoiceNo, setInvoiceNo] = useState("INV-2026-001");
+  const [invoicePayRail, setInvoicePayRail] = useState<"vietqr" | "solana">("vietqr");
   const [bankId, setBankId] = useState("MB");
   const [bankAcc, setBankAcc] = useState("0912345678");
   const [bankHolder, setBankHolder] = useState("NGUYEN VAN MINH");
+  const [solanaWallet, setSolanaWallet] = useState(DEFAULT_INVOICE_SOLANA_WALLET);
+  const [vndPerUsdc, setVndPerUsdc] = useState(25500);
+  const [copiedSolanaInvoice, setCopiedSolanaInvoice] = useState(false);
   const [taxPct, setTaxPct] = useState(0);
   const [discountPct, setDiscountPct] = useState(0);
   const [items, setItems] = useState<InvoiceItem[]>([
@@ -215,11 +256,32 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
     )}&accountName=${encodeURIComponent(bankHolder.trim())}`;
   }, [bankId, bankAcc, bankHolder, invoiceNo, invoiceTotals.grandTotal]);
 
+  const invoiceUsdcAmount = useMemo(() => {
+    const safeRate = Number.isFinite(vndPerUsdc) && vndPerUsdc > 0 ? vndPerUsdc : 25500;
+    const raw = invoiceTotals.grandTotal / safeRate;
+    return raw > 0 ? Number(raw.toFixed(2)) : 0;
+  }, [invoiceTotals.grandTotal, vndPerUsdc]);
+
+  const liveSolanaInvoiceUri = useMemo(() => {
+    const wallet = solanaWallet.trim();
+    const memo = invoiceNo.replace(/[\r\n\t\x00-\x1f]/g, "").trim().slice(0, 80);
+    if (!isValidBase58SolanaPubkey(wallet) || invoiceUsdcAmount <= 0 || !memo) return "";
+    const cleanLabel = sellerName.replace(/[\r\n\x00-\x1f]/g, "").trim().slice(0, 60) || "DocForge Freelancer";
+    const parts = [
+      `amount=${encodeURIComponent(invoiceUsdcAmount.toFixed(2))}`,
+      `spl-token=${encodeURIComponent(SOLANA_DEVNET_USDC_MINT_PUBLIC)}`,
+      `label=${encodeURIComponent(cleanLabel)}`,
+      `message=${encodeURIComponent(`Invoice ${memo}`)}`,
+      `memo=${encodeURIComponent(memo)}`,
+    ];
+    return `solana:${wallet}?${parts.join("&")}`;
+  }, [solanaWallet, invoiceUsdcAmount, invoiceNo, sellerName]);
+
   const tabs: Array<{ id: ToolTab; vi: string; en: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: "cv-ats", vi: "1. Chấm điểm CV ATS", en: "1. ATS Resume Scorer", icon: FileCheck2 },
     { id: "csv-cleaner", vi: "2. Làm sạch Excel/CSV", en: "2. Excel/CSV Cleaner", icon: Table2 },
     { id: "quiz-maker", vi: "3. Tạo đề thi & Anki", en: "3. Study Quiz & Anki", icon: GraduationCap },
-    { id: "invoice-qr", vi: "4. Báo giá + VietQR", en: "4. Invoice + VietQR", icon: ReceiptText },
+    { id: "invoice-qr", vi: "4. Báo giá + QR/Solana", en: "4. Invoice + QR/Solana", icon: ReceiptText },
   ];
 
   function handleCsvFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -770,6 +832,36 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
             </button>
           </div>
 
+          <div className="no-print mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+            <span className="font-semibold text-slate-700">
+              {locale === "vi" ? "Cổng QR gắn lên Hóa đơn:" : "Embedded Invoice Payment QR:"}
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setInvoicePayRail("vietqr")}
+                className={`rounded-lg px-3 py-1 font-semibold transition ${
+                  invoicePayRail === "vietqr"
+                    ? "bg-slate-900 text-white"
+                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                VietQR (VNĐ)
+              </button>
+              <button
+                type="button"
+                onClick={() => setInvoicePayRail("solana")}
+                className={`rounded-lg px-3 py-1 font-semibold transition ${
+                  invoicePayRail === "solana"
+                    ? "bg-emerald-700 text-white"
+                    : "border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100"
+                }`}
+              >
+                Solana Pay Devnet (USDC)
+              </button>
+            </div>
+          </div>
+
           <div className="no-print mb-6 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-3">
             <input
               value={sellerName}
@@ -789,24 +881,46 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               placeholder="Invoice No"
               className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
             />
-            <input
-              value={bankId}
-              onChange={(e) => setBankId(e.target.value)}
-              placeholder="Bank Code (MB, VCB, TCB...)"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-            />
-            <input
-              value={bankAcc}
-              onChange={(e) => setBankAcc(e.target.value)}
-              placeholder="Bank Account Number"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-            />
-            <input
-              value={bankHolder}
-              onChange={(e) => setBankHolder(e.target.value)}
-              placeholder="Account Holder Name"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-            />
+            {invoicePayRail === "vietqr" ? (
+              <>
+                <input
+                  value={bankId}
+                  onChange={(e) => setBankId(e.target.value)}
+                  placeholder="Bank Code (MB, VCB, TCB...)"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  value={bankAcc}
+                  onChange={(e) => setBankAcc(e.target.value)}
+                  placeholder="Bank Account Number"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+                <input
+                  value={bankHolder}
+                  onChange={(e) => setBankHolder(e.target.value)}
+                  placeholder="Account Holder Name"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                />
+              </>
+            ) : (
+              <>
+                <input
+                  value={solanaWallet}
+                  onChange={(e) => setSolanaWallet(e.target.value)}
+                  placeholder="Solana Devnet Recipient Pubkey (Base58)"
+                  className="rounded-lg border border-emerald-300 bg-white px-3 py-2 font-mono text-xs sm:col-span-2"
+                />
+                <input
+                  type="number"
+                  min={1000}
+                  step={500}
+                  value={vndPerUsdc}
+                  onChange={(e) => setVndPerUsdc(Number(e.target.value))}
+                  placeholder="VND / 1 USDC Rate"
+                  className="rounded-lg border border-emerald-300 bg-white px-3 py-2 text-sm"
+                />
+              </>
+            )}
           </div>
 
           <div className="no-print mb-4 space-y-2">
@@ -931,7 +1045,7 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
 
             <div className="mt-6 flex flex-wrap items-end justify-between gap-6 border-t border-slate-200 pt-4">
               <div>
-                {liveInvoiceQrUrl && (
+                {invoicePayRail === "vietqr" && liveInvoiceQrUrl && (
                   <div className="flex items-center gap-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -946,6 +1060,37 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                       <p>Memo: {invoiceNo}</p>
                     </div>
                   </div>
+                )}
+                {invoicePayRail === "solana" && liveSolanaInvoiceUri && (
+                  <div className="flex items-center gap-3">
+                    <SolanaPayQr uri={liveSolanaInvoiceUri} size={132} label="Solana Pay Devnet USDC Invoice QR" />
+                    <div className="text-xs text-slate-600">
+                      <p className="font-bold text-emerald-900">Solana Pay Devnet (USDC)</p>
+                      <p className="font-mono text-[11px]">
+                        Wallet: {solanaWallet.slice(0, 6)}...{solanaWallet.slice(-6)}
+                      </p>
+                      <p className="font-mono font-bold text-emerald-700">
+                        Amount: {invoiceUsdcAmount.toFixed(2)} USDC (Devnet)
+                      </p>
+                      <p className="font-mono text-[11px]">SPL Memo: {invoiceNo}</p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(liveSolanaInvoiceUri).catch(() => {});
+                          setCopiedSolanaInvoice(true);
+                          setTimeout(() => setCopiedSolanaInvoice(false), 1600);
+                        }}
+                        className="no-print mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:underline"
+                      >
+                        {copiedSolanaInvoice ? "Copied Solana Pay URI!" : "Copy Solana Pay URI"}
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {invoicePayRail === "solana" && !liveSolanaInvoiceUri && (
+                  <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                    Enter a valid 32-byte Base58 Solana wallet address to render the Solana Pay Devnet QR.
+                  </p>
                 )}
               </div>
 

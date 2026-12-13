@@ -7,12 +7,12 @@ export interface OrderRecord {
   order_code: string;
   product_id: string;
   product_name: string;
-  market: "VN" | "GLOBAL";
-  currency: "VND" | "USD";
+  market: "VN" | "GLOBAL" | "SOLANA_DEVNET";
+  currency: "VND" | "USD" | "USDC";
   amount: number;
   customer_email?: string;
   customer_name?: string;
-  payment_method: "VIETQR_CASSO" | "GUMROAD" | "PAYPAL" | "SANDBOX";
+  payment_method: "VIETQR_CASSO" | "GUMROAD" | "PAYPAL" | "SOLANA_DEVNET_USDC" | "SANDBOX";
   status: "PENDING" | "PAID" | "FAILED";
   license_key?: string;
   provider_tx_id?: string;
@@ -220,6 +220,19 @@ export async function getOrderByCode(orderCode: string): Promise<OrderRecord | n
   return db.orders.find((o) => o.order_code.toUpperCase() === code) || null;
 }
 
+export async function getOrderByProviderTxId(providerTxId: string): Promise<OrderRecord | null> {
+  const txId = providerTxId.trim();
+  if (!txId) return null;
+  if (hasSupabase()) {
+    const rows = await supabaseFetch("orders", {
+      query: `provider_tx_id=eq.${encodeURIComponent(txId)}&limit=1`,
+    });
+    return Array.isArray(rows) && rows.length > 0 ? rows[0] : null;
+  }
+  const db = readLocalDb();
+  return db.orders.find((o) => o.provider_tx_id === txId) || null;
+}
+
 export async function markOrderPaid(
   orderCode: string,
   details: {
@@ -232,9 +245,10 @@ export async function markOrderPaid(
   const paidAt = new Date().toISOString();
 
   if (hasSupabase()) {
+    // Atomic compare-and-set: only transition PENDING -> PAID (never overwrite an already-settled order)
     const updated = await supabaseFetch("orders", {
       method: "PATCH",
-      query: `order_code=eq.${encodeURIComponent(code)}`,
+      query: `order_code=eq.${encodeURIComponent(code)}&status=eq.PENDING`,
       body: {
         status: "PAID",
         license_key: details.licenseKey,
@@ -260,7 +274,18 @@ export async function markOrderPaid(
 
   const db = readLocalDb();
   const target = db.orders.find((o) => o.order_code.toUpperCase() === code);
-  if (!target) return null;
+  // Atomic CAS + anti-replay uniqueness guard in LOCAL_JSON mode
+  if (!target || target.status === "PAID") return null;
+  if (
+    details.providerTxId &&
+    db.orders.some(
+      (o) =>
+        o.order_code.toUpperCase() !== code &&
+        o.provider_tx_id === details.providerTxId
+    )
+  ) {
+    return null;
+  }
   target.status = "PAID";
   target.license_key = details.licenseKey;
   target.provider_tx_id = details.providerTxId || target.provider_tx_id;
@@ -601,14 +626,25 @@ export async function getDashboardSummary() {
 
   const paidOrders = orders.filter((o) => o.status === "PAID");
   const pendingOrders = orders.filter((o) => o.status === "PENDING");
+  const solanaDevnetPaid = paidOrders.filter(
+    (o) => o.market === "SOLANA_DEVNET" || o.currency === "USDC" || o.payment_method === "SOLANA_DEVNET_USDC"
+  );
+  const fiatPaidOrders = paidOrders.filter(
+    (o) => o.market !== "SOLANA_DEVNET" && o.currency !== "USDC" && o.payment_method !== "SOLANA_DEVNET_USDC"
+  );
 
-  const revenueVndDirect = paidOrders
+  const revenueVndDirect = fiatPaidOrders
     .filter((o) => o.currency === "VND")
     .reduce((sum, o) => sum + Number(o.amount || 0), 0);
 
-  const revenueUsdDirect = paidOrders
+  const revenueUsdDirect = fiatPaidOrders
     .filter((o) => o.currency === "USD")
     .reduce((sum, o) => sum + Number(o.amount || 0), 0);
+
+  const solanaDevnetUsdcVolume = solanaDevnetPaid.reduce(
+    (sum, o) => sum + Number(o.amount || 0),
+    0
+  );
 
   const totalRevenueVnd =
     revenueVndDirect + Math.round(revenueUsdDirect * appConfig.finance.usdToVndRate);
@@ -637,9 +673,11 @@ export async function getDashboardSummary() {
       aiChats,
       checkoutOpens,
       pendingOrders: pendingOrders.length,
-      paidOrders: paidOrders.length,
+      paidOrders: fiatPaidOrders.length,
+      solanaDevnetPaidOrders: solanaDevnetPaid.length,
+      solanaDevnetUsdcVolume: Number(solanaDevnetUsdcVolume.toFixed(2)),
       conversionRatePct:
-        checkoutOpens > 0 ? Number(((paidOrders.length / checkoutOpens) * 100).toFixed(1)) : 0,
+        checkoutOpens > 0 ? Number(((fiatPaidOrders.length / checkoutOpens) * 100).toFixed(1)) : 0,
       revenueVndDirect,
       revenueUsdDirect: Number(revenueUsdDirect.toFixed(2)),
       totalRevenueVnd,
