@@ -1,5 +1,34 @@
 [
   {
+    "slug": "how-to-clean-messy-csv-files-and-remove-duplicates-before-importing-to-excel",
+    "lang": "en",
+    "title": "How to Clean Messy CSV Files & Remove Duplicates for Excel",
+    "excerpt": "Learn how to clean CSV online, remove duplicate rows, and fix Excel UTF-8 BOM encoding issues instantly before importing large datasets.",
+    "publishedAt": "2026-12-13T12:20:55.898Z",
+    "toolTarget": "csv-cleaner",
+    "keywords": [
+      "clean CSV online",
+      "remove duplicate rows CSV",
+      "Excel UTF-8 BOM fix",
+      "spreadsheet cleanup"
+    ],
+    "source": "gemini:gemini-3.5-flash-lite",
+    "sections": [
+      {
+        "heading": "Why Raw CSV Files Break Excel Imports",
+        "body": "Importing unformatted data into Microsoft Excel often leads to corrupted characters, misaligned columns, and ghost duplicates. Standard spreadsheet cleanup requires handling mismatched delimiters, trailing whitespaces, and missing headers that cause import truncation. Furthermore, non-ASCII characters frequently display as random symbols due to missing byte order marks. Addressing these structural errors beforehand ensures your evaluation scripts, research datasets, and business analytics load accurately without manual cell adjustments or formula errors."
+      },
+      {
+        "heading": "Step-by-Step Spreadsheet Cleanup Workflow",
+        "body": "First, inspect your dataset for inconsistent column counts across rows. Second, standardize date formats and strip leading or trailing spaces from text strings. Third, remove duplicate rows CSV files often harbor due to overlapping database exports or failed API queries. Filter out exact matches by key identifiers like email IDs or transaction numbers. Finally, apply an Excel UTF-8 BOM fix to guarantee special accents and international characters render correctly upon opening the file in desktop spreadsheet software."
+      },
+      {
+        "heading": "Instant Cleanup Using DocForge AI",
+        "body": "Skip complex Python scripts and manual spreadsheet formulas by using the free browser-based csv-cleaner tool on DocForge AI. Simply drag and drop your raw file into the secure interface. The utility automatically strips hidden whitespaces, strips out duplicate rows, and applies the necessary encoding fixes in seconds. Download your polished, Excel-ready dataset immediately with zero installation required."
+      }
+    ]
+  },
+  {
     "slug": "cach-tao-bao-gia-dich-vu-kem-ma-vietqr-chuyen-nghiep-cho-freelancer-2026",
     "lang": "vi",
     "title": "Cách tạo báo giá dịch vụ kèm mã VietQR chuyên nghiệp cho Freelancer 2026",
