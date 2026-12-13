@@ -1,5 +1,35 @@
 [
   {
+    "id": "opp-0b93a1a9f37d",
+    "track": "BOUNTY",
+    "tier": "GOLD",
+    "source": "GitHub Bounty (hanzoai/engine)",
+    "title": "Position-shifted prompt reuse for tool and system prompts (CacheSlide)",
+    "url": "https://github.com/hanzoai/engine/issues/85",
+    "publishedAt": "2026-12-13T11:00:10Z",
+    "discoveredAt": "2026-12-13T13:02:26.870Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Open Bounty (verify reward)",
+    "matchedSkills": [
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 11,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 10,
+      "paymentFit": 10,
+      "total": 86
+    },
+    "blueprintSummary": "1) Reproduce CacheSlide position-shifted KV reuse with a micro-benchmark test measuring TTFT and VRAM delta. 2) Implement logical offset-mapping in the attention cache manager to decouple KV cache reuse from absolute prompt token positions for unchanged tool/system segments. 3) Verify correctness via functional test suites, run comparative TTFT/VRAM benchmarks, and submit production-ready PR.",
+    "proposalOrPrompt": "Clone https://github.com/hanzoai/engine. Write a failing reproduction test simulating prompt shifts in tool/system blocks to benchmark baseline TTFT and VRAM. Implement position-independent KV cache hashing/mapping (CacheSlide technique) for unchanged segments. Run regression tests and performance benchmarks to ensure correctness and efficiency. Output raw verification results, HIP update, and prepare a clean, atomic PR.",
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-9e70754610f8",
     "track": "BOUNTY",
     "tier": "GOLD",
@@ -180,6 +210,35 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-cba41a4793fa",
+    "track": "BOUNTY",
+    "tier": "GOLD",
+    "source": "GitHub Bounty (hanzoai/engine)",
+    "title": "Model-loading IO templates (MAIO)",
+    "url": "https://github.com/hanzoai/engine/issues/87",
+    "publishedAt": "2026-12-13T11:00:53Z",
+    "discoveredAt": "2026-12-13T13:02:28.219Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Open Bounty (verify reward)",
+    "matchedSkills": [
+      "API/Backend/Webhook",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 11,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 15,
+      "payerCredibility": 10,
+      "paymentFit": 10,
+      "total": 80
+    },
+    "blueprintSummary": "1) Inspect issue & repo CONTRIBUTING guide (GitHub Bounty (hanzoai/engine)). 2) Reproduce defect with an isolated failing unit test covering API/Backend/Webhook, Docs/QA/Testing. 3) Implement minimal scoped fix, verify full test suite + lint pass, and submit PR citing issue URL.",
+    "proposalOrPrompt": "Clone the repo for https://github.com/hanzoai/engine/issues/87, reproduce \"Model-loading IO templates (MAIO)\" with a minimal failing test first, implement a clean zero-regression fix following repository style, verify all tests & build pass, and draft a concise PR summary.",
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-15fbc1a2f9fd",
     "track": "BOUNTY",
     "tier": "GOLD",
@@ -205,6 +264,39 @@
     },
     "blueprintSummary": "1) Inspect issue & repo CONTRIBUTING guide (GitHub Bounty (arakoodev/EdgeChains)). 2) Reproduce defect with an isolated failing unit test covering TypeScript/JS, API/Backend/Webhook. 3) Implement minimal scoped fix, verify full test suite + lint pass, and submit PR citing issue URL.",
     "proposalOrPrompt": "Clone the repo for https://github.com/arakoodev/EdgeChains/issues/290, reproduce \"BOUNTY: integrate AWS Comprehend as a utility to redact data\" with a minimal failing test first, implement a clean zero-regression fix following repository style, verify all tests & build pass, and draft a concise PR summary.",
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-78cbebee66c3",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "Remotive (Fluence International, Inc.)",
+    "title": "[Hiring Contract] Full-Stack Developer — Fluence International, Inc.",
+    "url": "https://remotive.com/remote-jobs/software-development/full-stack-developer-2091165",
+    "publishedAt": "2026-11-29T18:56:57",
+    "discoveredAt": "2026-12-13T13:02:31.075Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "TypeScript/JS",
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 15,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 77
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for TypeScript/JS, Python/Automation, API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring Contract] Full-Stack Developer — Fluence International, Inc.\" and can help deliver this cleanly using TypeScript/JS, Python/Automation, API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
   },
@@ -235,6 +327,146 @@
     "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Excel/CSV/Data, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
     "proposalOrPrompt": "Hi — I read your post \"[Hiring Contract] Freelance Copywriter — Coalition Technologies \" and can help deliver this cleanly using Excel/CSV/Data, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
     "recommendedQuoteUsd": 17,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-3a8ce51de23d",
+    "track": "BOUNTY",
+    "tier": "SILVER",
+    "source": "GitHub Bounty (lizTheDeveloper/privacy-the-game)",
+    "title": "[find opt-out] Xactus, LLC: find the official opt-out route",
+    "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/414",
+    "publishedAt": "2026-12-13T11:02:03Z",
+    "discoveredAt": "2026-12-13T13:02:35.328Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Open Bounty (verify reward)",
+    "matchedSkills": [
+      "API/Backend/Webhook"
+    ],
+    "ctq": {
+      "rewardClarity": 11,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 8,
+      "scopeClarity": 11,
+      "payerCredibility": 10,
+      "paymentFit": 10,
+      "total": 70
+    },
+    "blueprintSummary": "1) Query Vermont data broker registry and local repository snapshots in sources/registries/ to extract Xactus, LLC compliance metadata and opt-out instructions. 2) Validate the operational opt-out URL, email, or postal endpoint against the official Xactus corporate privacy policy. 3) Update the data broker dataset schema with the verified optOut route and method, then run regression test suites.",
+    "proposalOrPrompt": "Clone lizTheDeveloper/privacy-the-game. Search Vermont data broker registry and sources/registries/ for Xactus, LLC (`xactus`). Verify official opt-out route, mechanism (web form/email/portal), and URL from their privacy policy. Update the dataset entry cleanly, setting `optOut` properties accurately. Run validation scripts and submit PR.",
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-d9df2bf1f500",
+    "track": "BOUNTY",
+    "tier": "SILVER",
+    "source": "GitHub Bounty (lizTheDeveloper/privacy-the-game)",
+    "title": "[find opt-out] Kontext: find the official opt-out route",
+    "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/396",
+    "publishedAt": "2026-12-13T10:58:40Z",
+    "discoveredAt": "2026-12-13T13:02:35.328Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Open Bounty (verify reward)",
+    "matchedSkills": [
+      "API/Backend/Webhook"
+    ],
+    "ctq": {
+      "rewardClarity": 11,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 8,
+      "scopeClarity": 11,
+      "payerCredibility": 10,
+      "paymentFit": 10,
+      "total": 70
+    },
+    "blueprintSummary": "1) Inspect issue & repo CONTRIBUTING guide (GitHub Bounty (lizTheDeveloper/privacy-the-game)). 2) Reproduce defect with an isolated failing unit test covering API/Backend/Webhook. 3) Implement minimal scoped fix, verify full test suite + lint pass, and submit PR citing issue URL.",
+    "proposalOrPrompt": "Clone the repo for https://github.com/lizTheDeveloper/privacy-the-game/issues/396, reproduce \"[find opt-out] Kontext: find the official opt-out route\" with a minimal failing test first, implement a clean zero-regression fix following repository style, verify all tests & build pass, and draft a concise PR summary.",
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-b8b1ca4b39f4",
+    "track": "BOUNTY",
+    "tier": "SILVER",
+    "source": "GitHub Bounty (lizTheDeveloper/privacy-the-game)",
+    "title": "[find opt-out] MCH Inc.: find the official opt-out route",
+    "url": "https://github.com/lizTheDeveloper/privacy-the-game/issues/399",
+    "publishedAt": "2026-12-13T10:56:32Z",
+    "discoveredAt": "2026-12-13T13:02:35.328Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Open Bounty (verify reward)",
+    "matchedSkills": [
+      "API/Backend/Webhook"
+    ],
+    "ctq": {
+      "rewardClarity": 11,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 8,
+      "scopeClarity": 11,
+      "payerCredibility": 10,
+      "paymentFit": 10,
+      "total": 70
+    },
+    "blueprintSummary": "1) Inspect issue & repo CONTRIBUTING guide (GitHub Bounty (lizTheDeveloper/privacy-the-game)). 2) Reproduce defect with an isolated failing unit test covering API/Backend/Webhook. 3) Implement minimal scoped fix, verify full test suite + lint pass, and submit PR citing issue URL.",
+    "proposalOrPrompt": "Clone the repo for https://github.com/lizTheDeveloper/privacy-the-game/issues/399, reproduce \"[find opt-out] MCH Inc.: find the official opt-out route\" with a minimal failing test first, implement a clean zero-regression fix following repository style, verify all tests & build pass, and draft a concise PR summary.",
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-566a506087f1",
+    "track": "BOUNTY",
+    "tier": "SILVER",
+    "source": "GitHub Bounty (opencodeiiita/lumen-browser)",
+    "title": "🐛 Find and Report Bugs in the Repository",
+    "url": "https://github.com/opencodeiiita/lumen-browser/issues/2",
+    "publishedAt": "2026-12-13T11:44:24Z",
+    "discoveredAt": "2026-12-13T13:02:34.104Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Open Bounty (verify reward)",
+    "matchedSkills": [
+      "API/Backend/Webhook"
+    ],
+    "ctq": {
+      "rewardClarity": 11,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 8,
+      "scopeClarity": 15,
+      "payerCredibility": 6,
+      "paymentFit": 10,
+      "total": 70
+    },
+    "blueprintSummary": "1) Systematically audit codebase for unhandled edge cases, API contract mismatches, and error boundaries by writing targeted integration and fuzz tests to isolate failing behaviors. 2) Implement minimal, atomic root-cause fixes adhering to strict backend security and webhook reliability standards. 3) Verify regression coverage via local test execution suites, static analysis, and validation against existing issue trackers to prevent duplicates before submitting a pristine, standards-compliant pull request.",
+    "proposalOrPrompt": "Clone opencodeiiita/lumen-browser and configure the local development environment. Audit the API, backend services, and webhook handlers for logic flaws, race conditions, and unhandled exceptions. Reproduce discovered bugs by writing failing automated tests. Implement precise, minimal safe fixes for each identified issue. Run the complete test suite to ensure zero regressions, verify adherence to repository guidelines, and prepare a clean, atomic pull request with detailed reproduction steps, root-cause analysis, and test coverage.",
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-716c40ab1808",
+    "track": "BOUNTY",
+    "tier": "SILVER",
+    "source": "GitHub Bounty (getdozer/dozer)",
+    "title": "Support for `IN` clause in streaming SQL",
+    "url": "https://github.com/getdozer/dozer/issues/1659",
+    "publishedAt": "2026-12-13T02:26:08Z",
+    "discoveredAt": "2026-12-13T13:02:35.328Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Open Bounty (verify reward)",
+    "matchedSkills": [
+      "Excel/CSV/Data"
+    ],
+    "ctq": {
+      "rewardClarity": 11,
+      "freshnessLowCompetition": 12,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 15,
+      "paymentFit": 10,
+      "total": 69
+    },
+    "blueprintSummary": "1) Inspect issue & repo CONTRIBUTING guide (GitHub Bounty (getdozer/dozer)). 2) Reproduce defect with an isolated failing unit test covering Excel/CSV/Data. 3) Implement minimal scoped fix, verify full test suite + lint pass, and submit PR citing issue URL.",
+    "proposalOrPrompt": "Clone the repo for https://github.com/getdozer/dozer/issues/1659, reproduce \"Support for `IN` clause in streaming SQL\" with a minimal failing test first, implement a clean zero-regression fix following repository style, verify all tests & build pass, and draft a concise PR summary.",
     "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
   }
