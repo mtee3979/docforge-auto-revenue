@@ -146,6 +146,9 @@ function detectPhoneNumber(text: string): boolean {
 
 function runAtsSectionAudit(cvText: string, hasEmail: boolean, hasPhone: boolean): AtsSectionAuditItem[] {
   const lower = cvText.toLowerCase();
+  // Prefix allows optional Markdown heading/emphasis/bullet markers (###, ##, **, -, •) and Unicode-safe end boundary
+  const H = String.raw`(?:^|\n)\s*(?:[#*_\-•>]+\s*)*`;
+  const END = String.raw`(?![\p{L}\p{N}])`;
   return [
     {
       section: "Contact Info",
@@ -156,27 +159,47 @@ function runAtsSectionAudit(cvText: string, hasEmail: boolean, hasPhone: boolean
     },
     {
       section: "Professional Summary",
-      detected: /(?:^|\n)\s*(?:professional\s+)?(?:summary|profile|objective|tóm tắt|giới thiệu|mục tiêu)\b/i.test(cvText),
+      detected: new RegExp(
+        `${H}(?:professional\\s+|career\\s+)?(?:summary|profile|objective|value\\s+proposition|tóm\\s+tắt|giới\\s+thiệu|mục\\s+tiêu)${END}`,
+        "iu"
+      ).test(cvText),
       tip: "Include a 2-3 line Summary mirroring the target job title and top 3 hard skills.",
     },
     {
       section: "Skills / Core Stack",
-      detected: /(?:^|\n)\s*(?:technical\s+|core\s+)?(?:skills|competencies|technologies|kỹ năng)\b/i.test(cvText),
+      detected: new RegExp(
+        `${H}(?:technical\\s+|core\\s+|key\\s+)?(?:skills|competencies|technologies|tech\\s+stack|kỹ\\s+năng)${END}`,
+        "iu"
+      ).test(cvText),
       tip: "Group Skills by category (Languages, Tools, Domain) using exact JD keyword spelling.",
     },
     {
       section: "Work Experience",
-      detected: /(?:^|\n)\s*(?:work\s+|professional\s+)?(?:experience|employment|kinh nghiệm)\b/i.test(cvText),
+      detected: new RegExp(
+        `${H}(?:work\\s+|professional\\s+|relevant\\s+|selected\\s+)?(?:experience|employment|client\\s+engagements|kinh\\s+nghiệm)${END}`,
+        "iu"
+      ).test(cvText),
       tip: "Use standard 'Experience' heading with reverse-chronological roles and quantified XYZ bullets.",
     },
     {
       section: "Projects / Portfolio",
-      detected: /(?:^|\n)\s*(?:selected\s+)?(?:projects|portfolio|dự án)\b/i.test(cvText) || /github\.com|gitlab\.com|vercel\.app/i.test(lower),
+      detected:
+        new RegExp(
+          `${H}(?:selected\\s+|key\\s+|featured\\s+)?(?:projects|portfolio|dự\\s+án)${END}`,
+          "iu"
+        ).test(cvText) || /github\.com|gitlab\.com|vercel\.app|portfolio\./i.test(lower),
       tip: "Add 1-2 shipped projects with live links or measurable outcomes to prove hands-on impact.",
     },
     {
       section: "Education / Certifications",
-      detected: /(?:^|\n)\s*(?:education|certifications|học vấn|chứng chỉ|đại học)\b/i.test(cvText) || /\b(?:b\.sc|b\.eng|m\.sc|university|gpa|bachelor|master)\b/i.test(lower),
+      detected:
+        new RegExp(
+          `${H}(?:education|certifications|học\\s+vấn|chứng\\s+chỉ|đại\\s+học)${END}`,
+          "iu"
+        ).test(cvText) ||
+        /(?<![\p{L}\p{N}])(?:b\.sc|b\.eng|m\.sc|university|gpa|bachelor|master|đại\s+học|cử\s+nhân|kỹ\s+sư)(?![\p{L}\p{N}])/iu.test(
+          lower
+        ),
       tip: "List degree, institution, graduation year, and relevant certifications cleanly.",
     },
   ];
@@ -422,6 +445,14 @@ export function analyzeCvAgainstJd(
   };
 }
 
+export function splitBatchJdsInput(raw: string): string[] {
+  return normalizeUnicode(raw)
+    .split(/\r?\n[ \t]*---+[ \t]*\r?\n/)
+    .map((s) => s.trim())
+    .filter((s) => s.length >= 10)
+    .slice(0, 5);
+}
+
 export function analyzeCvBatchJds(
   rawCvText: string,
   rawJds: string[],
@@ -473,9 +504,11 @@ export function analyzeCvBatchJds(
     };
   });
 
-  let bestMatchIndex = 0;
-  for (let i = 1; i < results.length; i++) {
-    if (results[i].score > results[bestMatchIndex].score) {
+  let bestMatchIndex = -1;
+  let bestScore = 0;
+  for (let i = 0; i < results.length; i++) {
+    if (results[i].score > bestScore) {
+      bestScore = results[i].score;
       bestMatchIndex = i;
     }
   }
@@ -1004,10 +1037,12 @@ export function cleanCsvData(
     });
     jsonOutput = JSON.stringify(records, null, 2);
 
+    const sanitizeMdCell = (val: string) =>
+      val.replace(/[\r\n]+/g, " ").replace(/\|/g, "/").trim();
     const profileRows = columnProfiles
       .map(
         (p) =>
-          `| ${p.header.replace(/\|/g, "/")} | ${p.inferredType} | ${p.fillRatePct}% | ${p.emptyCount} | ${p.uniqueCount} | ${p.sampleValue.replace(/\|/g, "/")} |`
+          `| ${sanitizeMdCell(p.header)} | ${p.inferredType} | ${p.fillRatePct}% | ${p.emptyCount} | ${p.uniqueCount} | ${sanitizeMdCell(p.sampleValue) || "—"} |`
       )
       .join("\n");
 
@@ -1470,6 +1505,7 @@ export interface InvoiceExportPayload {
   solanaWallet?: string;
   usdcAmount?: number;
   accentColor?: string;
+  qrImageDataUrl?: string;
 }
 
 // KIT+: OWASP-safe UTF-8 BOM Invoice Bookkeeping CSV
@@ -1554,12 +1590,27 @@ export function buildStandaloneInvoiceHtml(payload: InvoiceExportPayload): strin
     )
     .join("\n");
 
+  const safeQrDataUrl =
+    typeof payload.qrImageDataUrl === "string" &&
+    /^data:image\/png;base64,[A-Za-z0-9+/=]{20,200000}$/.test(payload.qrImageDataUrl.trim())
+      ? payload.qrImageDataUrl.trim()
+      : "";
+  const qrApplicable =
+    Boolean(safeQrDataUrl) && (payload.paymentRail === "solana" || payload.currency === "VND");
+
   const payInfoHtml =
     payload.paymentRail === "solana"
       ? `<p style="margin:4px 0;"><strong>Solana Pay Devnet (USDC):</strong> ${escapeHtml(payload.solanaWallet || "")}</p>
          <p style="margin:4px 0;"><strong>Amount:</strong> ${escapeHtml((payload.usdcAmount ?? 0).toFixed(2))} USDC | <strong>SPL Memo:</strong> ${escapeHtml(payload.invoiceNo)}</p>`
-      : `<p style="margin:4px 0;"><strong>Bank Transfer / VietQR:</strong> ${escapeHtml(payload.bankId || "")} — ${escapeHtml(payload.bankAcc || "")}</p>
-         <p style="margin:4px 0;"><strong>Account Holder:</strong> ${escapeHtml(payload.bankHolder || "")} | <strong>Memo:</strong> ${escapeHtml(payload.invoiceNo)}</p>`;
+      : payload.currency === "VND"
+      ? `<p style="margin:4px 0;"><strong>Bank Transfer / VietQR:</strong> ${escapeHtml(payload.bankId || "")} — ${escapeHtml(payload.bankAcc || "")}</p>
+         <p style="margin:4px 0;"><strong>Account Holder:</strong> ${escapeHtml(payload.bankHolder || "")} | <strong>Memo:</strong> ${escapeHtml(payload.invoiceNo)}</p>`
+      : `<p style="margin:4px 0;"><strong>International Payment (${escapeHtml(payload.currency)}):</strong> Pay via PayPal / Wise / Wire Transfer per Terms &amp; Notes below.</p>
+         <p style="margin:4px 0;"><strong>Reference Memo:</strong> ${escapeHtml(payload.invoiceNo)}</p>`;
+
+  const qrImgHtml = qrApplicable
+    ? `<img src="${safeQrDataUrl}" alt="Payment QR" style="width:118px;height:118px;border:1px solid #cbd5e1;border-radius:8px;padding:4px;background:#ffffff;flex-shrink:0;" />`
+    : "";
 
   const milestoneHtml = split
     ? `<div style="margin-top:16px;padding:12px 16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
@@ -1619,9 +1670,12 @@ export function buildStandaloneInvoiceHtml(payload: InvoiceExportPayload): strin
         </tbody>
       </table>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:24px;flex-wrap:wrap;">
-        <div style="font-size:13px;color:#334155;max-width:420px;">
-          <div style="font-weight:700;color:#0f172a;margin-bottom:6px;">Payment Instructions</div>
-          ${payInfoHtml}
+        <div style="display:flex;align-items:flex-start;gap:14px;font-size:13px;color:#334155;max-width:460px;">
+          ${qrImgHtml}
+          <div>
+            <div style="font-weight:700;color:#0f172a;margin-bottom:6px;">Payment Instructions</div>
+            ${payInfoHtml}
+          </div>
         </div>
         <div style="min-width:240px;font-size:14px;">
           <div style="display:flex;justify-content:space-between;padding:4px 0;color:#475569;"><span>Subtotal</span><span>${escapeHtml(formatInvoiceMoney(payload.subtotal, payload.currency))}</span></div>

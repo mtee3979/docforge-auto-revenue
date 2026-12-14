@@ -1433,16 +1433,16 @@ function CheckoutContent() {
                   </p>
                   <p className="text-[11px] leading-relaxed">
                     {locale === "vi"
-                      ? `Đảm bảo bạn đã chuyển đúng ${created.vietqr.amountVnd.toLocaleString("vi-VN")} VNĐ kèm nội dung ${created.vietqr.memo}. Nếu đã nhận mã Key từ hỗ trợ/email, bạn có thể nhập ngay bên dưới để mở khóa PRO lập tức.`
-                      : `Ensure you transferred ${created.vietqr.amountVnd.toLocaleString("vi-VN")} VND with exact memo ${created.vietqr.memo}. Once confirmed, paste your License Key below to unlock PRO immediately.`}
+                      ? `Đảm bảo bạn đã chuyển đúng ${created.vietqr.amountVnd.toLocaleString("vi-VN")} VNĐ kèm nội dung ${created.vietqr.memo}. Nếu đã nhận mã Key từ hỗ trợ/email, bạn có thể nhập ngay bên dưới để mở khóa gói ${getTierForProductId(created.order.product_id)} lập tức.`
+                      : `Ensure you transferred ${created.vietqr.amountVnd.toLocaleString("vi-VN")} VND with exact memo ${created.vietqr.memo}. Once confirmed, paste your License Key below to unlock ${getTierForProductId(created.order.product_id)} immediately.`}
                   </p>
                 </div>
               )}
 
               <p className="text-[11px] leading-relaxed text-slate-500">
                 {locale === "vi"
-                  ? "Mẹo trên điện thoại: Bấm 'Tải ảnh QR (.png)' -> mở App ngân hàng -> Chọn ảnh QR từ thư viện. Không sửa nội dung chuyển khoản để hệ thống mở khóa tự động trong 3–10 giây."
-                  : "Mobile tip: Tap 'Save QR (.png)' -> open your banking app -> Scan QR from photo gallery. Keep the exact transfer memo so Pro unlocks automatically in 3–10 seconds."}
+                  ? `Mẹo trên điện thoại: Bấm 'Tải ảnh QR (.png)' -> mở App ngân hàng -> Chọn ảnh QR từ thư viện. Không sửa nội dung chuyển khoản để mở khóa gói ${getTierForProductId(created.order.product_id)} tự động trong 3–10 giây.`
+                  : `Mobile tip: Tap 'Save QR (.png)' -> open your banking app -> Scan QR from photo gallery. Keep the exact transfer memo so ${getTierForProductId(created.order.product_id)} unlocks automatically in 3–10 seconds.`}
               </p>
               </>
               )}
@@ -1463,7 +1463,7 @@ function CheckoutContent() {
                     type="text"
                     value={inlineKeyInput}
                     onChange={(e) => setInlineKeyInput(e.target.value)}
-                    placeholder="DFPRO-PRO-XXXXXX-XXXXXXXX"
+                    placeholder={`DFPRO-${getTierForProductId(created.order.product_id)}-XXXXXX-XXXXXXXX`}
                     className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs uppercase focus:border-slate-900 focus:outline-none"
                   />
                   <button
@@ -1507,8 +1507,8 @@ function CheckoutContent() {
                       ? "Thanh toán bằng Visa/Mastercard, Apple Pay hoặc PayPal qua Gumroad để nhận License Key tự động."
                       : "Pay securely via Visa, Mastercard, Apple Pay, or PayPal on Gumroad for instant automated License Key delivery."
                     : locale === "vi"
-                    ? "Thanh toán an toàn qua PayPal bên dưới và dán chính xác Mã đơn (Order Code) vào phần ghi chú (Note) của PayPal để kích hoạt Key nhanh chóng."
-                    : "Pay securely via PayPal below and paste your exact Order Code in the PayPal note so your Pro License Key is activated cleanly."}
+                    ? `Thanh toán an toàn qua PayPal bên dưới và dán chính xác Mã đơn (Order Code) vào phần ghi chú (Note) của PayPal để kích hoạt gói ${getTierForProductId(created.order.product_id)} nhanh chóng.`
+                    : `Pay securely via PayPal below and paste your exact Order Code in the PayPal note so your ${getTierForProductId(created.order.product_id)} License Key is activated cleanly.`}
                 </p>
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
                   <span className="text-slate-500">
@@ -1622,7 +1622,7 @@ function CheckoutContent() {
                     type="text"
                     value={inlineKeyInput}
                     onChange={(e) => setInlineKeyInput(e.target.value)}
-                    placeholder="DFPRO-PRO-XXXXXX-XXXXXXXX"
+                    placeholder={`DFPRO-${getTierForProductId(created.order.product_id)}-XXXXXX-XXXXXXXX`}
                     className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs uppercase focus:border-slate-900 focus:outline-none"
                   />
                   <button

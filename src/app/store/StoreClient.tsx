@@ -65,11 +65,12 @@ function formatFileSize(bytes: number): string {
 }
 
 export function StoreClient({ products, allDeliverables }: StoreClientProps) {
-  const { locale, isPro, licenseKey, tier, clearLicense } = useApp();
+  const { locale, isPro, licenseKey, tier, entitlements, clearLicense } = useApp();
   const [downloads, setDownloads] = useState<DeliverableMeta[]>([]);
   const [downloadStatus, setDownloadStatus] = useState<"idle" | "loading" | "error">("idle");
   const [activeDownloadingId, setActiveDownloadingId] = useState<string | null>(null);
   const [downloadError, setDownloadError] = useState<string>("");
+  const [revokedAlert, setRevokedAlert] = useState<boolean>(false);
   const [reloadSeq, setReloadSeq] = useState(0);
 
   const deliverableMap = useMemo(() => {
@@ -95,9 +96,11 @@ export function StoreClient({ products, allDeliverables }: StoreClientProps) {
         if (ok && data.valid && Array.isArray(data.deliverables)) {
           setDownloads(data.deliverables);
           setDownloadStatus("idle");
+          setRevokedAlert(false);
         } else if (ok && data.valid === false) {
           setDownloads([]);
           setDownloadStatus("idle");
+          setRevokedAlert(true);
           clearLicense();
         } else {
           setDownloadStatus("error");
@@ -122,6 +125,12 @@ export function StoreClient({ products, allDeliverables }: StoreClientProps) {
       });
       if (!res.ok) {
         const errJson = await res.json().catch(() => ({}));
+        if (res.status === 403 && !errJson.requiredTier) {
+          // Definitive invalid or revoked key mid-session -> clear stale local state & alert user
+          setRevokedAlert(true);
+          clearLicense();
+          return;
+        }
         throw new Error(
           errJson.error ||
             (locale === "vi"
@@ -178,6 +187,17 @@ export function StoreClient({ products, allDeliverables }: StoreClientProps) {
         </p>
       </div>
 
+      {revokedAlert && !isPro && (
+        <div className="mb-6 flex items-center gap-2 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-900">
+          <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+          <span>
+            {locale === "vi"
+              ? "Mã License Key trước đó đã bị thu hồi hoặc không còn hiệu lực. Vui lòng nhập License Key hợp lệ."
+              : "Your previous License Key has been revoked or is no longer valid. Please enter an active License Key."}
+          </span>
+        </div>
+      )}
+
       {/* Active Downloads Portal */}
       {isPro && (
         <div className="mb-10 rounded-2xl border border-emerald-300 bg-emerald-50/70 p-6">
@@ -190,7 +210,7 @@ export function StoreClient({ products, allDeliverables }: StoreClientProps) {
                     : `Your Active Download Portal — ${getTierDisplayName(tier, "en")}`}
                 </h2>
                 <span className="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">
-                  {downloads.length}/{allDeliverables.length}{" "}
+                  {downloadStatus === "loading" ? entitlements.deliverableCount : downloads.length || entitlements.deliverableCount}/{allDeliverables.length}{" "}
                   {locale === "vi" ? "file đã mở" : "files unlocked"}
                 </span>
               </div>

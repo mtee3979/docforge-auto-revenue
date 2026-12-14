@@ -222,6 +222,41 @@ export function Navbar() {
                   </div>
                 )}
 
+                <form onSubmit={handleActivate} className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+                  <label className="block text-xs font-semibold text-slate-800">
+                    {locale === "vi"
+                      ? "Đổi / Nâng cấp sang License Key mới (PRO / KIT / ALL):"
+                      : "Switch or Upgrade to a new License Key (PRO / KIT / ALL):"}
+                  </label>
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={keyInput}
+                      onChange={(e) => setKeyInput(e.target.value)}
+                      placeholder="DFPRO-KIT-... / DFPRO-ALL-..."
+                      className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs focus:border-slate-900 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading || !keyInput.trim()}
+                      className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                    >
+                      {loading ? "..." : locale === "vi" ? "Đổi Key" : "Switch"}
+                    </button>
+                  </div>
+                  {feedback && (
+                    <p
+                      className={`rounded-lg p-2 text-xs font-medium ${
+                        feedback.ok
+                          ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
+                          : "border border-rose-200 bg-rose-50 text-rose-800"
+                      }`}
+                    >
+                      {feedback.message}
+                    </p>
+                  )}
+                </form>
+
                 <div className="flex justify-between gap-2">
                   <Link
                     href="/store"
@@ -234,7 +269,10 @@ export function Navbar() {
                   </Link>
                   <button
                     type="button"
-                    onClick={clearLicense}
+                    onClick={() => {
+                      setFeedback(null);
+                      clearLicense();
+                    }}
                     className="rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-600 hover:bg-slate-50"
                   >
                     {locale === "vi" ? "Gỡ Key" : "Remove Key"}

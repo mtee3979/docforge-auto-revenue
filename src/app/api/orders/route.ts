@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { appConfig, buildPayPalMeUrl, buildVietQrUrl } from "@/lib/config";
+import {
+  appConfig,
+  buildGumroadCheckoutUrl,
+  buildPayPalMeUrl,
+  buildVietQrUrl,
+  resolveGumroadUrlForProduct,
+} from "@/lib/config";
 import { generateOrderCode } from "@/lib/license";
 import {
   buildEmvVietQrPayload,
@@ -91,20 +97,8 @@ export async function POST(req: NextRequest) {
     });
     const vietQrBankBin = resolveVietQrBankBin(appConfig.vietqr.bankId);
 
-    const baseGumroadUrl =
-      product.id === "pro-pass"
-        ? appConfig.globalPayments.gumroadProUrl
-        : product.id === "automation-blueprint"
-        ? appConfig.globalPayments.gumroadAllUrl ||
-          appConfig.globalPayments.gumroadBundleUrl ||
-          appConfig.globalPayments.gumroadProUrl
-        : appConfig.globalPayments.gumroadBundleUrl || appConfig.globalPayments.gumroadProUrl;
-
-    const gumroadUrl = baseGumroadUrl
-      ? `${baseGumroadUrl}${baseGumroadUrl.includes("?") ? "&" : "?"}order_code=${encodeURIComponent(
-          orderCode
-        )}&email=${encodeURIComponent(customerEmail)}`
-      : "";
+    const baseGumroadUrl = resolveGumroadUrlForProduct(product.id, appConfig.globalPayments);
+    const gumroadUrl = buildGumroadCheckoutUrl(baseGumroadUrl, orderCode, customerEmail);
 
     const paypalMeUrl = buildPayPalMeUrl(appConfig.globalPayments.paypalMeUrl, product.priceUsd);
 

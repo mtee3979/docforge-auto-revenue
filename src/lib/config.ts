@@ -158,3 +158,40 @@ export function buildPayPalMeUrl(baseUrl: string, amountUsd: number): string {
     return "";
   }
 }
+
+export function resolveGumroadUrlForProduct(
+  productId: string,
+  urls: { gumroadProUrl: string; gumroadBundleUrl: string; gumroadAllUrl: string } = appConfig.globalPayments
+): string {
+  // Strict 1-to-1 SKU mapping: NEVER fall back across price tiers ($12.99 -> $7.99 -> $4.99)
+  // because paying a cheaper Gumroad SKU for a higher-tier order triggers HTTP 422 UNDERPAID.
+  if (productId === "pro-pass") return urls.gumroadProUrl || "";
+  if (productId === "career-excel-bundle") return urls.gumroadBundleUrl || "";
+  if (productId === "automation-blueprint") return urls.gumroadAllUrl || "";
+  return "";
+}
+
+export function buildGumroadCheckoutUrl(
+  baseUrl: string,
+  orderCode: string,
+  customerEmail = ""
+): string {
+  const cleaned = (baseUrl || "").trim();
+  if (!cleaned) return "";
+  try {
+    const parsed = new URL(cleaned);
+    if (parsed.protocol !== "https:") return "";
+    const host = parsed.hostname.toLowerCase();
+    const isGumroadHost = host === "gumroad.com" || host.endsWith(".gumroad.com");
+    if (!isGumroadHost) return "";
+    // Reject bare placeholder root URLs like "https://gumroad.com/"
+    if (!parsed.pathname || parsed.pathname === "/") return "";
+    parsed.searchParams.set("order_code", orderCode);
+    if (customerEmail.trim()) {
+      parsed.searchParams.set("email", customerEmail.trim());
+    }
+    return parsed.toString();
+  } catch {
+    return "";
+  }
+}

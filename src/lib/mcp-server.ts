@@ -142,13 +142,13 @@ export const MCP_TOOLS = [
   {
     name: "score_resume_ats",
     description:
-      "Run DocForge's bilingual (EN/VI) ATS Resume vs Job Description scorer. Supply a valid Pro License Key (earned via Solana Devnet checkout) to unlock full missing-keyword & Google XYZ rewrite suggestions.",
+      "Run DocForge's bilingual (EN/VI) ATS Resume vs Job Description scorer with 4-tier unlocks: FREE (top 5 missing keywords), PRO (all missing keywords + full tips), KIT (+ 6-section structural audit, weak-phrase detector, dynamic Google XYZ bullets & Markdown action plan), ALL (+ tailored Recruiter Pitch & structured JSON API report).",
     inputSchema: {
       type: "object",
       properties: {
         cvText: { type: "string", description: "Resume / CV plain text" },
         jdText: { type: "string", description: "Target Job Description plain text" },
-        licenseKey: { type: "string", description: "Optional DocForge Pro License Key" },
+        licenseKey: { type: "string", description: "Optional DocForge License Key (PRO / KIT / ALL)" },
       },
       required: ["cvText", "jdText"],
       additionalProperties: false,
@@ -157,7 +157,7 @@ export const MCP_TOOLS = [
   {
     name: "clean_csv_owasp",
     description:
-      "Clean and deduplicate CSV/CRM spreadsheets with OWASP CSV Formula Injection Defense (=CMD, +HYPERLINK, zero-width bypasses), Vietnamese phone normalization, email typo auto-fix, and UTF-8 BOM output.",
+      "Clean and deduplicate CSV/CRM spreadsheets with OWASP CSV Formula Injection Defense, Vietnamese phone normalization, email typo auto-fix, UTF-8 BOM output, plus tiered unlocks: PRO (10k rows), KIT (column quality profiler & key-column dedup), ALL (live row filter, modified-row split & automation pipeline JSON).",
     inputSchema: {
       type: "object",
       properties: {

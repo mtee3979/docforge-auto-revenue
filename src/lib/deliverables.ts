@@ -243,6 +243,10 @@ Kỹ sư Phần mềm & Tự động hóa với [X]+ năm kinh nghiệm xây d�
 - Xây dựng công cụ làm sạch dữ liệu Excel/CSV xử lý 10.000+ dòng chuẩn UTF-8 BOM không lỗi font tiếng Việt, tiết kiệm 65% thời gian chuẩn bị dữ liệu mỗi tuần.
 - Triển khai bộ 80+ bài kiểm thử hồi quy tự động trên GitHub Actions, đảm bảo 0 lỗi nghiêm trọng khi phát hành bản cập nhật mới.
 
+### DỰ ÁN NỔI BẬT
+**Bộ Công Cụ Tự Động Hóa DocForge AI** — github.com/yourhandle/project
+- Xây dựng 4 công cụ trình duyệt và máy chủ MCP JSON-RPC 2.0 vận hành 0đ hạ tầng trên Vercel + GitHub Actions.
+
 ### HỌC VẤN & CHỨNG CHỈ
 **Đại học [Tên Trường]** — Ngành [Chuyên ngành] (YYYY – YYYY) | GPA: [X.X/4.0]
 
@@ -356,7 +360,7 @@ Independent Product & Growth Consultant helping B2B/SaaS founders ship high-conv
       '2026-10,Organic SEO,0,0,0,0,0,0,25500,"=G14+H14*I14",0,0,0,0,"=SUM(K14:N14)","=J14-O14","=IF(J14>0,ROUND(P14/J14*100,1),0)","=IF(E14>0,ROUND(F14/E14*100,1),0)",Q4 start',
       '2026-11,Organic SEO,0,0,0,0,0,0,25500,"=G15+H15*I15",0,0,0,0,"=SUM(K15:N15)","=J15-O15","=IF(J15>0,ROUND(P15/J15*100,1),0)","=IF(E15>0,ROUND(F15/E15*100,1),0)",Peak season tracking',
       '2026-12,Organic SEO,0,0,0,0,0,0,25500,"=G16+H16*I16",0,0,0,0,"=SUM(K16:N16)","=J16-O16","=IF(J16>0,ROUND(P16/J16*100,1),0)","=IF(E16>0,ROUND(F16/E16*100,1),0)",Annual closing audit',
-      'TOTAL,All Channels,"=SUM(C2:C16)","=SUM(D2:D16)","=SUM(E2:E16)","=SUM(F2:F16)","=SUM(G2:G16)","=SUM(H2:H16)",25500,"=SUM(J2:J16)","=SUM(K2:K16)","=SUM(L2:L16)","=SUM(M2:M16)","=SUM(N2:N16)","=SUM(O2:O16)","=SUM(P2:P16)","=IF(J17>0,ROUND(P17/J17*100,1),0)","=IF(E17>0,ROUND(F17/E17*100,1),0)",Live summary row — opens cleanly in Excel & Google Sheets',
+      'TOTAL,All Channels,"=SUM(C2:C16)","=SUM(D2:D16)","=SUM(E2:E16)","=SUM(F2:F16)","=SUM(G2:G16)","=SUM(H2:H16)","=IF(H17>0,ROUND((J17-G17)/H17,0),ROUND(AVERAGE(I2:I16),0))","=SUM(J2:J16)","=SUM(K2:K16)","=SUM(L2:L16)","=SUM(M2:M16)","=SUM(N2:N16)","=SUM(O2:O16)","=SUM(P2:P16)","=IF(J17>0,ROUND(P17/J17*100,1),0)","=IF(E17>0,ROUND(F17/E17*100,1),0)",Live summary row — opens cleanly in Excel & Google Sheets',
     ].join("\r\n") + "\r\n",
   },
   {
@@ -376,8 +380,8 @@ Independent Product & Growth Consultant helping B2B/SaaS founders ship high-conv
       'PRJ-002,Example Client B (Replace),Data Cleanup,PROPOSAL,0,50,"=ROUND(E3*F3/100,0)",0,"=E3-H3",0,"=ROUND(E3*0.10,0)","=E3-J3-K3",0,0,"=IF(N3>0,ROUND(L3/N3,0),0)",2026-12-31,Track 50% upfront deposit before starting delivery',
       'PRJ-003,Example Client C (Replace),Automation Setup,QUOTED,0,50,"=ROUND(E4*F4/100,0)",0,"=E4-H4",0,"=ROUND(E4*0.10,0)","=E4-J4-K4",0,0,"=IF(N4>0,ROUND(L4/N4,0),0)",2026-12-31,Link exact Invoice ID to VietQR/PayPal memo',
       'PRJ-004,Monthly Retainer (Replace),Maintenance,PLANNED,0,100,"=ROUND(E5*F5/100,0)",0,"=E5-H5",0,"=ROUND(E5*0.10,0)","=E5-J5-K5",0,0,"=IF(N5>0,ROUND(L5/N5,0),0)",2026-12-31,100% prepaid on 1st business day of cycle',
-      'KPI-001,Weekly Applications / Outreach,Career KPI,ACTIVE,0,0,"=ROUND(E6*F6/100,0)",0,"=E6-H6",0,"=ROUND(E6*0.10,0)","=E6-J6-K6",0,0,"=IF(N6>0,ROUND(L6/N6,0),0)",2026-12-31,Use Hours_Estimated as Target and Hours_Actual as Completed',
-      'TOTAL,Portfolio Summary,ALL,SUMMARY,"=SUM(E2:E6)",50,"=SUM(G2:G6)","=SUM(H2:H6)","=SUM(I2:I6)","=SUM(J2:J6)","=SUM(K2:K6)","=SUM(L2:L6)","=SUM(M2:M6)","=SUM(N2:N6)","=IF(N7>0,ROUND(L7/N7,0),0)",-,Live portfolio cashflow & effective hourly rate summary',
+      'PRJ-005,Consulting Sprint (Replace),Advisory & Audit,PLANNED,0,50,"=ROUND(E6*F6/100,0)",0,"=E6-H6",0,"=ROUND(E6*0.10,0)","=E6-J6-K6",0,0,"=IF(N6>0,ROUND(L6/N6,0),0)",2026-12-31,Track billable consulting hours cleanly without skewing hourly rate',
+      'TOTAL,Portfolio Summary,ALL,SUMMARY,"=SUM(E2:E6)","=IF(E7>0,ROUND(G7/E7*100,1),0)","=SUM(G2:G6)","=SUM(H2:H6)","=SUM(I2:I6)","=SUM(J2:J6)","=SUM(K2:K6)","=SUM(L2:L6)","=SUM(M2:M6)","=SUM(N2:N6)","=IF(N7>0,ROUND(L7/N7,0),0)",-,Live portfolio cashflow weighted deposit % & effective hourly rate',
     ].join("\r\n") + "\r\n",
   },
 
@@ -728,7 +732,7 @@ curl -s -X POST "https://YOUR_DOMAIN/api/mcp" \\
       'PRO (pro-pass),Global PayPal/Card,0,4.99,25500,"=C5+D5*E5",4.4,7650,"=F5-ROUND(F5*G5/100,0)-H5",0,"=F5*J5","=ROUND(K5*G5/100,0)+H5*J5","=K5-L5",0,"=IF(I5>0,ROUNDUP(N5/I5,0),0)",Adjust Payment_Fee_Pct & Fixed_Fee_VND to actual gateway statement',
       'KIT (career-excel-bundle),Global PayPal/Card,0,7.99,25500,"=C6+D6*E6",4.4,7650,"=F6-ROUND(F6*G6/100,0)-H6",0,"=F6*J6","=ROUND(K6*G6/100,0)+H6*J6","=K6-L6",0,"=IF(I6>0,ROUNDUP(N6/I6,0),0)",Lower % fixed-fee drag than $4.99 SKU',
       'ALL (automation-blueprint),Global PayPal/Card,0,12.99,25500,"=C7+D7*E7",4.4,7650,"=F7-ROUND(F7*G7/100,0)-H7",0,"=F7*J7","=ROUND(K7*G7/100,0)+H7*J7","=K7-L7",0,"=IF(I7>0,ROUNDUP(N7/I7,0),0)",Highest net contribution margin per checkout',
-      'BLENDED_TOTAL,All Markets,0,0,25500,"=IF(J8>0,ROUND(K8/J8,0),0)",0,0,"=IF(J8>0,ROUND(M8/J8,0),0)","=SUM(J2:J7)","=SUM(K2:K7)","=SUM(L2:L7)","=SUM(M2:M7)","=SUM(N2:N7)","=IF(I8>0,ROUNDUP(N8/I8,0),0)",Row 8 computes Blended AOV (Col F) & Blended Margin/Order (Col I)',
+      'BLENDED_TOTAL,All Markets,0,0,25500,"=IF(J8>0,ROUND(K8/J8,0),0)","=IF(K8>0,ROUND(L8/K8*100,2),0)",0,"=IF(J8>0,ROUND(M8/J8,0),0)","=SUM(J2:J7)","=SUM(K2:K7)","=SUM(L2:L7)","=SUM(M2:M7)","=SUM(N2:N7)","=IF(I8>0,ROUNDUP(N8/I8,0),0)",Row 8 computes Blended AOV (Col F) Effective Fee % (Col G) & Margin/Order (Col I)',
     ].join("\r\n") + "\r\n",
   },
 ];

@@ -191,6 +191,37 @@ async function runHttpPackagesE2e(baseUrl, adminPassword, allDeliverables) {
     "GET /api/download enforces 403 (missing/bad key), 400 (missing id), and 404 (unknown id)"
   );
 
+  // 4b. Mid-session key revocation test: revoke PRO key in runtime DB -> verify BOTH /api/license/verify & /api/download fail closed
+  const runtimeDbPath = path.join(ROOT, "data", "runtime-db.json");
+  if (fs.existsSync(runtimeDbPath)) {
+    const dbSnap = JSON.parse(fs.readFileSync(runtimeDbPath, "utf8"));
+    const lic = (dbSnap.licenses || []).find((l) => l.license_key === proIssued.key);
+    if (lic) {
+      lic.active = false;
+      fs.writeFileSync(runtimeDbPath, JSON.stringify(dbSnap, null, 2), "utf8");
+    }
+    const verRevoked = await (
+      await fetch(`${baseUrl}/api/license/verify?key=${encodeURIComponent(proIssued.key)}`)
+    ).json();
+    const dlRevokedRes = await fetch(`${baseUrl}/api/download?id=ats-resume-checklist`, {
+      headers: { "x-license-key": proIssued.key },
+    });
+    const dlRevokedJson = await dlRevokedRes.json().catch(() => ({}));
+    // Restore active=true so subsequent checks remain clean
+    if (lic) {
+      lic.active = true;
+      fs.writeFileSync(runtimeDbPath, JSON.stringify(dbSnap, null, 2), "utf8");
+    }
+    check(
+      verRevoked.valid === false &&
+        /revoked/i.test(verRevoked.error || "") &&
+        dlRevokedRes.status === 403 &&
+        /revoked/i.test(dlRevokedJson.error || "") &&
+        !dlRevokedJson.requiredTier,
+      "Revoked license key is immediately blocked by /api/license/verify (valid:false) and /api/download (403 without requiredTier)"
+    );
+  }
+
   // 5. MCP JSON-RPC tier differentiation across FREE -> PRO -> KIT -> ALL
   const callMcpAts = async (licenseKey) => {
     const res = await fetch(`${baseUrl}/api/mcp`, {
@@ -266,6 +297,7 @@ async function runAudit() {
   const delivMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "deliverables.ts")).href);
   const engMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "tools-engine.ts")).href);
   const seoMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "seo.ts")).href);
+  const cfgMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "config.ts")).href);
 
   // 1. Catalog vs Deliverables 100% alignment (zero phantom IDs, zero missing promised files, zero shallow stubs)
   const products = seoMod.getProducts();
@@ -320,6 +352,32 @@ async function runAudit() {
     `Deliverable quality ladder verified: PRO=2, KIT=5, ALL=9, minSize=${minByteSize}B (>=1.5KB), 3 live-formula UTF-8 BOM Excel CSVs`
   );
 
+  const pnlCsv = delivMod.getDeliverableById("pnl-spreadsheet-template")?.content || "";
+  const kpiCsv = delivMod.getDeliverableById("kpi-budget-task-tracker")?.content || "";
+  const unitCsv = delivMod.getDeliverableById("conversion-funnel-unit-economics")?.content || "";
+  check(
+    pnlCsv.includes("=IF(H17>0,ROUND((J17-G17)/H17,0),ROUND(AVERAGE(I2:I16),0))") &&
+      kpiCsv.includes("=IF(E7>0,ROUND(G7/E7*100,1),0)") &&
+      !kpiCsv.includes("Weekly Applications") &&
+      unitCsv.includes("=IF(K8>0,ROUND(L8/K8*100,2),0)"),
+    "All 3 Excel CSV deliverables use 100% live summary formulas (blended FX, weighted deposit %, blended fee %) with zero metric contamination"
+  );
+
+  // 1b. Strict 1-to-1 Gumroad SKU isolation & placeholder URL rejection (prevents cross-tier 422 underpayment!)
+  const onlyProUrls = {
+    gumroadProUrl: "https://docforge.gumroad.com/l/pro-pass",
+    gumroadBundleUrl: "",
+    gumroadAllUrl: "",
+  };
+  check(
+    cfgMod.resolveGumroadUrlForProduct("pro-pass", onlyProUrls) === "https://docforge.gumroad.com/l/pro-pass" &&
+      cfgMod.resolveGumroadUrlForProduct("career-excel-bundle", onlyProUrls) === "" &&
+      cfgMod.resolveGumroadUrlForProduct("automation-blueprint", onlyProUrls) === "" &&
+      cfgMod.buildGumroadCheckoutUrl("https://gumroad.com/", "DFVP1234567", "a@b.com") === "" &&
+      cfgMod.buildGumroadCheckoutUrl("https://evil.com/l/pro", "DFVP1234567", "a@b.com") === "" &&
+      cfgMod.buildGumroadCheckoutUrl("https://docforge.gumroad.com/l/pro-pass", "DFVP1234567", "a@b.com").includes("order_code=DFVP1234567"),
+    "Gumroad checkout mapping enforces strict per-SKU isolation (no cross-tier price fallback) and rejects bare placeholder/non-Gumroad URLs"
+  );
   // 2. Entitlements helper monotonic progression
   const eFree = entMod.getTierEntitlements("FREE");
   const ePro = entMod.getTierEntitlements("PRO");
@@ -382,14 +440,29 @@ async function runAudit() {
     "ALL"
   );
   const batchEmptyAll = engMod.analyzeCvBatchJds(cvSample, ["", "short"], "ALL");
+  const batchEmptyCv = engMod.analyzeCvBatchJds("   ", ["Role A: Python SQL ETL Data", "Role B: Rust Go Zig"], "ALL");
+  const splitCrlf = engMod.splitBatchJdsInput("Role 1: Python SQL ETL\r\n---   \r\nRole 2: TypeScript Next.js Docker");
   check(
     batchBlockedKit.unlocked === false &&
       batchAll.unlocked === true &&
       batchAll.results.length === 3 &&
       batchAll.bestMatchIndex === 0 &&
       batchEmptyAll.unlocked === true &&
-      batchEmptyAll.results.length === 0,
-    "Tool 1 ALL-exclusive Multi-JD Batch Comparison blocks KIT, ranks best JD accurately on ALL, and handles empty JDs safely"
+      batchEmptyAll.results.length === 0 &&
+      batchEmptyCv.bestMatchIndex === -1 &&
+      splitCrlf.length === 2,
+    "Tool 1 ALL-exclusive Multi-JD Batch Comparison blocks KIT, splits CRLF/spaced separators, avoids crowning empty CV as Best Fit & ranks accurately"
+  );
+
+  // 3b. DocForge's own EN + VI KIT Resume Templates must achieve 6/6 (100%) in KIT 6-Section Audit
+  const resumePackContent = delivMod.getDeliverableById("bilingual-ats-resume-pack")?.content || "";
+  const tpl1En = resumePackContent.split("## Template 1B")[0] || "";
+  const tpl1Vi = (resumePackContent.split("## Template 1B")[1] || "").split("## Template 2")[0] || "";
+  const auditTplEn = engMod.analyzeCvAgainstJd(tpl1En, jdSample, "KIT");
+  const auditTplVi = engMod.analyzeCvAgainstJd(tpl1Vi, jdSample, "KIT");
+  check(
+    auditTplEn.sectionCoveragePct === 100 && auditTplVi.sectionCoveragePct === 100,
+    `Tool 1 KIT 6-Section Audit scores 100% (6/6) on DocForge's own EN (${auditTplEn.sectionCoveragePct}%) & VI (${auditTplVi.sectionCoveragePct}%) Markdown Resume Templates`
   );
 
   // 4. Tool 2 (Excel/CSV Cleaner) 4-tier differentiation, key-column dedup & filter/split
@@ -438,6 +511,17 @@ async function runAudit() {
     "Tool 2 (CSV Cleaner) isolates PRO vs KIT (Email key-column dedup + column profiler + JSON/Audit) vs ALL (modified-row split + automation pipeline JSON)"
   );
 
+  const mlCsv = 'Name,Note\nAlice,"Line 1\nLine 2 | pipe"';
+  const mlCleaned = engMod.cleanCsvData(
+    mlCsv,
+    { deduplicate: true, trimSpaces: true, normalizeVnPhone: false, lowercaseEmails: false, titleCaseNames: false },
+    "KIT"
+  );
+  const mlAuditLines = (mlCleaned.auditMarkdown || "").split("\n").filter((l) => l.startsWith("| Note |"));
+  check(
+    mlAuditLines.length === 1 && mlAuditLines[0].includes("Line 1 Line 2 / pipe"),
+    "Tool 2 KIT Audit Markdown escapes newlines and pipes inside RFC-4180 multi-line sample cells cleanly"
+  );
   // 5. Tool 3 (Study Quiz & Anki) 4-tier differentiation + OWASP safety on Reversed Anki CSV
   const notes = Array.from({ length: 7 }, (_, i) => `Term ${i + 1}: Definition number ${i + 1} with details`).join("\n") +
     "\n=EVIL_TERM: =HYPERLINK(\"http://bad\") formula check";
@@ -492,7 +576,15 @@ async function runAudit() {
     accentColor: "javascript:alert(1)",
   };
   const invCsv = engMod.buildInvoiceCsv(invPayload);
-  const invHtml = engMod.buildStandaloneInvoiceHtml(invPayload);
+  const invHtml = engMod.buildStandaloneInvoiceHtml({
+    ...invPayload,
+    qrImageDataUrl: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  });
+  const invHtmlBadQr = engMod.buildStandaloneInvoiceHtml({
+    ...invPayload,
+    paymentRail: "vietqr",
+    qrImageDataUrl: "data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9YWxlcnQoMSk+PC9zdmc+",
+  });
   const invJson = engMod.buildInvoiceAccountingJson(invPayload);
 
   check(
@@ -505,8 +597,12 @@ async function runAudit() {
       !invHtml.includes("javascript:alert") &&
       invHtml.includes("&lt;script&gt;") &&
       invHtml.includes("#0f172a") &&
+      invHtml.includes('src="data:image/png;base64,') &&
+      !invHtmlBadQr.includes("data:image/svg+xml") &&
+      !invHtmlBadQr.includes("Bank Transfer / VietQR") &&
+      invHtmlBadQr.includes("International Payment (USD)") &&
       JSON.parse(invJson).totals.grandTotal === usdTotals.grandTotal,
-    "Tool 4 (Invoice) handles exact USD cents, exact milestone split reconciliation, OWASP CSV escaping & strict XSS-escaped standalone HTML"
+    "Tool 4 (Invoice) handles exact USD cents, milestone reconciliation, OWASP CSV, embedded PNG QR, SVG/XSS blocking & non-VND VietQR suppression"
   );
 
   // 7. Static security check on new files (no eval / no innerHTML / deliverables.ts never imported by client components)

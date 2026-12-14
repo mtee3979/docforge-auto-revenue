@@ -98,8 +98,8 @@ export default async function BlogDetailPage({
         </h3>
         <p className="mt-1.5 text-sm text-slate-300">
           {post.lang === "vi"
-            ? "Tiết kiệm hàng giờ thao tác thủ công — dùng thử miễn phí ngay lập tức hoặc nâng cấp Pro Pass chỉ 49.000₫ (tự động cấp key qua VietQR)."
-            : "Save hours of manual work — test free in your browser or unlock unlimited Pro access for $4.99."}
+            ? "Tiết kiệm hàng giờ thao tác thủ công — dùng thử miễn phí ngay hoặc chọn gói PRO (49k), KIT (79k) hay ALL (129k) giao tự động 24/7 qua VietQR, PayPal & Solana."
+            : "Save hours of manual work — test free in your browser or choose PRO ($4.99), KIT ($7.99), or ALL ($12.99) with instant 24/7 delivery."}
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
           <Link
@@ -110,10 +110,10 @@ export default async function BlogDetailPage({
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            href={`/checkout?product=pro-pass&utm_source=seo_${post.slug}`}
+            href={`/store?utm_source=seo_${post.slug}`}
             className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-500"
           >
-            {post.lang === "vi" ? "Nâng cấp Pro (49k / 4.99 USD)" : "Unlock Pro ($4.99)"}
+            {post.lang === "vi" ? "So sánh 3 gói PRO / KIT / ALL" : "Compare PRO / KIT / ALL"}
           </Link>
         </div>
       </div>
