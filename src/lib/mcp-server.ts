@@ -11,6 +11,7 @@ import {
   fetchDevnetHealth,
   inspectDevnetTransaction,
   isValidSolanaSignature,
+  signSolanaOrderToken,
   SOLANA_DEVNET_FAUCET_URL,
   usdToMicroUsdc,
 } from "./solana-devnet";
@@ -93,6 +94,10 @@ export const MCP_TOOLS = [
         signature: {
           type: "string",
           description: "64-byte Base58 Solana Devnet transaction signature",
+        },
+        orderToken: {
+          type: "string",
+          description: "Optional HMAC-SHA256 stateless orderToken from create_solana_checkout_order for serverless verification",
         },
       },
       required: ["orderCode", "signature"],
@@ -280,6 +285,17 @@ async function executeToolCall(
         message: "DocForge Digital License",
       });
 
+      const createdAt = new Date().toISOString();
+      const orderToken = signSolanaOrderToken({
+        orderCode,
+        productId: product.id,
+        market: "SOLANA_DEVNET",
+        currency: "USDC",
+        amount: product.priceUsd,
+        createdAt,
+        utmSource: "mcp-agent",
+      });
+
       const order = await createOrder({
         order_code: orderCode,
         product_id: product.id,
@@ -291,7 +307,7 @@ async function executeToolCall(
         payment_method: "SOLANA_DEVNET_USDC",
         status: "PENDING",
         utm_source: "mcp-agent",
-        created_at: new Date().toISOString(),
+        created_at: createdAt,
       });
 
       await trackEvent({
@@ -316,6 +332,7 @@ async function executeToolCall(
         recipientWallet: appConfig.solana.recipientWallet,
         recipientConfigured: appConfig.solana.recipientConfigured,
         reference,
+        orderToken,
         privacyMemoMode,
         activeMemo,
         memo: orderCode,
@@ -340,10 +357,18 @@ async function executeToolCall(
           true
         );
       }
+      if (args.orderToken !== undefined && typeof args.orderToken !== "string") {
+        return makeToolResult(
+          { verified: false, reasonCode: "INVALID_PARAMS", error: 'Argument "orderToken" must be a string' },
+          true
+        );
+      }
+      const orderToken = typeof args.orderToken === "string" ? args.orderToken.trim() || undefined : undefined;
 
       const outcome = await settleSolanaOrder({
         orderCode,
         signature,
+        orderToken,
         sourcePath: "/api/mcp",
         utmFallback: "mcp-agent",
       });

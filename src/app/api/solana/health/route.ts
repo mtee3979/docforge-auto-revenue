@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { fetchDevnetHealth } from "@/lib/solana-devnet";
+import { buildFallbackDevnetHealth, fetchDevnetHealth } from "@/lib/solana-devnet";
+
+export const dynamic = "force-dynamic";
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store",
@@ -12,11 +14,7 @@ export async function GET() {
     return NextResponse.json(report, { headers: NO_STORE_HEADERS });
   } catch (err) {
     return NextResponse.json(
-      {
-        ok: false,
-        network: "devnet",
-        error: err instanceof Error ? err.message : "Solana Devnet RPC unreachable",
-      },
+      buildFallbackDevnetHealth(err instanceof Error ? err.message : "Solana Devnet RPC unreachable"),
       { status: 502, headers: NO_STORE_HEADERS }
     );
   }

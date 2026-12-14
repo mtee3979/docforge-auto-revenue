@@ -27,10 +27,12 @@ export async function POST(req: NextRequest) {
   try {
     const orderCode = typeof body.orderCode === "string" ? body.orderCode : "";
     const signature = typeof body.signature === "string" ? body.signature : "";
+    const orderToken = typeof body.orderToken === "string" ? body.orderToken.trim() : undefined;
 
     const outcome = await settleSolanaOrder({
       orderCode,
       signature,
+      orderToken,
       sourcePath: "/api/solana/verify",
       utmFallback: "solana-devnet",
     });

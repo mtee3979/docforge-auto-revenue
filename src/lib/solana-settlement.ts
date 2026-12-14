@@ -1,21 +1,63 @@
 import { generateLicenseKey, verifyLicenseKeyCrypto } from "./license";
+import { getProductById } from "./seo";
 import {
   buildExplorerTxUrl,
   computePrivacyMemoTag,
   deriveSolanaPayReference,
   isValidSolanaSignature,
   usdToMicroUsdc,
+  verifySolanaOrderToken,
   verifySolanaPaymentOnChain,
   type SolanaPaymentVerificationResult,
 } from "./solana-devnet";
 import {
+  ensureLocalOrderIfMissing,
   getOrderByCode,
   getOrderByProviderTxId,
+  isCloudStorageEnabled,
   markOrderPaid,
   trackEvent,
+  type OrderRecord,
 } from "./store";
 
 export const ORDER_CODE_REGEX = /^DF[A-Z0-9]{6,16}$/;
+
+/**
+ * Looks up a Solana Devnet order from persistent storage, and in ephemeral LOCAL_JSON
+ * serverless environments (no Supabase configured) safely rehydrates it from an
+ * HMAC-SHA256 signed orderToken validated against the authoritative product catalog.
+ */
+export async function resolveOrRehydrateSolanaOrder(
+  orderCode: string,
+  orderToken?: string
+): Promise<OrderRecord | null> {
+  const code = String(orderCode || "").trim().toUpperCase();
+  if (!ORDER_CODE_REGEX.test(code)) return null;
+
+  const existing = await getOrderByCode(code);
+  if (existing) return existing;
+
+  if (!orderToken || isCloudStorageEnabled()) return null;
+
+  const verified = verifySolanaOrderToken(orderToken, code);
+  if (!verified) return null;
+
+  const product = getProductById(verified.productId);
+  if (!product || product.priceUsd !== verified.amount) return null;
+
+  return ensureLocalOrderIfMissing({
+    order_code: verified.orderCode,
+    product_id: product.id,
+    product_name: product.nameEn,
+    market: "SOLANA_DEVNET",
+    currency: "USDC",
+    amount: product.priceUsd,
+    payment_method: "SOLANA_DEVNET_USDC",
+    status: "PENDING",
+    utm_source: verified.utmSource || "solana-devnet",
+    created_at: verified.createdAt,
+  });
+}
 
 // Process-wide locks shared across /api/solana/verify, /api/solana/poll, and /api/mcp
 // Prevents concurrent cross-endpoint or MCP-batch replay races on the same signature OR order.
@@ -41,6 +83,7 @@ export interface SettleSolanaOrderOutcome {
 export async function settleSolanaOrder(params: {
   orderCode: string;
   signature: string;
+  orderToken?: string;
   sourcePath: "/api/solana/verify" | "/api/solana/poll" | "/api/mcp";
   utmFallback?: string;
 }): Promise<SettleSolanaOrderOutcome> {
@@ -78,7 +121,7 @@ export async function settleSolanaOrder(params: {
   inflightOrders.add(orderCode);
 
   try {
-    const order = await getOrderByCode(orderCode);
+    const order = await resolveOrRehydrateSolanaOrder(orderCode, params.orderToken);
     if (!order) {
       return {
         httpStatus: 404,

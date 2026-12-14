@@ -9,6 +9,7 @@ import {
   CIRCLE_DEVNET_FAUCET_URL,
   computePrivacyMemoTag,
   deriveSolanaPayReference,
+  signSolanaOrderToken,
   SOLANA_DEVNET_FAUCET_URL,
   usdToMicroUsdc,
 } from "@/lib/solana-devnet";
@@ -100,6 +101,20 @@ export async function POST(req: NextRequest) {
       message: "DocForge Digital License",
     });
 
+    const createdAt = new Date().toISOString();
+    const solanaOrderToken =
+      market === "SOLANA_DEVNET"
+        ? signSolanaOrderToken({
+            orderCode,
+            productId: product.id,
+            market: "SOLANA_DEVNET",
+            currency: "USDC",
+            amount: product.priceUsd,
+            createdAt,
+            utmSource,
+          })
+        : null;
+
     const order = await createOrder({
       order_code: orderCode,
       product_id: product.id,
@@ -112,7 +127,7 @@ export async function POST(req: NextRequest) {
       payment_method: paymentMethod,
       status: "PENDING",
       utm_source: utmSource,
-      created_at: new Date().toISOString(),
+      created_at: createdAt,
     });
 
     await trackEvent({
@@ -151,6 +166,7 @@ export async function POST(req: NextRequest) {
           memo: orderCode,
           privacyMemoTag,
           reference: solanaReference,
+          orderToken: solanaOrderToken,
           solanaPayUrl,
           solanaPayPrivacyUrl,
           explorerRecipientUrl: buildExplorerAddressUrl(appConfig.solana.recipientWallet),

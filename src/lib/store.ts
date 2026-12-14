@@ -125,6 +125,10 @@ function hasSupabase(): boolean {
   return Boolean(appConfig.supabase.url && appConfig.supabase.serviceRoleKey);
 }
 
+export function isCloudStorageEnabled(): boolean {
+  return hasSupabase();
+}
+
 async function supabaseFetch(
   table: string,
   options: { method?: string; query?: string; body?: unknown; prefer?: string } = {}
@@ -203,6 +207,22 @@ export async function createOrder(order: OrderRecord): Promise<OrderRecord> {
     return order;
   }
   const db = readLocalDb();
+  db.orders.unshift(order);
+  writeLocalDb(db);
+  return order;
+}
+
+/**
+ * In LOCAL_JSON mode only (never when Supabase cloud DB is configured), rehydrates a
+ * cryptographically verified order into the current serverless container's /tmp store
+ * without overwriting an existing record (preserving PAID status & replay history).
+ */
+export async function ensureLocalOrderIfMissing(order: OrderRecord): Promise<OrderRecord | null> {
+  if (hasSupabase()) return null;
+  const code = order.order_code.trim().toUpperCase();
+  const db = readLocalDb();
+  const existing = db.orders.find((o) => o.order_code.toUpperCase() === code);
+  if (existing) return existing;
   db.orders.unshift(order);
   writeLocalDb(db);
   return order;

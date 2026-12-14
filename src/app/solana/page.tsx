@@ -77,6 +77,7 @@ interface QuickOrderState {
   memo: string;
   privacyMemoTag: string;
   reference: string;
+  orderToken: string | null;
   solanaPayUrl: string;
   solanaPayPrivacyUrl: string;
   faucetUsdcUrl: string;
@@ -211,6 +212,8 @@ export default function SolanaPaySolPage() {
   const [copied, setCopied] = useState("");
   const activateLicenseRef = useRef(activateLicense);
   activateLicenseRef.current = activateLicense;
+  const activeOrderCodeRef = useRef<string>("");
+  activeOrderCodeRef.current = order?.orderCode || "";
 
   // Panel 3: Read-only Devnet Inspector
   const [inspectSig, setInspectSig] = useState("");
@@ -228,8 +231,26 @@ export default function SolanaPaySolPage() {
     setHealthLoading(true);
     try {
       const res = await fetch("/api/solana/health", { cache: "no-store" });
-      const data = (await res.json()) as DevnetHealth;
-      setHealth(data);
+      const raw = (await res.json()) as Partial<DevnetHealth> | null;
+      setHealth({
+        ok: Boolean(raw?.ok),
+        network: typeof raw?.network === "string" ? raw.network : "devnet",
+        rpcProvider: typeof raw?.rpcProvider === "string" ? raw.rpcProvider : "Solana Devnet RPC",
+        slot: typeof raw?.slot === "number" && Number.isFinite(raw.slot) ? raw.slot : 0,
+        usdcMint:
+          typeof raw?.usdcMint === "string" && raw.usdcMint
+            ? raw.usdcMint
+            : "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+        usdcDecimals: typeof raw?.usdcDecimals === "number" ? raw.usdcDecimals : 6,
+        usdcSupplyFormatted: typeof raw?.usdcSupplyFormatted === "string" ? raw.usdcSupplyFormatted : "—",
+        recipientWallet: typeof raw?.recipientWallet === "string" ? raw.recipientWallet : "—",
+        recipientConfigured: Boolean(raw?.recipientConfigured),
+        explorerMintUrl: typeof raw?.explorerMintUrl === "string" ? raw.explorerMintUrl : "",
+        explorerRecipientUrl: typeof raw?.explorerRecipientUrl === "string" ? raw.explorerRecipientUrl : "",
+        recentMintSignatures: Array.isArray(raw?.recentMintSignatures) ? raw.recentMintSignatures : [],
+        checkedAt: typeof raw?.checkedAt === "string" ? raw.checkedAt : new Date().toISOString(),
+        error: typeof raw?.error === "string" ? raw.error : undefined,
+      });
     } catch {
       setHealth({
         ok: false,
@@ -289,6 +310,7 @@ export default function SolanaPaySolPage() {
         memo: data.solana.memo,
         privacyMemoTag: data.solana.privacyMemoTag,
         reference: data.solana.reference,
+        orderToken: typeof data.solana.orderToken === "string" ? data.solana.orderToken : null,
         solanaPayUrl: data.solana.solanaPayUrl,
         solanaPayPrivacyUrl: data.solana.solanaPayPrivacyUrl,
         faucetUsdcUrl: data.solana.faucetUsdcUrl,
@@ -304,13 +326,15 @@ export default function SolanaPaySolPage() {
     }
   }
 
-  const pollOrderReference = useCallback(async (orderCode: string) => {
+  const pollOrderReference = useCallback(async (orderCode: string, orderToken?: string | null) => {
     setPollingRef(true);
     try {
       const res = await fetch(`/api/solana/poll?orderCode=${encodeURIComponent(orderCode)}`, {
         cache: "no-store",
+        headers: orderToken ? { "x-order-token": orderToken } : undefined,
       });
       const data = await res.json();
+      if (activeOrderCodeRef.current !== orderCode) return;
       if (data.status === "PAID" && data.licenseKey) {
         setVerifyResult({
           ok: true,
@@ -337,8 +361,9 @@ export default function SolanaPaySolPage() {
   useEffect(() => {
     if (!order || verifyResult?.ok) return;
     const code = order.orderCode;
+    const token = order.orderToken;
     const timer = setInterval(() => {
-      pollOrderReference(code);
+      pollOrderReference(code, token);
     }, 6000);
     return () => clearInterval(timer);
   }, [order, verifyResult?.ok, pollOrderReference]);
@@ -354,7 +379,11 @@ export default function SolanaPaySolPage() {
       const res = await fetch("/api/solana/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ orderCode: order.orderCode, signature: targetSig }),
+        body: JSON.stringify({
+          orderCode: order.orderCode,
+          signature: targetSig,
+          ...(order.orderToken ? { orderToken: order.orderToken } : {}),
+        }),
       });
       const data = await res.json();
       if (res.ok && data.verified && data.licenseKey) {
@@ -529,7 +558,7 @@ export default function SolanaPaySolPage() {
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
             <p className="text-[11px] font-bold uppercase text-slate-500">Confirmed Devnet Slot</p>
             <p className="mt-1 font-mono text-xl font-extrabold text-slate-900">
-              {health?.slot ? `#${health.slot.toLocaleString("en-US")}` : "Loading..."}
+              {healthLoading ? "Loading..." : health?.slot ? `#${health.slot.toLocaleString("en-US")}` : "Unavailable"}
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
@@ -567,7 +596,7 @@ export default function SolanaPaySolPage() {
         </div>
 
         {/* Live recent Devnet USDC signatures */}
-        {health && health.recentMintSignatures.length > 0 && (
+        {health && Array.isArray(health.recentMintSignatures) && health.recentMintSignatures.length > 0 && (
           <div className="mt-4 rounded-xl border border-slate-200 p-3.5">
             <p className="text-xs font-bold text-slate-800">
               Latest Real On-Chain Devnet USDC Signatures (Click to inspect live or test fail-closed rejection):
@@ -691,7 +720,7 @@ export default function SolanaPaySolPage() {
                     {!verifyResult?.ok && (
                       <button
                         type="button"
-                        onClick={() => pollOrderReference(order.orderCode)}
+                        onClick={() => pollOrderReference(order.orderCode, order.orderToken)}
                         disabled={pollingRef}
                         className="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
                       >

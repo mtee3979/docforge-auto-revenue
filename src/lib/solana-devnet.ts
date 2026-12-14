@@ -120,6 +120,118 @@ export function computePrivacyMemoTag(orderCode: string, secret = appConfig.appS
   return `DFH:${digest}`;
 }
 
+export interface SignedSolanaOrderPayload {
+  orderCode: string;
+  productId: string;
+  market: "SOLANA_DEVNET";
+  currency: "USDC";
+  amount: number;
+  createdAt: string;
+  utmSource: string;
+}
+
+const SOLANA_ORDER_TOKEN_CODE_RE = /^DF[A-Z0-9]{6,16}$/;
+const SOLANA_ORDER_TOKEN_MAX_LEN = 1024;
+
+/**
+ * Signs a compact, 0-PII HMAC-SHA256 order token for Solana Devnet orders so serverless
+ * deployments running without an external DB (isolated /tmp per Lambda) can verify and
+ * settle orders across /api/orders, /api/solana/verify, /api/solana/poll, and /api/mcp.
+ */
+export function signSolanaOrderToken(
+  payload: SignedSolanaOrderPayload,
+  secret = appConfig.appSecret
+): string {
+  const orderCode = String(payload.orderCode ?? "").trim().toUpperCase();
+  const productId = String(payload.productId ?? "").trim();
+  const createdAt = String(payload.createdAt ?? "").trim();
+  const utmSource = String(payload.utmSource ?? "direct").trim().slice(0, 80) || "direct";
+
+  if (!SOLANA_ORDER_TOKEN_CODE_RE.test(orderCode)) {
+    throw new Error("Invalid orderCode for Solana order token");
+  }
+  if (!productId || productId.length > 64) {
+    throw new Error("Invalid productId for Solana order token");
+  }
+  if (payload.market !== "SOLANA_DEVNET" || payload.currency !== "USDC") {
+    throw new Error("Solana order token can only be issued for SOLANA_DEVNET/USDC orders");
+  }
+  if (typeof payload.amount !== "number" || !Number.isFinite(payload.amount) || payload.amount <= 0) {
+    throw new Error("Invalid USDC amount for Solana order token");
+  }
+  if (!Number.isFinite(Date.parse(createdAt))) {
+    throw new Error("Invalid createdAt timestamp for Solana order token");
+  }
+
+  const compact = {
+    o: orderCode,
+    p: productId,
+    m: "SOLANA_DEVNET" as const,
+    c: "USDC" as const,
+    a: payload.amount,
+    t: createdAt,
+    u: utmSource,
+  };
+  const bodyB64 = Buffer.from(JSON.stringify(compact), "utf8").toString("base64url");
+  const sigB64 = crypto
+    .createHmac("sha256", secret)
+    .update(`sol-order:v1:${bodyB64}`)
+    .digest("base64url");
+  return `v1.${bodyB64}.${sigB64}`;
+}
+
+export function verifySolanaOrderToken(
+  token: unknown,
+  expectedOrderCode: string,
+  secret = appConfig.appSecret
+): SignedSolanaOrderPayload | null {
+  if (typeof token !== "string") return null;
+  const trimmed = token.trim();
+  if (!trimmed || trimmed.length > SOLANA_ORDER_TOKEN_MAX_LEN) return null;
+
+  const parts = trimmed.split(".");
+  if (parts.length !== 3 || parts[0] !== "v1" || !parts[1] || !parts[2]) return null;
+  const [, bodyB64, sigB64] = parts;
+
+  const expectedSig = crypto
+    .createHmac("sha256", secret)
+    .update(`sol-order:v1:${bodyB64}`)
+    .digest("base64url");
+
+  const sigBuf = Buffer.from(sigB64, "utf8");
+  const expectedBuf = Buffer.from(expectedSig, "utf8");
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
+
+  let parsed: Record<string, unknown>;
+  try {
+    const raw = JSON.parse(Buffer.from(bodyB64, "base64url").toString("utf8"));
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+    parsed = raw as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+
+  const orderCode = typeof parsed.o === "string" ? parsed.o.trim().toUpperCase() : "";
+  const wantCode = String(expectedOrderCode ?? "").trim().toUpperCase();
+  if (!SOLANA_ORDER_TOKEN_CODE_RE.test(orderCode) || orderCode !== wantCode) return null;
+  if (parsed.m !== "SOLANA_DEVNET" || parsed.c !== "USDC") return null;
+  if (typeof parsed.p !== "string" || !parsed.p.trim() || parsed.p.trim().length > 64) return null;
+  if (typeof parsed.a !== "number" || !Number.isFinite(parsed.a) || parsed.a <= 0) return null;
+  if (typeof parsed.t !== "string" || !Number.isFinite(Date.parse(parsed.t))) return null;
+
+  return {
+    orderCode,
+    productId: parsed.p.trim(),
+    market: "SOLANA_DEVNET",
+    currency: "USDC",
+    amount: parsed.a,
+    createdAt: parsed.t,
+    utmSource: typeof parsed.u === "string" && parsed.u.trim() ? parsed.u.trim().slice(0, 80) : "solana-devnet",
+  };
+}
+
 /**
  * Converts a USD / USDC decimal amount into exact 6-decimal integer micro-USDC (BigInt),
  * avoiding IEEE-754 floating-point drift on values like 4.99 or 19.99.
@@ -742,36 +854,65 @@ export function evaluateSolanaUsdcPayment(params: {
 // LIVE SOLANA DEVNET JSON-RPC 2.0 CLIENT
 // ============================================================================
 
-async function solanaRpcCall<T>(method: string, params: unknown[] = []): Promise<T> {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10_000);
-  try {
-    const res = await fetch(appConfig.solana.rpcUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: 1,
-        method,
-        params,
-      }),
-      cache: "no-store",
-      signal: controller.signal,
-    });
-    if (!res.ok) {
-      throw new Error(`Solana Devnet RPC HTTP ${res.status}`);
+const RETRYABLE_RPC_STATUSES = new Set([429, 502, 503, 504]);
+
+function sleepMs(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function solanaRpcCall<T>(
+  method: string,
+  params: unknown[] = [],
+  options: { timeoutMs?: number; retries?: number } = {}
+): Promise<T> {
+  const timeoutMs = options.timeoutMs ?? 7_500;
+  const retries = options.retries ?? 1;
+  let lastError: Error | null = null;
+
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(appConfig.solana.rpcUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0",
+          id: 1,
+          method,
+          params,
+        }),
+        cache: "no-store",
+        signal: controller.signal,
+      });
+      if (!res.ok) {
+        const statusErr = new Error(`Solana Devnet RPC HTTP ${res.status}`);
+        if (attempt < retries && RETRYABLE_RPC_STATUSES.has(res.status)) {
+          lastError = statusErr;
+          await sleepMs(350 * (attempt + 1));
+          continue;
+        }
+        throw statusErr;
+      }
+      const json = (await res.json()) as { result?: T; error?: { code?: number; message?: string } };
+      if (json.error) {
+        throw new Error(`Solana RPC error (${json.error.code ?? "unknown"}): ${json.error.message || "RPC failed"}`);
+      }
+      return json.result as T;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Solana Devnet RPC request failed";
+      lastError = new Error(redactRpcError(msg));
+      if (attempt < retries && !/Solana RPC error \(/.test(msg) && !/Solana Devnet RPC HTTP 4\d\d/.test(msg)) {
+        await sleepMs(350 * (attempt + 1));
+        continue;
+      }
+      throw lastError;
+    } finally {
+      clearTimeout(timeout);
     }
-    const json = (await res.json()) as { result?: T; error?: { code?: number; message?: string } };
-    if (json.error) {
-      throw new Error(`Solana RPC error (${json.error.code ?? "unknown"}): ${json.error.message || "RPC failed"}`);
-    }
-    return json.result as T;
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : "Solana Devnet RPC request failed";
-    throw new Error(redactRpcError(msg));
-  } finally {
-    clearTimeout(timeout);
   }
+
+  throw lastError || new Error("Solana Devnet RPC request failed");
 }
 
 export interface DevnetHealthReport {
@@ -795,11 +936,35 @@ export interface DevnetHealthReport {
     explorerUrl: string;
   }>;
   checkedAt: string;
+  error?: string;
+}
+
+export function buildFallbackDevnetHealth(errorMessage: string): DevnetHealthReport {
+  const usdcMint = appConfig.solana.usdcMint;
+  const recipientWallet = appConfig.solana.recipientWallet;
+  return {
+    ok: false,
+    network: "devnet",
+    rpcProvider: appConfig.solana.rpcProviderLabel,
+    slot: 0,
+    usdcMint,
+    usdcDecimals: USDC_DECIMALS,
+    usdcSupplyFormatted: "—",
+    recipientWallet,
+    recipientConfigured: appConfig.solana.recipientConfigured,
+    explorerMintUrl: buildExplorerAddressUrl(usdcMint),
+    explorerRecipientUrl: buildExplorerAddressUrl(recipientWallet),
+    recentMintSignatures: [],
+    checkedAt: new Date().toISOString(),
+    error: redactRpcError(errorMessage || "Solana Devnet RPC unreachable"),
+  };
 }
 
 export async function fetchDevnetHealth(): Promise<DevnetHealthReport> {
   const usdcMint = appConfig.solana.usdcMint;
 
+  // Fetch critical slot + mint status in parallel with non-fatal recent signatures
+  // so public Devnet RPC rate-limiting on getSignaturesForAddress(usdcMint) never kills health telemetry.
   const [slot, mintAccount, recentSigs] = await Promise.all([
     solanaRpcCall<number>("getSlot", [{ commitment: "confirmed" }]),
     solanaRpcCall<{
@@ -820,7 +985,10 @@ export async function fetchDevnetHealth(): Promise<DevnetHealthReport> {
         confirmationStatus?: string | null;
         err: unknown;
       }>
-    >("getSignaturesForAddress", [usdcMint, { limit: 3, commitment: "confirmed" }]),
+    >("getSignaturesForAddress", [usdcMint, { limit: 3, commitment: "confirmed" }], {
+      timeoutMs: 4_500,
+      retries: 0,
+    }).catch(() => []),
   ]);
 
   const parsedInfo = mintAccount?.value?.data?.parsed?.info;

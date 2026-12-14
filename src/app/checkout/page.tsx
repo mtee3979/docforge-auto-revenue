@@ -65,6 +65,7 @@ interface OrderResponse {
     memo: string;
     privacyMemoTag: string;
     reference: string;
+    orderToken?: string | null;
     solanaPayUrl: string;
     solanaPayPrivacyUrl: string;
     explorerRecipientUrl: string;
@@ -156,6 +157,7 @@ function CheckoutContent() {
         body: JSON.stringify({
           orderCode: created.order.order_code,
           signature: solanaSig.trim(),
+          ...(created.solana.orderToken ? { orderToken: created.solana.orderToken } : {}),
         }),
       });
       const data = await res.json();
@@ -196,6 +198,7 @@ function CheckoutContent() {
     if (!created || paidKey) return;
     const code = created.order.order_code;
     const isSolana = created.order.market === "SOLANA_DEVNET";
+    const orderToken = isSolana ? created.solana.orderToken || null : null;
     const intervalMs = isSolana ? 5500 : 4000;
 
     const timer = setInterval(async () => {
@@ -203,7 +206,10 @@ function CheckoutContent() {
         const endpoint = isSolana
           ? `/api/solana/poll?orderCode=${encodeURIComponent(code)}`
           : `/api/orders/${encodeURIComponent(code)}`;
-        const res = await fetch(endpoint, { cache: "no-store" });
+        const res = await fetch(endpoint, {
+          cache: "no-store",
+          headers: isSolana && orderToken ? { "x-order-token": orderToken } : undefined,
+        });
         const data = await res.json();
         const key = data.licenseKey || data.license_key;
         if (data.status === "PAID" && key) {

@@ -1,12 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyLicenseKeyCrypto } from "@/lib/license";
-import { getOrderByCode, getOrderByProviderTxId } from "@/lib/store";
+import { getOrderByProviderTxId } from "@/lib/store";
 import {
   buildExplorerTxUrl,
   deriveSolanaPayReference,
   findSignaturesForReference,
 } from "@/lib/solana-devnet";
-import { ORDER_CODE_REGEX, settleSolanaOrder } from "@/lib/solana-settlement";
+import {
+  ORDER_CODE_REGEX,
+  resolveOrRehydrateSolanaOrder,
+  settleSolanaOrder,
+} from "@/lib/solana-settlement";
+
+export const dynamic = "force-dynamic";
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store",
@@ -23,7 +29,10 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const order = await getOrderByCode(orderCode);
+    const orderToken =
+      (req.headers.get("x-order-token") || req.nextUrl.searchParams.get("orderToken") || "").trim() ||
+      undefined;
+    const order = await resolveOrRehydrateSolanaOrder(orderCode, orderToken);
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404, headers: NO_STORE_HEADERS });
     }
@@ -65,6 +74,7 @@ export async function GET(req: NextRequest) {
       const outcome = await settleSolanaOrder({
         orderCode: order.order_code,
         signature: c.signature,
+        orderToken,
         sourcePath: "/api/solana/poll",
         utmFallback: "solana-devnet",
       });

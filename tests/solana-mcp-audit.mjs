@@ -184,6 +184,8 @@ async function runAudit() {
   console.log("=== DocForge Pay-Sol — Solana Devnet & MCP Security Audit ===");
 
   const solMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "solana-devnet.ts")).href);
+  const settleMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "solana-settlement.ts")).href);
+  const storeMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "store.ts")).href);
   const mcpMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "mcp-server.ts")).href);
   const licMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "license.ts")).href);
   const cfgMod = await import(pathToFileURL(path.join(ROOT, "src", "lib", "config.ts")).href);
@@ -1025,6 +1027,166 @@ async function runAudit() {
   check(
     verifyRouteSrc.includes("no-store") && verifyRouteSrc.includes("no-referrer"),
     "Solana verify API enforces Cache-Control: no-store and Referrer-Policy: no-referrer"
+  );
+
+  // 10. Regression Tests — Stateless HMAC Order Token, Serverless Rehydration & Health Fallback Safety
+  const tokOrderCode = `DFREGR${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+  const tokCreatedAt = new Date().toISOString();
+  const signedTok = solMod.signSolanaOrderToken({
+    orderCode: tokOrderCode,
+    productId: "pro-pass",
+    market: "SOLANA_DEVNET",
+    currency: "USDC",
+    amount: 4.99,
+    createdAt: tokCreatedAt,
+    utmSource: "solana-hub",
+  });
+  const verifiedTok = solMod.verifySolanaOrderToken(signedTok, tokOrderCode);
+  const wrongCodeTok = solMod.verifySolanaOrderToken(signedTok, "DFOTHER999");
+  const lastChar = signedTok.slice(-1);
+  const flippedChar = lastChar === "A" ? "B" : "A";
+  const flippedSigTok = solMod.verifySolanaOrderToken(signedTok.slice(0, -1) + flippedChar, tokOrderCode);
+  const parts = signedTok.split(".");
+  const tamperedBodyB64 = Buffer.from(
+    JSON.stringify({
+      o: tokOrderCode,
+      p: "pro-pass",
+      m: "SOLANA_DEVNET",
+      c: "USDC",
+      a: 0.01,
+      t: tokCreatedAt,
+      u: "evil",
+    }),
+    "utf8"
+  ).toString("base64url");
+  const tamperedPayloadTok = solMod.verifySolanaOrderToken(`v1.${tamperedBodyB64}.${parts[2]}`, tokOrderCode);
+  const oversizedTok = solMod.verifySolanaOrderToken("v1." + "a".repeat(1200) + ".sig", tokOrderCode);
+
+  let badSignRejected = 0;
+  for (const badPayload of [
+    { orderCode: "BAD", productId: "pro-pass", market: "SOLANA_DEVNET", currency: "USDC", amount: 4.99, createdAt: tokCreatedAt, utmSource: "x" },
+    { orderCode: tokOrderCode, productId: "pro-pass", market: "VN", currency: "VND", amount: 49000, createdAt: tokCreatedAt, utmSource: "x" },
+    { orderCode: tokOrderCode, productId: "pro-pass", market: "SOLANA_DEVNET", currency: "USDC", amount: -1, createdAt: tokCreatedAt, utmSource: "x" },
+    { orderCode: tokOrderCode, productId: "pro-pass", market: "SOLANA_DEVNET", currency: "USDC", amount: 4.99, createdAt: "not-a-date", utmSource: "x" },
+  ]) {
+    try {
+      solMod.signSolanaOrderToken(badPayload);
+    } catch {
+      badSignRejected++;
+    }
+  }
+  check(
+    verifiedTok !== null &&
+      verifiedTok.orderCode === tokOrderCode &&
+      verifiedTok.productId === "pro-pass" &&
+      verifiedTok.amount === 4.99 &&
+      wrongCodeTok === null &&
+      flippedSigTok === null &&
+      tamperedPayloadTok === null &&
+      oversizedTok === null &&
+      badSignRejected === 4,
+    "Stateless HMAC orderToken round-trips cleanly and blocks tampering, cross-order substitution, oversized tokens & non-SOLANA_DEVNET markets"
+  );
+
+  // Serverless cross-Lambda rehydration regression (preserve runtime-db.json state cleanly)
+  const runtimeDbPath = path.join(ROOT, "data", "runtime-db.json");
+  const hadRuntimeDb = fs.existsSync(runtimeDbPath);
+  const prevRuntimeDb = hadRuntimeDb ? fs.readFileSync(runtimeDbPath, "utf8") : null;
+  try {
+    const missingNoTok = await settleMod.resolveOrRehydrateSolanaOrder(tokOrderCode);
+    const missingBadTok = await settleMod.resolveOrRehydrateSolanaOrder(tokOrderCode, signedTok.slice(0, -1) + flippedChar);
+    const wrongPriceTok = solMod.signSolanaOrderToken({
+      orderCode: tokOrderCode,
+      productId: "pro-pass",
+      market: "SOLANA_DEVNET",
+      currency: "USDC",
+      amount: 0.01,
+      createdAt: tokCreatedAt,
+      utmSource: "solana-hub",
+    });
+    const rejectedWrongPrice = await settleMod.resolveOrRehydrateSolanaOrder(tokOrderCode, wrongPriceTok);
+    const rehydrated = await settleMod.resolveOrRehydrateSolanaOrder(tokOrderCode, signedTok);
+
+    // Mark PAID and prove re-calling with original token NEVER downgrades PAID -> PENDING
+    const synthKey = licMod.generateLicenseKey("pro-pass", tokOrderCode);
+    await storeMod.markOrderPaid(tokOrderCode, {
+      licenseKey: synthKey,
+      providerTxId: VALID_SIG,
+      paymentMethod: "SOLANA_DEVNET_USDC",
+    });
+    const afterPaid = await settleMod.resolveOrRehydrateSolanaOrder(tokOrderCode, signedTok);
+
+    check(
+      missingNoTok === null &&
+        missingBadTok === null &&
+        rejectedWrongPrice === null &&
+        rehydrated !== null &&
+        rehydrated.order_code === tokOrderCode &&
+        rehydrated.status === "PENDING" &&
+        rehydrated.amount === 4.99 &&
+        afterPaid !== null &&
+        afterPaid.status === "PAID" &&
+        afterPaid.license_key === synthKey,
+      "Serverless resolveOrRehydrateSolanaOrder enforces catalog price match, blocks tampered tokens, rehydrates missing PENDING orders, and never downgrades PAID orders"
+    );
+
+    // MCP create_solana_checkout_order emits valid orderToken & verify_solana_payment validates orderToken type
+    const mcpCreateRes = await mcpMod.handleMcpRequest({
+      jsonrpc: "2.0",
+      id: 99,
+      method: "tools/call",
+      params: { name: "create_solana_checkout_order", arguments: { productId: "pro-pass" } },
+    });
+    const mcpCreated = mcpCreateRes?.result?.structuredContent;
+    const mcpTokCheck = solMod.verifySolanaOrderToken(mcpCreated?.orderToken, mcpCreated?.orderCode || "");
+    const mcpBadTokArg = await mcpMod.handleMcpRequest({
+      jsonrpc: "2.0",
+      id: 100,
+      method: "tools/call",
+      params: {
+        name: "verify_solana_payment",
+        arguments: { orderCode: tokOrderCode, signature: VALID_SIG, orderToken: 12345 },
+      },
+    });
+    check(
+      Boolean(mcpCreated?.orderToken) &&
+        mcpTokCheck !== null &&
+        mcpTokCheck.orderCode === mcpCreated.orderCode &&
+        mcpBadTokArg?.result?.isError === true,
+      "MCP create_solana_checkout_order emits verifiable stateless orderToken and verify_solana_payment validates orderToken type"
+    );
+  } finally {
+    if (hadRuntimeDb && prevRuntimeDb !== null) {
+      fs.writeFileSync(runtimeDbPath, prevRuntimeDb, "utf8");
+    } else if (fs.existsSync(runtimeDbPath)) {
+      fs.unlinkSync(runtimeDbPath);
+    }
+  }
+
+  // Fallback health payload contract & UI crash-guard checks
+  const fallbackHealth = solMod.buildFallbackDevnetHealth(
+    "HTTP 429 from https://devnet.helius-rpc.com/?api-key=SECRET_KEY_XYZ"
+  );
+  check(
+    fallbackHealth.ok === false &&
+      Array.isArray(fallbackHealth.recentMintSignatures) &&
+      fallbackHealth.recentMintSignatures.length === 0 &&
+      fallbackHealth.usdcMint === USDC_MINT &&
+      typeof fallbackHealth.error === "string" &&
+      !fallbackHealth.error.includes("SECRET_KEY_XYZ"),
+    "buildFallbackDevnetHealth returns complete schema with empty recentMintSignatures array and redacted RPC secrets"
+  );
+
+  const solanaPageSrc = fs.readFileSync(path.join(ROOT, "src", "app", "solana", "page.tsx"), "utf8");
+  const healthRouteSrc = fs.readFileSync(path.join(ROOT, "src", "app", "api", "solana", "health", "route.ts"), "utf8");
+  const ordersRouteSrc = fs.readFileSync(path.join(ROOT, "src", "app", "api", "orders", "route.ts"), "utf8");
+  check(
+    solanaPageSrc.includes("Array.isArray(health.recentMintSignatures)") &&
+      solanaPageSrc.includes("x-order-token") &&
+      healthRouteSrc.includes("buildFallbackDevnetHealth") &&
+      ordersRouteSrc.includes('market === "SOLANA_DEVNET"') &&
+      ordersRouteSrc.includes("signSolanaOrderToken"),
+    "Solana UI guards recentMintSignatures against 502 crashes, forwards stateless orderToken, and /api/orders scopes orderToken strictly to SOLANA_DEVNET"
   );
 
   console.log(`\nSolana Pay-Sol & MCP Audit Summary: ${passed} passed, ${findings.length} failed.`);
