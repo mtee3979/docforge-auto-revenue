@@ -24,11 +24,13 @@ export function VietQrCard({
   locale,
 }: VietQrCardProps) {
   const [useLocalFallback, setUseLocalFallback] = useState(false);
+  const [remoteLoaded, setRemoteLoaded] = useState(false);
   const [localPngUrl, setLocalPngUrl] = useState("");
   const [localQrErr, setLocalQrErr] = useState(false);
 
   useEffect(() => {
     setUseLocalFallback(false);
+    setRemoteLoaded(false);
     setLocalQrErr(false);
     if (!emvQrPayload) {
       setLocalPngUrl("");
@@ -37,7 +39,7 @@ export function VietQrCard({
     let active = true;
     QRCode.toDataURL(emvQrPayload, {
       errorCorrectionLevel: "M",
-      margin: 2,
+      margin: 3,
       width: 512,
       color: {
         dark: "#0f172a",
@@ -54,6 +56,15 @@ export function VietQrCard({
       active = false;
     };
   }, [emvQrPayload, qrUrl]);
+
+  // Auto-switch to the bit-for-bit identical local NAPAS247 EMVCo PNG if img.vietqr.io stalls > 4.5s
+  useEffect(() => {
+    if (!qrUrl || !localPngUrl || remoteLoaded || useLocalFallback) return;
+    const timer = setTimeout(() => {
+      setUseLocalFallback(true);
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, [qrUrl, localPngUrl, remoteLoaded, useLocalFallback]);
 
   if (!configured) {
     return (
@@ -108,6 +119,7 @@ export function VietQrCard({
         <img
           src={qrUrl}
           alt={`VietQR ${bankId} ${accountNo}`}
+          onLoad={() => setRemoteLoaded(true)}
           onError={() => setUseLocalFallback(true)}
           className="h-60 w-56 rounded-lg bg-white p-1 object-contain shadow-xs"
         />

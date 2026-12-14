@@ -310,7 +310,7 @@ async function runHttpE2e(baseUrl, secrets) {
       body: JSON.stringify({
         code: "00",
         success: true,
-        data: { reference: "PAYOS-REF-79K", amount: 79000, description: `Thanh toan ${coldKitCode}` },
+        data: { code: "00", currency: "VND", reference: "PAYOS-REF-79K", amount: 79000, description: `Thanh toan ${coldKitCode}` },
       }),
     })
   ).json();
@@ -321,7 +321,7 @@ async function runHttpE2e(baseUrl, secrets) {
       body: JSON.stringify({
         code: "00",
         success: true,
-        data: { reference: "PAYOS-REF-UNDER", amount: 49000, description: coldAllCode },
+        data: { code: "00", currency: "VND", reference: "PAYOS-REF-UNDER", amount: 49000, description: coldAllCode },
       }),
     })
   ).json();
@@ -331,6 +331,40 @@ async function runHttpE2e(baseUrl, secrets) {
       /^DFPRO-KIT-/.test(coldKitKey || "") &&
       payosColdUnder.processed?.[0]?.status === "UNDERPAID",
     "Serverless cold-container recovery settles typed VN DFVK (79k -> KIT key) and rejects underpaid DFVA (49k vs 129k)"
+  );
+
+  // Bank trace DF20261214 preceding real typed DFVP code + spaced/hyphenated memos + inner PayOS failure/Casso error
+  const cassoMultiTrace = await (
+    await fetch(`${baseUrl}/api/webhooks/casso`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "secure-token": secrets.cassoSecret },
+      body: JSON.stringify({
+        error: 0,
+        data: [
+          { tid: "TX-TRACE-PREF-1", amount: 49000, description: "MBVCB.DF20261214.TT_DFVP8K3A2B7_MB" },
+          { tid: "TX-SPACED-MEMO-1", amount: 49000, description: "Chuyen tien DF VP 9M4N5P6" },
+        ],
+      }),
+    })
+  ).json();
+  const payosInnerFail = await (
+    await fetch(`${baseUrl}/api/webhooks/casso`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "secure-token": secrets.cassoSecret },
+      body: JSON.stringify({
+        code: "00",
+        success: true,
+        data: { code: "01", currency: "VND", reference: "PAYOS-INNER-FAIL", amount: 49000, description: "DFVP7K7M8N9" },
+      }),
+    })
+  ).json();
+  check(
+    cassoMultiTrace.processed?.[0]?.orderCode === "DFVP8K3A2B7" &&
+      cassoMultiTrace.processed?.[0]?.status === "PAID" &&
+      cassoMultiTrace.processed?.[1]?.orderCode === "DFVP9M4N5P6" &&
+      cassoMultiTrace.processed?.[1]?.status === "PAID" &&
+      payosInnerFail.received === 0,
+    "Casso/PayOS prefers typed VN code over preceding DF... bank trace, matches spaced memos & ignores inner PayOS failure code"
   );
 
   // 5. PayPal webhook E2E (auth, currency, NaN/underpaid, cross-market, settlement, idempotency, replay, cold ALL tier)
@@ -421,6 +455,50 @@ async function runHttpE2e(baseUrl, secrets) {
   });
   const ppColdAll = await ppColdAllRes.json();
   const allLicenseKey = ppColdAll?.licenseKey;
+
+  // Regression: direct PayPal retry without orderCode MUST return 200 idempotent (NOT 409 TX_REPLAY),
+  // PAYMENT.REFUND.COMPLETED MUST be ignored, and PAYMENT.SALE.COMPLETED + CHECKOUT.ORDER.COMPLETED MUST settle!
+  const ppColdAllRetryRes = await fetch(`${baseUrl}/api/webhooks/paypal`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-webhook-token": secrets.paypalToken },
+    body: JSON.stringify({
+      event_type: "PAYMENT.CAPTURE.COMPLETED",
+      resource: { id: "PP-CAPTURE-1299", amount: { value: "12.99", currency_code: "USD" } },
+    }),
+  });
+  const ppColdAllRetry = await ppColdAllRetryRes.json();
+  const ppRefundRes = await fetch(`${baseUrl}/api/webhooks/paypal`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-webhook-token": secrets.paypalToken },
+    body: JSON.stringify({
+      event_type: "PAYMENT.REFUND.COMPLETED",
+      resource: { id: "PP-REFUND-IGNORE", amount: { value: "4.99", currency_code: "USD" } },
+    }),
+  });
+  const ppRefundBody = await ppRefundRes.json();
+  const ppSaleRes = await fetch(`${baseUrl}/api/webhooks/paypal`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-webhook-token": secrets.paypalToken },
+    body: JSON.stringify({
+      event_type: "PAYMENT.SALE.COMPLETED",
+      resource: { id: "PP-SALE-499", state: "completed", custom: "DFGP7K2M3N4", amount: { total: "4.99", currency: "USD" } },
+    }),
+  });
+  const ppSaleBody = await ppSaleRes.json();
+  const ppOrderRes = await fetch(`${baseUrl}/api/webhooks/paypal`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-webhook-token": secrets.paypalToken },
+    body: JSON.stringify({
+      event_type: "CHECKOUT.ORDER.COMPLETED",
+      resource: {
+        id: "PP-ORD-799",
+        status: "COMPLETED",
+        purchase_units: [{ custom_id: "DFGK7K2M3N5", amount: { value: "7.99", currency_code: "USD" } }],
+      },
+    }),
+  });
+  const ppOrderBody = await ppOrderRes.json();
+  const ppGetHealth = await fetch(`${baseUrl}/api/webhooks/paypal`);
   check(
     ppPaidRes.status === 200 &&
       ppPaid.alreadyPaid === false &&
@@ -431,8 +509,20 @@ async function runHttpE2e(baseUrl, secrets) {
       ppReplayRes.status === 409 &&
       ppColdAllRes.status === 200 &&
       ppColdAll.productId === "automation-blueprint" &&
-      /^DFPRO-ALL-/.test(allLicenseKey || ""),
-    "PayPal webhook extracts code from note, settles KIT key, stays idempotent on retry, blocks replay (409), and resolves $12.99 cold payment to ALL tier"
+      /^DFPRO-ALL-/.test(allLicenseKey || "") &&
+      ppColdAllRetryRes.status === 200 &&
+      ppColdAllRetry.alreadyPaid === true &&
+      ppColdAllRetry.licenseKey === allLicenseKey &&
+      ppRefundRes.status === 200 &&
+      ppRefundBody.ignored === "PAYMENT.REFUND.COMPLETED" &&
+      !ppRefundBody.licenseKey &&
+      ppSaleRes.status === 200 &&
+      ppSaleBody.orderCode === "DFGP7K2M3N4" &&
+      ppOrderRes.status === 200 &&
+      ppOrderBody.orderCode === "DFGK7K2M3N5" &&
+      /^DFPRO-KIT-/.test(ppOrderBody.licenseKey || "") &&
+      ppGetHealth.status === 200,
+    "PayPal webhook settles CAPTURE/SALE/ORDER shapes, ignores REFUND.COMPLETED, stays idempotent on direct retries & blocks replay (409)"
   );
 
   // 6. Gumroad webhook E2E (auth, seller_id omission fail-closed, refunded ignored, underpaid 422, form-urlencoded settle, replay 409)
@@ -475,6 +565,31 @@ async function runHttpE2e(baseUrl, secrets) {
     }),
   });
   const grOk = await grOkRes.json();
+  const grDirectRetryRes = await fetch(`${baseUrl}/api/webhooks/gumroad?token=${encodeURIComponent(secrets.gumroadToken)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      seller_id: secrets.gumroadSellerId,
+      sale_id: "GR-SALE-499",
+      price: "499",
+      currency: "usd",
+      email: "gr@example.com",
+      product_name: "DocForge Pro Pass",
+    }),
+  });
+  const grDirectRetry = await grDirectRetryRes.json();
+  const grNestedJsonRes = await fetch(`${baseUrl}/api/webhooks/gumroad?token=${encodeURIComponent(secrets.gumroadToken)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      seller_id: secrets.gumroadSellerId,
+      sale_id: "GR-NESTED-799",
+      price: 799,
+      currency: "usd",
+      url_params: { order_code: "DFGK8K3A2B7" },
+    }),
+  });
+  const grNestedJson = await grNestedJsonRes.json();
   const grReplay = await fetch(`${baseUrl}/api/webhooks/gumroad?token=${encodeURIComponent(secrets.gumroadToken)}`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -485,6 +600,7 @@ async function runHttpE2e(baseUrl, secrets) {
       order_code: "DFGP99NEW02",
     }),
   });
+  const grGetHealth = await fetch(`${baseUrl}/api/webhooks/gumroad`);
   check(
     grNoSeller.status === 403 &&
       grRefund.status === 200 &&
@@ -492,8 +608,15 @@ async function runHttpE2e(baseUrl, secrets) {
       grUnder.status === 422 &&
       grOkRes.status === 200 &&
       /^DFPRO-PRO-/.test(grOk.licenseKey || "") &&
-      grReplay.status === 409,
-    "Gumroad webhook enforces seller_id even when omitted (403), skips refunds, blocks underpaid (422), settles form Ping & blocks replay (409)"
+      grDirectRetryRes.status === 200 &&
+      grDirectRetry.alreadyPaid === true &&
+      grDirectRetry.licenseKey === grOk.licenseKey &&
+      grNestedJsonRes.status === 200 &&
+      grNestedJson.orderCode === "DFGK8K3A2B7" &&
+      /^DFPRO-KIT-/.test(grNestedJson.licenseKey || "") &&
+      grReplay.status === 409 &&
+      grGetHealth.status === 200,
+    "Gumroad webhook enforces seller_id (403), skips refunds, stays idempotent on direct retry, flattens JSON url_params & blocks replay (409)"
   );
 
   // 7. License verify + Gated downloads end-to-end (PRO vs ALL tier isolation)
@@ -549,6 +672,30 @@ async function runHttpE2e(baseUrl, secrets) {
   const adminVerifyManualKey = await (
     await fetch(`${baseUrl}/api/license/verify?key=${encodeURIComponent(adminManualJson.licenseKey || "")}`)
   ).json();
+
+  // Regression: manual confirm MUST honor typed DFGA... (GLOBAL ALL tier) even if default form sends pro-pass/VN,
+  // and MUST reject invalid typo order codes with HTTP 400 instead of silently generating a random code!
+  const adminTypedTierRes = await fetch(`${baseUrl}/api/admin/stats`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-admin-password": secrets.adminPassword },
+    body: JSON.stringify({
+      action: "manual_confirm_payment",
+      orderCode: "DFGA88MAN02",
+      productId: "pro-pass",
+      market: "VN",
+    }),
+  });
+  const adminTypedTier = await adminTypedTierRes.json();
+  const adminTypoRes = await fetch(`${baseUrl}/api/admin/stats`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-admin-password": secrets.adminPassword },
+    body: JSON.stringify({
+      action: "manual_confirm_payment",
+      orderCode: "DFVP12",
+      productId: "pro-pass",
+      market: "VN",
+    }),
+  });
   // Create an order with formula-injection UTM to prove Admin P&L CSV export neutralizes it on the wire
   await fetch(`${baseUrl}/api/orders`, {
     method: "POST",
@@ -572,11 +719,16 @@ async function runHttpE2e(baseUrl, secrets) {
       adminManualJson.ok === true &&
       adminManualDup.alreadyPaid === true &&
       adminVerifyManualKey.valid === true &&
+      adminTypedTierRes.status === 200 &&
+      adminTypedTier.order?.product_id === "automation-blueprint" &&
+      adminTypedTier.order?.market === "GLOBAL" &&
+      /^DFPRO-ALL-/.test(adminTypedTier.licenseKey || "") &&
+      adminTypoRes.status === 400 &&
       adminCsvRes.status === 200 &&
       hasUtf8Bom &&
       adminCsvText.startsWith("OrderCode,") &&
       adminCsvText.includes("'=CMD|calc"),
-    "Admin stats API enforces auth (401), supports manual cold-order confirmation, is idempotent, and exports UTF-8 BOM + OWASP-safe CSV"
+    "Admin stats API enforces auth (401), honors typed DFGA tier/market, rejects typo codes (400), stays idempotent & exports OWASP-safe CSV"
   );
 }
 
@@ -665,6 +817,7 @@ async function runAudit() {
   // 5. Typed order codes & underscore-safe bank memo extraction
   const allProducts = seoMod.getProducts();
   let typedCodesOk = true;
+  let noAmbiguousChars = true;
   for (const mkt of ["VN", "GLOBAL", "SOLANA_DEVNET"]) {
     for (const p of allProducts) {
       const code = licMod.generateOrderCode(mkt, p.id);
@@ -672,19 +825,29 @@ async function runAudit() {
       if (!payMod.isValidOrderCode(code) || parsed?.market !== mkt || parsed?.productId !== p.id) {
         typedCodesOk = false;
       }
+      if (/[0O1I]/.test(code.slice(4))) {
+        noAmbiguousChars = false;
+      }
     }
   }
   const legacyCode = licMod.generateOrderCode();
   check(
-    typedCodesOk && payMod.isValidOrderCode(legacyCode),
-    "Typed order codes round-trip all 9 (market x product) combinations cleanly while preserving legacy compatibility"
+    typedCodesOk && noAmbiguousChars && payMod.isValidOrderCode(legacyCode),
+    "Typed order codes round-trip all 9 (market x product) combinations without ambiguous 0/O/1/I chars while preserving legacy compatibility"
   );
 
   const extracted1 = payMod.extractOrderCodesFromText("MBVCB.5123_TT_DFVP1234567_MB-CT");
   const extracted2 = payMod.extractOrderCodesFromText("XDFVP1234567 DFVP123456799999");
+  const extracted3 = payMod.extractOrderCodesFromText("Chuyen tien DF VP 8K3A2B7 va DF-VK-9M4N5P6");
+  const preferred1 = payMod.selectPreferredOrderCode(["DF20261214", "DFVP8K3A2B7"], "VN");
   check(
-    extracted1.length === 1 && extracted1[0] === "DFVP1234567" && extracted2.length === 0,
-    "extractOrderCodesFromText handles VN bank underscores/dots while blocking prefix/suffix spoofing"
+    extracted1.length === 1 &&
+      extracted1[0] === "DFVP1234567" &&
+      extracted2.length === 0 &&
+      extracted3.includes("DFVP8K3A2B7") &&
+      extracted3.includes("DFVK9M4N5P6") &&
+      preferred1 === "DFVP8K3A2B7",
+    "extractOrderCodesFromText handles VN bank underscores/dots/spaces/hyphens, blocks spoofing & prefers typed codes over bank traces"
   );
 
   // 6. Bank transaction extractor across Casso v2, PayOS & SePay
@@ -696,10 +859,19 @@ async function runAudit() {
       { description: "DFVP1234567", amount: "bad", tid: "CASSO-NAN" },
     ],
   });
+  const cassoErrNonZero = payMod.extractBankTransactions({
+    error: 1,
+    data: [{ description: "DFVP1234567", amount: 49000, tid: "CASSO-ERR" }],
+  });
   const payosFail = payMod.extractBankTransactions({
     code: "01",
     success: false,
     data: { description: "DFVP1234567", amount: 49000, reference: "P1" },
+  });
+  const payosInnerErr = payMod.extractBankTransactions({
+    code: "00",
+    success: true,
+    data: { code: "01", currency: "VND", description: "DFVP1234567", amount: 49000, reference: "P2" },
   });
   const sepayNoId1 = payMod.extractBankTransactions({
     transferType: "in",
@@ -718,12 +890,14 @@ async function runAudit() {
   check(
     cassoExtracted.length === 1 &&
       cassoExtracted[0].txId === "CASSO-1" &&
+      cassoErrNonZero.length === 0 &&
       payosFail.length === 0 &&
+      payosInnerErr.length === 0 &&
       sepayNoId1.length === 1 &&
       sepayNoId1[0].description.includes("DFVK1234567") &&
       sepayNoId1[0].txId === sepayNoId2[0].txId &&
       sepayNoId1[0].txId.startsWith("BANK-"),
-    "extractBankTransactions normalizes Casso/PayOS/SePay, filters debits/errors/NaN & generates deterministic fallback txId"
+    "extractBankTransactions normalizes Casso/PayOS/SePay, filters debits/Casso error/inner PayOS fail/NaN & emits deterministic txId"
   );
 
   // 7. CSV Formula Injection sanitizer for Admin P&L export

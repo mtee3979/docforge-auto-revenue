@@ -9,6 +9,7 @@ import {
   isWebhookSecretValid,
   parseOrderCodeMeta,
   resolveProductForFiatAmount,
+  selectPreferredOrderCode,
 } from "@/lib/payments";
 import { getProductById, getProducts } from "@/lib/seo";
 import {
@@ -96,8 +97,8 @@ export async function POST(req: NextRequest) {
       const candidateCodes = extractOrderCodesFromText(tx.description);
       if (candidateCodes.length === 0) continue;
 
-      // Prefer a code that already exists in storage; otherwise evaluate the first valid code in memo
-      let orderCode = candidateCodes[0];
+      // Prefer a code that already exists in storage; otherwise prefer a typed DocForge VN code over random DF... bank traces
+      let orderCode = selectPreferredOrderCode(candidateCodes, "VN") || candidateCodes[0];
       let order = null;
       for (const candidate of candidateCodes) {
         const found = await getOrderByCode(candidate);

@@ -330,18 +330,27 @@ export async function markOrderPaid(
 
   if (hasSupabase()) {
     // Atomic compare-and-set: only transition PENDING -> PAID (never overwrite an already-settled order)
-    const updated = await supabaseFetch("orders", {
-      method: "PATCH",
-      query: `order_code=eq.${encodeURIComponent(code)}&status=eq.PENDING`,
-      body: {
-        status: "PAID",
-        license_key: details.licenseKey,
-        provider_tx_id: details.providerTxId || null,
-        ...(details.paymentMethod ? { payment_method: details.paymentMethod } : {}),
-        paid_at: paidAt,
-      },
-      prefer: "return=representation",
-    });
+    let updated: unknown;
+    try {
+      updated = await supabaseFetch("orders", {
+        method: "PATCH",
+        query: `order_code=eq.${encodeURIComponent(code)}&status=eq.PENDING`,
+        body: {
+          status: "PAID",
+          license_key: details.licenseKey,
+          provider_tx_id: details.providerTxId || null,
+          ...(details.paymentMethod ? { payment_method: details.paymentMethod } : {}),
+          paid_at: paidAt,
+        },
+        prefer: "return=representation",
+      });
+    } catch (err) {
+      // Unique index violation (409 / PG 23505 on provider_tx_id) means concurrent tx replay -> return null for clean 409 TX_REPLAY handling
+      if (err instanceof Error && /Supabase error \(409\)|23505|duplicate key/i.test(err.message)) {
+        return null;
+      }
+      throw err;
+    }
     const order = Array.isArray(updated) && updated.length > 0 ? updated[0] : null;
     if (order) {
       try {

@@ -34,6 +34,18 @@ const PRODUCT_CHAR_MAP: Record<string, string> = {
   "automation-blueprint": "A",
 };
 
+// Unambiguous human-friendly Base32 alphabet (omits 0/O and 1/I so bank memos & PayPal notes avoid typos)
+const ORDER_CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
+function randomOrderSuffix(length: number): string {
+  const bytes = crypto.randomBytes(length);
+  let out = "";
+  for (let i = 0; i < length; i++) {
+    out += ORDER_CODE_ALPHABET[bytes[i] & 31];
+  }
+  return out;
+}
+
 export function generateOrderCode(
   market?: "VN" | "GLOBAL" | "SOLANA_DEVNET",
   productId?: string
@@ -41,9 +53,11 @@ export function generateOrderCode(
   if (market && productId && MARKET_CODE_MAP[market] && PRODUCT_CHAR_MAP[productId]) {
     const mChar = MARKET_CODE_MAP[market];
     const pChar = PRODUCT_CHAR_MAP[productId];
-    const timePart = Date.now().toString(36).slice(-2).toUpperCase().padStart(2, "0");
-    const random = crypto.randomBytes(3).toString("hex").toUpperCase().slice(0, 5);
-    // 11 chars: DF + market(V|G|S) + tier(P|K|A) + time2 + rand5 (matches ^DF[A-Z0-9]{8,12}$)
+    const ts = Date.now();
+    const timePart =
+      ORDER_CODE_ALPHABET[(ts >> 5) & 31] + ORDER_CODE_ALPHABET[ts & 31];
+    const random = randomOrderSuffix(5);
+    // 11 chars: DF + market(V|G|S) + tier(P|K|A) + time2 + rand5 (matches ^DF[A-Z0-9]{8,12}$, no 0/O/1/I)
     return `DF${mChar}${pChar}${timePart}${random}`;
   }
   const random = crypto.randomBytes(3).toString("hex").toUpperCase();

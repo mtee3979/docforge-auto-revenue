@@ -11,6 +11,7 @@ import {
   parseOrderCodeMeta,
   parseStrictPositiveAmount,
   resolveProductForFiatAmount,
+  selectPreferredOrderCode,
 } from "@/lib/payments";
 import { getProductById, getProducts } from "@/lib/seo";
 import {
@@ -27,6 +28,29 @@ const NO_STORE_HEADERS = {
   "Cache-Control": "no-store",
   "Referrer-Policy": "no-referrer",
 };
+
+// Explicit allowlist of PayPal payment completion events (strictly excludes refunds, disputes, denials, payouts)
+const ALLOWED_PAYPAL_EVENTS = new Set([
+  "PAYMENT.CAPTURE.COMPLETED",
+  "PAYMENT.SALE.COMPLETED",
+  "CHECKOUT.ORDER.COMPLETED",
+  "PAYMENT.ORDER.COMPLETED",
+]);
+
+const ALLOWED_RESOURCE_STATUSES = new Set(["COMPLETED", "CAPTURED", "APPROVED"]);
+
+export async function GET() {
+  return NextResponse.json(
+    { ok: true, endpoint: "/api/webhooks/paypal", methods: ["POST"] },
+    { headers: NO_STORE_HEADERS }
+  );
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
 
 export async function POST(req: NextRequest) {
   const auth = isWebhookSecretValid({
@@ -62,21 +86,50 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const eventType = String(body.event_type || "").trim();
-    if (eventType && !/COMPLETED|CAPTURED/i.test(eventType)) {
+    const eventType = String(body.event_type || "").trim().toUpperCase();
+    if (eventType && !ALLOWED_PAYPAL_EVENTS.has(eventType)) {
       return NextResponse.json({ ok: true, ignored: eventType }, { headers: NO_STORE_HEADERS });
     }
 
-    const resource =
-      body.resource && typeof body.resource === "object" && !Array.isArray(body.resource)
-        ? (body.resource as Record<string, unknown>)
-        : {};
-    const amountObj =
-      resource.amount && typeof resource.amount === "object" && !Array.isArray(resource.amount)
-        ? (resource.amount as Record<string, unknown>)
-        : {};
+    const resource = asRecord(body.resource);
+    const resourceStatus = String(resource.status || resource.state || "").trim().toUpperCase();
+    if (resourceStatus && !ALLOWED_RESOURCE_STATUSES.has(resourceStatus)) {
+      return NextResponse.json(
+        { ok: true, ignored: `status:${resourceStatus}` },
+        { headers: NO_STORE_HEADERS }
+      );
+    }
 
-    const rawCurrency = String(amountObj.currency_code || body.currency || "USD").trim().toUpperCase();
+    // Support all 3 standard PayPal shapes:
+    // 1) PAYMENT.CAPTURE.COMPLETED (resource.amount.{value,currency_code})
+    // 2) PAYMENT.SALE.COMPLETED (resource.amount.{total,currency})
+    // 3) CHECKOUT.ORDER.COMPLETED (resource.purchase_units[0].{amount,payments.captures[0],custom_id,invoice_id})
+    const purchaseUnits = Array.isArray(resource.purchase_units) ? resource.purchase_units : [];
+    const firstUnit = asRecord(purchaseUnits[0]);
+    const unitPayments = asRecord(firstUnit.payments);
+    const unitCaptures = Array.isArray(unitPayments.captures) ? unitPayments.captures : [];
+    const firstCapture = asRecord(unitCaptures[0]);
+
+    const captureStatus = String(firstCapture.status || "").trim().toUpperCase();
+    if (captureStatus && !ALLOWED_RESOURCE_STATUSES.has(captureStatus)) {
+      return NextResponse.json(
+        { ok: true, ignored: `capture_status:${captureStatus}` },
+        { headers: NO_STORE_HEADERS }
+      );
+    }
+
+    const amountObj =
+      Object.keys(asRecord(resource.amount)).length > 0
+        ? asRecord(resource.amount)
+        : Object.keys(asRecord(firstCapture.amount)).length > 0
+        ? asRecord(firstCapture.amount)
+        : asRecord(firstUnit.amount);
+
+    const rawCurrency = String(
+      amountObj.currency_code || amountObj.currency || body.currency || "USD"
+    )
+      .trim()
+      .toUpperCase();
     if (rawCurrency !== "USD") {
       return NextResponse.json(
         { error: `Unsupported currency "${rawCurrency}" (expected USD)`, reasonCode: "UNSUPPORTED_CURRENCY" },
@@ -84,7 +137,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const amountUsd = parseStrictPositiveAmount(amountObj.value ?? body.amount);
+    const amountUsd = parseStrictPositiveAmount(
+      amountObj.value ?? amountObj.total ?? body.amount
+    );
     if (amountUsd === null) {
       return NextResponse.json(
         { error: "Invalid or missing positive USD payment amount", reasonCode: "INVALID_AMOUNT" },
@@ -92,14 +147,31 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Extract order code from custom_id, invoice_id, order_code, or payer note/memo
-    const directCode = String(resource.custom_id || resource.invoice_id || body.order_code || "")
-      .trim()
-      .toUpperCase();
+    // Extract order code from custom_id, custom, invoice_id, invoice_number, purchase_units, or payer note/memo
+    const directCandidates = [
+      resource.custom_id,
+      resource.custom,
+      resource.invoice_id,
+      resource.invoice_number,
+      firstCapture.custom_id,
+      firstCapture.invoice_id,
+      firstUnit.custom_id,
+      firstUnit.invoice_id,
+      body.order_code,
+    ]
+      .map((v) => String(v ?? "").trim().toUpperCase())
+      .filter((v) => isValidOrderCode(v));
+
     const noteSearchText = [
       resource.custom_id,
+      resource.custom,
       resource.invoice_id,
+      resource.invoice_number,
       resource.note_to_payer,
+      firstCapture.custom_id,
+      firstUnit.custom_id,
+      firstUnit.invoice_id,
+      firstUnit.description,
       body.order_code,
       body.note,
       body.memo,
@@ -108,9 +180,17 @@ export async function POST(req: NextRequest) {
       .filter((v) => v !== undefined && v !== null)
       .join(" ");
     const extractedCodes = extractOrderCodesFromText(noteSearchText);
-    const customCode = isValidOrderCode(directCode) ? directCode : extractedCodes[0] || "";
+    const customCode =
+      directCandidates[0] || selectPreferredOrderCode(extractedCodes, "GLOBAL") || "";
 
-    const rawTxId = String(resource.id || body.tx_id || body.id || "").trim();
+    const payerObj = asRecord(resource.payer);
+    const customerEmail = String(
+      payerObj.email_address || body.payer_email || body.email || ""
+    )
+      .trim()
+      .slice(0, 120);
+
+    const rawTxId = String(firstCapture.id || resource.id || body.tx_id || body.id || "").trim();
     const txId = rawTxId
       ? rawTxId.slice(0, 120)
       : `PP-${crypto
@@ -143,14 +223,29 @@ export async function POST(req: NextRequest) {
     }
 
     const priorTxOrder = await getOrderByProviderTxId(txId);
-    if (priorTxOrder && (!customCode || priorTxOrder.order_code !== customCode)) {
-      return NextResponse.json(
-        {
-          error: `PayPal transaction ${txId} was already used to settle order ${priorTxOrder.order_code}.`,
-          reasonCode: "TX_REPLAY",
-        },
-        { status: 409, headers: NO_STORE_HEADERS }
-      );
+    if (priorTxOrder) {
+      if (!customCode || priorTxOrder.order_code === customCode) {
+        if (priorTxOrder.status === "PAID" && priorTxOrder.license_key) {
+          return NextResponse.json(
+            {
+              ok: true,
+              alreadyPaid: true,
+              orderCode: priorTxOrder.order_code,
+              productId: priorTxOrder.product_id,
+              licenseKey: priorTxOrder.license_key,
+            },
+            { headers: NO_STORE_HEADERS }
+          );
+        }
+      } else {
+        return NextResponse.json(
+          {
+            error: `PayPal transaction ${txId} was already used to settle order ${priorTxOrder.order_code}.`,
+            reasonCode: "TX_REPLAY",
+          },
+          { status: 409, headers: NO_STORE_HEADERS }
+        );
+      }
     }
 
     if (existing?.status === "PAID") {
@@ -210,6 +305,7 @@ export async function POST(req: NextRequest) {
         market: "GLOBAL",
         currency: "USD",
         amount: resolvedProduct.priceUsd,
+        customer_email: customerEmail || undefined,
         payment_method: "PAYPAL",
         status: "PENDING",
         utm_source: "paypal",

@@ -135,6 +135,8 @@ function CheckoutContent() {
   const [paidKey, setPaidKey] = useState<string | null>(null);
   const [paidExplorerUrl, setPaidExplorerUrl] = useState<string | null>(null);
   const [copiedField, setCopiedField] = useState("");
+  const [copyFailedField, setCopyFailedField] = useState("");
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const activeOrderCodeRef = useRef<string>("");
   activeOrderCodeRef.current = created?.order.order_code || "";
 
@@ -190,11 +192,27 @@ function CheckoutContent() {
     []
   );
 
-  // Sync URL params if user navigates client-side between plans/markets while no active paid order is locked
+  // Sync URL params if user navigates client-side between plans/markets and clear mismatched active draft
+  // so the right-hand QR/PayPal box can NEVER display an old plan/amount for a newly chosen product.
   useEffect(() => {
     if (hasExplicitProductParam) setProductId(initialProduct);
     if (hasExplicitMarketParam) setMarket(initialMarket);
-  }, [hasExplicitProductParam, hasExplicitMarketParam, initialProduct, initialMarket]);
+    setCreated((prev) => {
+      if (!prev) return prev;
+      const prodMismatch = hasExplicitProductParam && prev.order.product_id !== initialProduct;
+      const mktMismatch = hasExplicitMarketParam && prev.order.market !== initialMarket;
+      if (prodMismatch || mktMismatch) {
+        setPaidKey(null);
+        setPaidExplorerUrl(null);
+        setSolanaFeedback(null);
+        setStatusNote("");
+        setPollMissCount(0);
+        clearSavedDraft();
+        return null;
+      }
+      return prev;
+    });
+  }, [hasExplicitProductParam, hasExplicitMarketParam, initialProduct, initialMarket, clearSavedDraft]);
 
   // Restore saved active checkout after mobile banking app switch / browser reload
   useEffect(() => {
@@ -415,15 +433,18 @@ function CheckoutContent() {
         return;
       }
       if (data.status === "PAID" && data.license_key) {
+        const resolvedCode = data.order_code || cleaned;
         setPaidKey(data.license_key);
         setPaidExplorerUrl(data.explorer_url || null);
-        if (!created) {
+        if (!created || created.order.order_code !== resolvedCode) {
           const matchedProd = productsData.find((p) => p.id === data.product_id) || productsData[0];
           const resolvedMarket: CheckoutMarket =
             data.market === "GLOBAL" || data.market === "SOLANA_DEVNET" ? data.market : "VN";
+          setProductId(matchedProd.id);
+          setMarket(resolvedMarket);
           setCreated({
             order: {
-              order_code: data.order_code || cleaned,
+              order_code: resolvedCode,
               product_id: matchedProd.id,
               product_name: data.product_name || matchedProd.nameVi,
               market: resolvedMarket,
@@ -438,7 +459,7 @@ function CheckoutContent() {
               accountNo: "",
               accountName: "",
               amountVnd: matchedProd.priceVnd,
-              memo: cleaned,
+              memo: resolvedCode,
             },
             global: { gumroadUrl: "", paypalMeUrl: "", amountUsd: matchedProd.priceUsd },
             solana: {
@@ -450,7 +471,7 @@ function CheckoutContent() {
               recipientConfigured: false,
               amountUsdc: matchedProd.priceUsd,
               amountMicroUsdc: "0",
-              memo: cleaned,
+              memo: resolvedCode,
               privacyMemoTag: "",
               reference: "",
               orderToken: null,
@@ -502,7 +523,11 @@ function CheckoutContent() {
     if (activatingInlineKey) return;
     setActivatingInlineKey(true);
     setInlineKeyMsg(null);
-    const cleaned = inlineKeyInput.trim().toUpperCase();
+    const cleaned = inlineKeyInput
+      .trim()
+      .replace(/^["'`\u201C\u201D\u2018\u2019]+|["'`\u201C\u201D\u2018\u2019]+$/g, "")
+      .trim()
+      .toUpperCase();
     const res = await activateLicense(cleaned);
     setInlineKeyMsg({ ok: res.ok, text: res.message });
     if (res.ok) {
@@ -607,12 +632,50 @@ function CheckoutContent() {
     };
   }, [created, paidKey, checkOrderStatusOnce]);
 
-  function copyText(label: string, text: string) {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).catch(() => {});
+  function fallbackCopyExecCommand(text: string): boolean {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      ta.style.pointerEvents = "none";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand("copy");
+      ta.remove();
+      return Boolean(ok);
+    } catch {
+      return false;
     }
-    setCopiedField(label);
-    setTimeout(() => setCopiedField(""), 1800);
+  }
+
+  async function copyText(label: string, text: string) {
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = fallbackCopyExecCommand(text);
+      }
+    } else {
+      copied = fallbackCopyExecCommand(text);
+    }
+
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    if (copied) {
+      setCopyFailedField("");
+      setCopiedField(label);
+    } else {
+      setCopiedField("");
+      setCopyFailedField(label);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopiedField("");
+      setCopyFailedField("");
+    }, 2200);
   }
 
   const activeSolanaPayUri = created
@@ -685,8 +748,10 @@ function CheckoutContent() {
                         name="product"
                         checked={productId === p.id}
                         onChange={() => {
-                          setProductId(p.id);
-                          resetDraftOrder();
+                          if (productId !== p.id) {
+                            setProductId(p.id);
+                            resetDraftOrder();
+                          }
                         }}
                       />
                       <div>
@@ -715,8 +780,10 @@ function CheckoutContent() {
                 <button
                   type="button"
                   onClick={() => {
-                    setMarket("VN");
-                    resetDraftOrder();
+                    if (market !== "VN") {
+                      setMarket("VN");
+                      resetDraftOrder();
+                    }
                   }}
                   className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-xs font-bold transition ${
                     market === "VN"
@@ -730,8 +797,10 @@ function CheckoutContent() {
                 <button
                   type="button"
                   onClick={() => {
-                    setMarket("GLOBAL");
-                    resetDraftOrder();
+                    if (market !== "GLOBAL") {
+                      setMarket("GLOBAL");
+                      resetDraftOrder();
+                    }
                   }}
                   className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-xs font-bold transition ${
                     market === "GLOBAL"
@@ -745,8 +814,10 @@ function CheckoutContent() {
                 <button
                   type="button"
                   onClick={() => {
-                    setMarket("SOLANA_DEVNET");
-                    resetDraftOrder();
+                    if (market !== "SOLANA_DEVNET") {
+                      setMarket("SOLANA_DEVNET");
+                      resetDraftOrder();
+                    }
                   }}
                   className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-xs font-bold transition ${
                     market === "SOLANA_DEVNET"
@@ -1192,6 +1263,8 @@ function CheckoutContent() {
                 locale={locale}
               />
 
+              {created.vietqr.configured !== false && (
+              <>
               <div className="space-y-2 rounded-xl border border-slate-200 p-3.5 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-slate-500">
@@ -1207,6 +1280,11 @@ function CheckoutContent() {
                     {copiedField === "acc" && (
                       <span className="text-[10px] text-emerald-700">
                         {locale === "vi" ? "Đã copy" : "Copied"}
+                      </span>
+                    )}
+                    {copyFailedField === "acc" && (
+                      <span className="text-[10px] text-amber-700">
+                        {locale === "vi" ? "Copy tay" : "Copy manually"}
                       </span>
                     )}
                   </button>
@@ -1234,6 +1312,11 @@ function CheckoutContent() {
                         {locale === "vi" ? "Đã copy" : "Copied"}
                       </span>
                     )}
+                    {copyFailedField === "amount" && (
+                      <span className="text-[10px] text-amber-700">
+                        {locale === "vi" ? "Copy tay" : "Copy manually"}
+                      </span>
+                    )}
                   </button>
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
@@ -1250,6 +1333,11 @@ function CheckoutContent() {
                     {copiedField === "memo" && (
                       <span className="text-[10px] text-emerald-700">
                         {locale === "vi" ? "Đã copy!" : "Copied!"}
+                      </span>
+                    )}
+                    {copyFailedField === "memo" && (
+                      <span className="text-[10px] text-amber-700">
+                        {locale === "vi" ? "Copy tay" : "Copy manually"}
                       </span>
                     )}
                   </button>
@@ -1294,7 +1382,7 @@ function CheckoutContent() {
                 </p>
               )}
 
-              {pollMissCount >= 3 && (
+              {pollMissCount >= 6 && (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1.5">
                   <p className="font-bold">
                     {locale === "vi"
@@ -1314,6 +1402,8 @@ function CheckoutContent() {
                   ? "Mẹo trên điện thoại: Bấm 'Tải ảnh QR (.png)' -> mở App ngân hàng -> Chọn ảnh QR từ thư viện. Không sửa nội dung chuyển khoản để hệ thống mở khóa tự động trong 3–10 giây."
                   : "Mobile tip: Tap 'Save QR (.png)' -> open your banking app -> Scan QR from photo gallery. Keep the exact transfer memo so Pro unlocks automatically in 3–10 seconds."}
               </p>
+              </>
+              )}
 
               {/* Inline direct License Key activation shortcut */}
               <form
@@ -1459,6 +1549,14 @@ function CheckoutContent() {
                   {copiedField === "receipt" ? "Copied!" : "Copy Receipt"}
                 </button>
               </div>
+
+              {!created.global.gumroadUrl && created.global.paypalMeUrl && (
+                <p className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-[11px] leading-relaxed text-sky-900">
+                  {locale === "vi"
+                    ? `Lưu ý PayPal.me: Luôn dán mã ${created.order.order_code} vào ô Note của PayPal và giữ lại mã đơn (bấm Copy Receipt) để nhận License Key qua email/kích hoạt ngay khi giao dịch được xác nhận.`
+                    : `PayPal.me note: Always paste ${created.order.order_code} in the PayPal note field and keep your receipt (Copy Receipt) — your License Key will unlock automatically once confirmed or can be pasted below.`}
+                </p>
+              )}
 
               {statusNote && (
                 <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-700">

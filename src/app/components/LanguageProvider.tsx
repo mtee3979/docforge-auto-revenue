@@ -76,7 +76,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   const activateLicense = async (key: string) => {
-    const trimmed = key.trim().toUpperCase();
+    const trimmed = key
+      .trim()
+      .replace(/^["'`\u201C\u201D\u2018\u2019]+|["'`\u201C\u201D\u2018\u2019]+$/g, "")
+      .trim()
+      .toUpperCase();
     if (!trimmed) {
       return {
         ok: false,

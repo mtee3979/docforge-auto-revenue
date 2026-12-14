@@ -151,23 +151,58 @@ export function parseOrderCodeMeta(
 /**
  * Extracts all DocForge order codes (DF + 8..12 alnum) from bank memos / PayPal notes.
  * Unlike JS `\b`, treats `_`, `.`, `-`, `/`, `:`, and whitespace as valid separators so real VN bank
- * memos like `TT_DFVP1234567_MB` or `MBVCB.123.DFVP1234567.CT` match reliably without substring spoofing.
+ * memos like `TT_DFVP1234567_MB`, `MBVCB.123.DFVP1234567.CT`, and human-typed spaced/hyphenated
+ * typed codes like `DF VP 1234567` or `DF-VP-1234567` match reliably without substring spoofing.
  */
 export function extractOrderCodesFromText(text: unknown): string[] {
   const upper = String(text ?? "").toUpperCase();
   if (!upper) return [];
   const matches: string[] = [];
   const seen = new Set<string>();
-  const re = /(?:^|[^A-Z0-9])(DF[A-Z0-9]{8,12})(?![A-Z0-9])/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(upper)) !== null) {
-    const code = m[1];
+  const addCode = (code: string) => {
     if (!seen.has(code)) {
       seen.add(code);
       matches.push(code);
     }
+  };
+
+  // Pass 1: clean contiguous order codes (10..14 chars total)
+  const re = /(?:^|[^A-Z0-9])(DF[A-Z0-9]{8,12})(?![A-Z0-9])/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(upper)) !== null) {
+    addCode(m[1]);
   }
+
+  // Pass 2: spaced or hyphenated typed order codes (e.g., "DF VP 8K3A2B1", "DF-VP-8K3A2B1", "DFVP 8K3A2B1")
+  const spacedRe = /(?:^|[^A-Z0-9])DF(?:[\s-]+([VGS])[\s-]*([PKA])[\s-]*|([VGS])([PKA])[\s-]+)([A-Z0-9]{7})(?![A-Z0-9])/g;
+  while ((m = spacedRe.exec(upper)) !== null) {
+    const mChar = m[1] || m[3];
+    const pChar = m[2] || m[4];
+    const suffix = m[5];
+    if (mChar && pChar && suffix) {
+      addCode(`DF${mChar}${pChar}${suffix}`);
+    }
+  }
+
   return matches;
+}
+
+/**
+ * Picks the best candidate order code when a bank memo contains multiple DF... tokens
+ * (for example, an unrelated bank trace `DF20261214` preceding the customer's typed `DFVP...` code).
+ */
+export function selectPreferredOrderCode(
+  candidates: string[],
+  preferredMarket?: PaymentMarket
+): string | null {
+  if (!Array.isArray(candidates) || candidates.length === 0) return null;
+  if (preferredMarket) {
+    const marketTyped = candidates.find((c) => parseOrderCodeMeta(c)?.market === preferredMarket);
+    if (marketTyped) return marketTyped;
+  }
+  const anyTyped = candidates.find((c) => parseOrderCodeMeta(c) !== null);
+  if (anyTyped) return anyTyped;
+  return candidates[0];
 }
 
 /**
@@ -260,10 +295,19 @@ function resolveDeterministicTxId(
 export function extractBankTransactions(payload: Record<string, unknown>): NormalizedBankTx[] {
   // Format 1: Casso v2 ({ error: 0, data: [{ description, amount, id, tid, when }] })
   if (Array.isArray(payload.data)) {
+    if (payload.error !== undefined && Number(payload.error) !== 0) {
+      return [];
+    }
     const out: NormalizedBankTx[] = [];
     for (const item of payload.data) {
       if (!item || typeof item !== "object" || Array.isArray(item)) continue;
       const tx = item as Record<string, unknown>;
+      if (tx.transferType !== undefined && String(tx.transferType).trim().toLowerCase() !== "in") {
+        continue;
+      }
+      if (tx.currency !== undefined && String(tx.currency).trim().toUpperCase() !== "VND") {
+        continue;
+      }
       const amount = parseStrictPositiveAmount(tx.amount ?? tx.transferAmount);
       if (amount === null) continue;
       const description = `${String(tx.code || "")} ${String(tx.description || tx.content || "")}`.trim();
@@ -276,13 +320,19 @@ export function extractBankTransactions(payload: Record<string, unknown>): Norma
     return out;
   }
 
-  // Format 2: PayOS ({ code: "00", success: true, data: { description, amount, reference, orderCode } })
+  // Format 2: PayOS ({ code: "00", success: true, data: { code: "00", currency: "VND", description, amount, reference, orderCode } })
   if (payload.data && typeof payload.data === "object" && !Array.isArray(payload.data)) {
     if (payload.success === false) return [];
     if (payload.code !== undefined && String(payload.code) !== "00" && String(payload.code) !== "0") {
       return [];
     }
     const d = payload.data as Record<string, unknown>;
+    if (d.code !== undefined && String(d.code) !== "00" && String(d.code) !== "0") {
+      return [];
+    }
+    if (d.currency !== undefined && String(d.currency).trim().toUpperCase() !== "VND") {
+      return [];
+    }
     const amount = parseStrictPositiveAmount(d.amount);
     if (amount === null) return [];
     const description = `${String(d.description || "")} ${String(d.orderCode || "")}`.trim();
@@ -300,6 +350,9 @@ export function extractBankTransactions(payload: Record<string, unknown>): Norma
     payload.referenceCode !== undefined
   ) {
     if (payload.transferType !== undefined && String(payload.transferType).trim().toLowerCase() !== "in") {
+      return [];
+    }
+    if (payload.currency !== undefined && String(payload.currency).trim().toUpperCase() !== "VND") {
       return [];
     }
     const amount = parseStrictPositiveAmount(payload.transferAmount ?? payload.amount);
@@ -369,6 +422,8 @@ export function buildEmvVietQrPayload(params: {
 
   const amount = Number.isFinite(params.amountVnd) ? Math.max(0, Math.round(params.amountVnd)) : 0;
   const safeMemo = String(params.memo ?? "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^A-Za-z0-9 _.-]/g, "")

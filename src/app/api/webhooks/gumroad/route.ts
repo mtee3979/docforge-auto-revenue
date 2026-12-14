@@ -11,6 +11,7 @@ import {
   parseOrderCodeMeta,
   parseStrictPositiveAmount,
   resolveProductForFiatAmount,
+  selectPreferredOrderCode,
   timingSafeSecretEquals,
 } from "@/lib/payments";
 import { getProductById, getProducts } from "@/lib/seo";
@@ -28,6 +29,13 @@ const NO_STORE_HEADERS = {
   "Cache-Control": "no-store",
   "Referrer-Policy": "no-referrer",
 };
+
+export async function GET() {
+  return NextResponse.json(
+    { ok: true, endpoint: "/api/webhooks/gumroad", methods: ["POST"] },
+    { headers: NO_STORE_HEADERS }
+  );
+}
 
 export async function POST(req: NextRequest) {
   const auth = isWebhookSecretValid({
@@ -57,7 +65,13 @@ export async function POST(req: NextRequest) {
         );
       }
       for (const [k, v] of Object.entries(json as Record<string, unknown>)) {
-        fields[k] = v === undefined || v === null ? "" : String(v);
+        if (v && typeof v === "object" && !Array.isArray(v)) {
+          for (const [subK, subV] of Object.entries(v as Record<string, unknown>)) {
+            fields[`${k}[${subK}]`] = subV === undefined || subV === null ? "" : String(subV);
+          }
+        } else {
+          fields[k] = v === undefined || v === null ? "" : String(v);
+        }
       }
     } else {
       const form = await req.formData();
@@ -115,10 +129,18 @@ export async function POST(req: NextRequest) {
 
     const email = (fields.email || "").trim().slice(0, 120);
     const productName = (fields.product_name || "DocForge Global Product").trim();
-    const rawOrderCode = (fields["url_params[order_code]"] || fields.order_code || "").trim().toUpperCase();
+    const rawOrderCode = (
+      fields["url_params[order_code]"] ||
+      fields["custom_fields[order_code]"] ||
+      fields["custom_fields[Order Code]"] ||
+      fields.order_code ||
+      ""
+    )
+      .trim()
+      .toUpperCase();
     const customOrderCode = isValidOrderCode(rawOrderCode)
       ? rawOrderCode
-      : extractOrderCodesFromText(rawOrderCode)[0] || "";
+      : selectPreferredOrderCode(extractOrderCodesFromText(rawOrderCode), "GLOBAL") || "";
 
     const rawSaleId = (fields.sale_id || "").trim();
     const saleId = rawSaleId
@@ -153,14 +175,29 @@ export async function POST(req: NextRequest) {
     }
 
     const priorSaleOrder = await getOrderByProviderTxId(saleId);
-    if (priorSaleOrder && (!customOrderCode || priorSaleOrder.order_code !== customOrderCode)) {
-      return NextResponse.json(
-        {
-          error: `Gumroad sale ${saleId} was already used to settle order ${priorSaleOrder.order_code}.`,
-          reasonCode: "TX_REPLAY",
-        },
-        { status: 409, headers: NO_STORE_HEADERS }
-      );
+    if (priorSaleOrder) {
+      if (!customOrderCode || priorSaleOrder.order_code === customOrderCode) {
+        if (priorSaleOrder.status === "PAID" && priorSaleOrder.license_key) {
+          return NextResponse.json(
+            {
+              ok: true,
+              alreadyPaid: true,
+              orderCode: priorSaleOrder.order_code,
+              productId: priorSaleOrder.product_id,
+              licenseKey: priorSaleOrder.license_key,
+            },
+            { headers: NO_STORE_HEADERS }
+          );
+        }
+      } else {
+        return NextResponse.json(
+          {
+            error: `Gumroad sale ${saleId} was already used to settle order ${priorSaleOrder.order_code}.`,
+            reasonCode: "TX_REPLAY",
+          },
+          { status: 409, headers: NO_STORE_HEADERS }
+        );
+      }
     }
 
     if (existing?.status === "PAID") {
@@ -198,7 +235,7 @@ export async function POST(req: NextRequest) {
         );
       }
     } else {
-      const nameMatchedId = /blueprint|playbook/i.test(productName)
+      const nameMatchedId = /all[- ]?in[- ]?one|automation|blueprint|playbook/i.test(productName)
         ? "automation-blueprint"
         : /bundle|kit|career/i.test(productName)
         ? "career-excel-bundle"

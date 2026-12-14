@@ -11,6 +11,7 @@ import {
   ensureOrderIfMissing,
   getDashboardSummary,
   getOrderByCode,
+  listOrders,
   markOrderPaid,
   trackEvent,
 } from "@/lib/store";
@@ -40,9 +41,10 @@ export async function GET(req: NextRequest) {
   const seoPostsCount = getAllSeoPosts().length;
 
   if (req.nextUrl.searchParams.get("format") === "csv") {
+    const allOrders = await listOrders(1000);
     const header =
       "OrderCode,CreatedAt,PaidAt,Product,Market,Currency,Amount,PaymentMethod,Status,UtmSource,LicenseKey";
-    const rows = summary.recentOrders.map((o) =>
+    const rows = allOrders.map((o) =>
       [
         sanitizeCsvCell(o.order_code),
         sanitizeCsvCell(o.created_at),
@@ -110,12 +112,30 @@ export async function POST(req: NextRequest) {
       const rawOrderCode = String(body.orderCode || "").trim().toUpperCase();
       const isManualIssue = action === "manual_confirm_payment";
 
-      let order = rawOrderCode && isValidOrderCode(rawOrderCode) ? await getOrderByCode(rawOrderCode) : null;
+      if (rawOrderCode && !isValidOrderCode(rawOrderCode)) {
+        return NextResponse.json(
+          { error: "Invalid order code format (expected DF... e.g. DFVPXXXXXXX)" },
+          { status: 400, headers: NO_STORE_HEADERS }
+        );
+      }
+
+      let order = rawOrderCode ? await getOrderByCode(rawOrderCode) : null;
 
       if (!order && isManualIssue) {
         const meta = rawOrderCode ? parseOrderCodeMeta(rawOrderCode) : null;
+        if (meta && meta.market === "SOLANA_DEVNET") {
+          return NextResponse.json(
+            { error: "Solana Devnet orders must be verified on-chain via /api/solana/verify." },
+            { status: 400, headers: NO_STORE_HEADERS }
+          );
+        }
+        // When a typed order code (DFVP/DFVK/DFVA/DFGP/DFGK/DFGA) is supplied, trust its encoded tier & market
+        // so an admin leaving default dropdowns selected can never issue a downgraded PRO key for a KIT/ALL order.
+        const forceOverride = body.forceOverride === true;
         const requestedProductId =
-          typeof body.productId === "string" && body.productId.trim()
+          !forceOverride && meta?.productId
+            ? meta.productId
+            : typeof body.productId === "string" && body.productId.trim()
             ? body.productId.trim()
             : meta?.productId || "pro-pass";
         const product = getProductById(requestedProductId);
@@ -126,14 +146,13 @@ export async function POST(req: NextRequest) {
           );
         }
         const rawMarket =
-          typeof body.market === "string" && body.market.trim()
+          !forceOverride && meta?.market
+            ? meta.market
+            : typeof body.market === "string" && body.market.trim()
             ? body.market.trim().toUpperCase()
             : meta?.market || "VN";
         const market: "VN" | "GLOBAL" = rawMarket === "GLOBAL" ? "GLOBAL" : "VN";
-        const orderCode =
-          rawOrderCode && isValidOrderCode(rawOrderCode)
-            ? rawOrderCode
-            : generateOrderCode(market, product.id);
+        const orderCode = rawOrderCode || generateOrderCode(market, product.id);
         const customerEmail =
           typeof body.email === "string" ? body.email.trim().slice(0, 120) : undefined;
 

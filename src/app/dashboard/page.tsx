@@ -157,11 +157,33 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [actionMsg, setActionMsg] = useState("");
+  const [issuedKey, setIssuedKey] = useState("");
+  const [copiedKeyId, setCopiedKeyId] = useState("");
   const [manualOrderCode, setManualOrderCode] = useState("");
   const [manualProductId, setManualProductId] = useState("pro-pass");
   const [manualMarket, setManualMarket] = useState<"VN" | "GLOBAL">("VN");
   const [manualSubmitting, setManualSubmitting] = useState(false);
   const [oppFilter, setOppFilter] = useState<"ALL" | "BOUNTY" | "FREELANCE_GIG" | "GOLD">("ALL");
+
+  function handleManualCodeChange(val: string) {
+    const upper = val.toUpperCase();
+    setManualOrderCode(upper);
+    const m = upper.trim().match(/^DF([VG])([PKA])[A-Z0-9]{5,12}$/);
+    if (m) {
+      setManualMarket(m[1] === "G" ? "GLOBAL" : "VN");
+      setManualProductId(
+        m[2] === "A" ? "automation-blueprint" : m[2] === "K" ? "career-excel-bundle" : "pro-pass"
+      );
+    }
+  }
+
+  function copyAdminKey(id: string, key: string) {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(key).catch(() => {});
+    }
+    setCopiedKeyId(id);
+    setTimeout(() => setCopiedKeyId(""), 1800);
+  }
 
   async function loadStats(pass = password) {
     setLoading(true);
@@ -188,6 +210,7 @@ export default function DashboardPage() {
 
   async function markOrderPaidAction(orderCode: string, action: "confirm_payment" | "simulate_payment") {
     setActionMsg("");
+    setIssuedKey("");
     try {
       const res = await fetch("/api/admin/stats", {
         method: "POST",
@@ -199,6 +222,7 @@ export default function DashboardPage() {
       });
       const json = await res.json().catch(() => ({}));
       if (res.ok) {
+        setIssuedKey(json.licenseKey || "");
         setActionMsg(
           `${action === "confirm_payment" ? "PAID Confirmed" : "Sandbox PAID"} -> Order ${orderCode} | Key: ${json.licenseKey}`
         );
@@ -216,6 +240,7 @@ export default function DashboardPage() {
     if (manualSubmitting) return;
     setManualSubmitting(true);
     setActionMsg("");
+    setIssuedKey("");
     try {
       const res = await fetch("/api/admin/stats", {
         method: "POST",
@@ -233,6 +258,7 @@ export default function DashboardPage() {
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.licenseKey) {
         const finalCode = json.order?.order_code || manualOrderCode.trim().toUpperCase();
+        setIssuedKey(json.licenseKey);
         setActionMsg(`Manual PAID Confirmed -> Order ${finalCode} | License Key: ${json.licenseKey}`);
         setManualOrderCode("");
         await loadStats();
@@ -395,8 +421,18 @@ export default function DashboardPage() {
       )}
 
       {actionMsg && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900">
-          {actionMsg}
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900">
+          <span className="break-all">{actionMsg}</span>
+          {issuedKey && (
+            <button
+              type="button"
+              onClick={() => copyAdminKey("banner", issuedKey)}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-emerald-800"
+            >
+              <Copy className="h-3 w-3" />
+              {copiedKeyId === "banner" ? "Đã copy Key!" : "Copy License Key"}
+            </button>
+          )}
         </div>
       )}
 
@@ -677,7 +713,7 @@ export default function DashboardPage() {
           <input
             type="text"
             value={manualOrderCode}
-            onChange={(e) => setManualOrderCode(e.target.value)}
+            onChange={(e) => handleManualCodeChange(e.target.value)}
             placeholder="Mã đơn DF... (để trống tự tạo)"
             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs uppercase"
           />
@@ -755,7 +791,20 @@ export default function DashboardPage() {
                     </td>
                     <td className="px-3 py-2">
                       {o.status === "PAID" ? (
-                        <code className="font-mono text-[11px] text-emerald-800">{o.license_key}</code>
+                        <div className="flex items-center gap-1.5">
+                          <code className="font-mono text-[11px] text-emerald-800">{o.license_key}</code>
+                          {o.license_key && (
+                            <button
+                              type="button"
+                              onClick={() => copyAdminKey(o.order_code, o.license_key || "")}
+                              className="inline-flex items-center gap-0.5 rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 hover:bg-emerald-100"
+                              title="Copy License Key"
+                            >
+                              <Copy className="h-2.5 w-2.5" />
+                              {copiedKeyId === o.order_code ? "Copied" : "Copy"}
+                            </button>
+                          )}
+                        </div>
                       ) : (
                         <div className="flex flex-wrap gap-1.5">
                           <button
