@@ -1,5 +1,34 @@
 [
   {
+    "slug": "freelance-invoice-checklist-5-terms-that-prevent-late-client-payments",
+    "lang": "en",
+    "title": "Freelance Invoice Checklist: 5 Terms That Prevent Late Client Payments",
+    "excerpt": "Stop chasing clients for money. Use this freelance invoice checklist featuring 5 essential billing terms to prevent late payments and secure your cash flow.",
+    "publishedAt": "2026-12-14T02:55:05.368Z",
+    "toolTarget": "invoice-qr",
+    "keywords": [
+      "freelance invoice template",
+      "prevent late payments",
+      "quotation checklist",
+      "freelance billing PDF"
+    ],
+    "source": "gemini:gemini-3.5-flash-lite",
+    "sections": [
+      {
+        "heading": "Why Standard Invoices Fail to Prevent Late Payments",
+        "body": "Most freelancers send a basic freelance invoice template without legally binding payment terms, leading to endless net-30 or net-60 payment delays. When your billing PDF lacks explicit boundaries, clients deprioritize your payment in favor of their institutional vendors. To fix this, you must treat every invoice as a binding financial contract that sets clear expectations upfront. By embedding specific protective clauses directly into your quotation checklist and initial billing documents, you establish professional authority and eliminate the ambiguity that causes cash flow bottlenecks."
+      },
+      {
+        "heading": "5 Essential Terms Every Freelance Invoice Must Include",
+        "body": "To completely prevent late payments, your billing documents must feature these 5 non-negotiable terms: 1. Strict Due Dates—replace vague net terms with exact calendar dates (e.g., Due October 24). 2. Late Fee Penalties—add a standard 1.5% monthly compounding fee for overdue balances. 3. Clear Payment Methods—list direct bank transfer details or embed a digital payment link. 4. Itemized Scope—itemize deliverables so clients never dispute what they are paying for. 5. Early Payment Incentives—offer a 2% discount if paid within 48 hours to accelerate your incoming cash flow immediately."
+      },
+      {
+        "heading": "Generate Professional Billing Documents Instantly with DocForge AI",
+        "body": "Manually adding payment terms and QR codes to every billing PDF wastes valuable billable hours. Streamline your workflow by heading over to DocForge AI and using the free browser tool invoice-qr. This tool instantly generates compliant, professional documents equipped with secure payment gateways and scannable QR codes. Stop wrestling with spreadsheets and secure your income in seconds using automated templates designed for modern freelancers."
+      }
+    ]
+  },
+  {
     "slug": "bien-ghi-chu-mon-hoc-thanh-bo-cau-hoi-trac-nghiem-va-flashcard-anki-tu-dong",
     "lang": "vi",
     "title": "Biến Ghi Chú Thành Trắc Nghiệm & Anki Tự Động Miễn Phí",
