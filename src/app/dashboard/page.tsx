@@ -151,12 +151,16 @@ interface DashboardData {
 }
 
 export default function DashboardPage() {
-  const [password, setPassword] = useState("admin123");
+  const [password, setPassword] = useState("");
   const [authed, setAuthed] = useState(false);
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [actionMsg, setActionMsg] = useState("");
+  const [manualOrderCode, setManualOrderCode] = useState("");
+  const [manualProductId, setManualProductId] = useState("pro-pass");
+  const [manualMarket, setManualMarket] = useState<"VN" | "GLOBAL">("VN");
+  const [manualSubmitting, setManualSubmitting] = useState(false);
   const [oppFilter, setOppFilter] = useState<"ALL" | "BOUNTY" | "FREELANCE_GIG" | "GOLD">("ALL");
 
   async function loadStats(pass = password) {
@@ -169,7 +173,7 @@ export default function DashboardPage() {
       });
       if (!res.ok) {
         setAuthed(false);
-        setError("Sai mật khẩu Admin (mặc định local: admin123).");
+        setError("Sai mật khẩu Admin.");
         return;
       }
       const json = (await res.json()) as DashboardData;
@@ -184,22 +188,86 @@ export default function DashboardPage() {
 
   async function markOrderPaidAction(orderCode: string, action: "confirm_payment" | "simulate_payment") {
     setActionMsg("");
-    const res = await fetch("/api/admin/stats", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-password": password,
-      },
-      body: JSON.stringify({ action, orderCode }),
-    });
-    const json = await res.json();
-    if (res.ok) {
-      setActionMsg(
-        `${action === "confirm_payment" ? "PAID Confirmed" : "Sandbox PAID"} -> Order ${orderCode} | Key: ${json.licenseKey}`
-      );
-      await loadStats();
-    } else {
-      setActionMsg(json.error || "Failed");
+    try {
+      const res = await fetch("/api/admin/stats", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": password,
+        },
+        body: JSON.stringify({ action, orderCode }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setActionMsg(
+          `${action === "confirm_payment" ? "PAID Confirmed" : "Sandbox PAID"} -> Order ${orderCode} | Key: ${json.licenseKey}`
+        );
+        await loadStats();
+      } else {
+        setActionMsg(json.error || `Failed (HTTP ${res.status})`);
+      }
+    } catch {
+      setActionMsg("Network error confirming payment.");
+    }
+  }
+
+  async function handleManualConfirm(e: React.FormEvent) {
+    e.preventDefault();
+    if (manualSubmitting) return;
+    setManualSubmitting(true);
+    setActionMsg("");
+    try {
+      const res = await fetch("/api/admin/stats", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-password": password,
+        },
+        body: JSON.stringify({
+          action: "manual_confirm_payment",
+          orderCode: manualOrderCode.trim().toUpperCase(),
+          productId: manualProductId,
+          market: manualMarket,
+        }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.licenseKey) {
+        const finalCode = json.order?.order_code || manualOrderCode.trim().toUpperCase();
+        setActionMsg(`Manual PAID Confirmed -> Order ${finalCode} | License Key: ${json.licenseKey}`);
+        setManualOrderCode("");
+        await loadStats();
+      } else {
+        setActionMsg(json.error || `Manual confirm failed (HTTP ${res.status})`);
+      }
+    } catch {
+      setActionMsg("Network error issuing manual license key.");
+    } finally {
+      setManualSubmitting(false);
+    }
+  }
+
+  async function handleExportCsv() {
+    setActionMsg("");
+    try {
+      const res = await fetch("/api/admin/stats?format=csv", {
+        headers: { "x-admin-password": password },
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        setActionMsg(`Xuất CSV thất bại (HTTP ${res.status}).`);
+        return;
+      }
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "DocForge-PnL-Orders-Report.csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      setActionMsg("Lỗi mạng khi xuất file CSV.");
     }
   }
 
@@ -309,15 +377,22 @@ export default function DashboardPage() {
             <RefreshCw className="h-3.5 w-3.5" />
             Làm mới
           </button>
-          <a
-            href={`/api/admin/stats?format=csv&password=${encodeURIComponent(password)}`}
+          <button
+            type="button"
+            onClick={handleExportCsv}
             className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
           >
             <Download className="h-3.5 w-3.5" />
             Xuất báo cáo P&amp;L (.CSV)
-          </a>
+          </button>
         </div>
       </div>
+
+      {data.storageMode === "LOCAL_JSON" && (
+        <div className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
+          <strong>Cảnh báo lưu trữ Serverless (LOCAL_JSON):</strong> Chưa cấu hình <code>SUPABASE_URL</code> + <code>SUPABASE_SERVICE_ROLE_KEY</code> nên đơn hàng lưu tạm trên từng container Lambda. Hãy thêm Supabase Free Tier để webhook Casso/SePay/PayPal đồng bộ trạng thái 100% giữa mọi phiên — hoặc dùng form <strong>Duyệt / Cấp Key thủ công</strong> bên dưới để tạo Key HMAC hợp lệ vĩnh viễn cho khách.
+        </div>
+      )}
 
       {actionMsg && (
         <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-900">
@@ -586,11 +661,54 @@ export default function DashboardPage() {
       </div>
 
       {/* Orders Table + Sandbox Tester */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="text-base font-bold text-slate-900">
-          Đơn hàng &amp; Xác nhận Webhook (Có nút Sandbox demo khi thuyết trình)
-        </h2>
-        <div className="mt-3 overflow-x-auto">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-bold text-slate-900">
+            Đơn hàng &amp; Xác nhận Webhook (Có nút Sandbox demo khi thuyết trình)
+          </h2>
+        </div>
+
+        {/* Manual confirm / issue license key by Order Code (works even across serverless cold starts) */}
+        <form
+          onSubmit={handleManualConfirm}
+          className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"
+        >
+          <span className="font-bold text-slate-700">Duyệt nhanh / Cấp Key theo Mã đơn:</span>
+          <input
+            type="text"
+            value={manualOrderCode}
+            onChange={(e) => setManualOrderCode(e.target.value)}
+            placeholder="Mã đơn DF... (để trống tự tạo)"
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-xs uppercase"
+          />
+          <select
+            value={manualProductId}
+            onChange={(e) => setManualProductId(e.target.value)}
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold"
+          >
+            <option value="pro-pass">Pro Pass (49k / $4.99)</option>
+            <option value="career-excel-bundle">Career Kit (79k / $7.99)</option>
+            <option value="automation-blueprint">AI Playbook (129k / $12.99)</option>
+          </select>
+          <select
+            value={manualMarket}
+            onChange={(e) => setManualMarket(e.target.value as "VN" | "GLOBAL")}
+            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold"
+          >
+            <option value="VN">VN (VietQR)</option>
+            <option value="GLOBAL">Global (PayPal)</option>
+          </select>
+          <button
+            type="submit"
+            disabled={manualSubmitting}
+            className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 font-bold text-white hover:bg-emerald-800 disabled:opacity-50"
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            {manualSubmitting ? "Đang cấp..." : "Xác nhận & Cấp Key"}
+          </button>
+        </form>
+
+        <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
               <tr>
@@ -619,6 +737,8 @@ export default function DashboardPage() {
                     <td className="px-3 py-2 font-semibold">
                       {o.currency === "VND"
                         ? `${Number(o.amount).toLocaleString("vi-VN")}₫`
+                        : o.currency === "USDC"
+                        ? `${Number(o.amount).toFixed(2)} USDC`
                         : `$${Number(o.amount).toFixed(2)}`}
                     </td>
                     <td className="px-3 py-2 text-slate-500">{o.utm_source || "direct"}</td>

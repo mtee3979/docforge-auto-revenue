@@ -62,19 +62,29 @@ const recipientValid = Boolean(rawConfiguredRecipient && isValidBase58Pubkey32(r
 const rawConfiguredMint = (process.env.NEXT_PUBLIC_SOLANA_USDC_MINT || "").trim();
 const mintValid = Boolean(rawConfiguredMint && isValidBase58Pubkey32(rawConfiguredMint));
 
-export const appConfig = {
-  brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "DocForge AI",
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
-  appSecret: process.env.APP_SECRET || "docforge-dev-secret-change-in-production-32ch",
-  adminPassword: process.env.ADMIN_PASSWORD || "admin123",
+const vietQrBankId = (process.env.NEXT_PUBLIC_VIETQR_BANK_ID || "MB").trim().toUpperCase();
+const vietQrAccountNo = (process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || "0000000000").trim();
+const vietQrAccountName = (process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME || "NGUYEN VAN MINH").trim();
+const vietQrConfigured = Boolean(
+  vietQrBankId &&
+    /^[A-Za-z0-9]{6,25}$/.test(vietQrAccountNo) &&
+    !/^0+$/.test(vietQrAccountNo)
+);
 
-  geminiApiKey: process.env.GEMINI_API_KEY || "",
-  geminiModel: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+export const appConfig = {
+  brandName: (process.env.NEXT_PUBLIC_BRAND_NAME || "DocForge AI").trim(),
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").trim().replace(/\/+$/, ""),
+  appSecret: (process.env.APP_SECRET || "docforge-dev-secret-change-in-production-32ch").trim(),
+  adminPassword: (process.env.ADMIN_PASSWORD || "admin123").trim(),
+
+  geminiApiKey: (process.env.GEMINI_API_KEY || "").trim(),
+  geminiModel: (process.env.GEMINI_MODEL || "gemini-3.5-flash-lite").trim(),
 
   vietqr: {
-    bankId: process.env.NEXT_PUBLIC_VIETQR_BANK_ID || "MB",
-    accountNo: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NO || "0000000000",
-    accountName: process.env.NEXT_PUBLIC_VIETQR_ACCOUNT_NAME || "NGUYEN VAN MINH",
+    bankId: vietQrBankId,
+    accountNo: vietQrAccountNo,
+    accountName: vietQrAccountName,
+    configured: vietQrConfigured,
   },
 
   solana: {
@@ -93,21 +103,21 @@ export const appConfig = {
   },
 
   webhooks: {
-    cassoSecret: process.env.CASSO_WEBHOOK_SECRET || "",
-    gumroadSellerId: process.env.GUMROAD_SELLER_ID || "",
-    gumroadToken: process.env.GUMROAD_WEBHOOK_TOKEN || "",
-    paypalToken: process.env.PAYPAL_WEBHOOK_TOKEN || "",
+    cassoSecret: (process.env.CASSO_WEBHOOK_SECRET || "").trim(),
+    gumroadSellerId: (process.env.GUMROAD_SELLER_ID || "").trim(),
+    gumroadToken: (process.env.GUMROAD_WEBHOOK_TOKEN || "").trim(),
+    paypalToken: (process.env.PAYPAL_WEBHOOK_TOKEN || "").trim(),
   },
 
   globalPayments: {
-    gumroadProUrl: process.env.NEXT_PUBLIC_GUMROAD_PRO_URL || "",
-    gumroadBundleUrl: process.env.NEXT_PUBLIC_GUMROAD_BUNDLE_URL || "",
-    paypalMeUrl: process.env.NEXT_PUBLIC_PAYPAL_ME_URL || "",
+    gumroadProUrl: (process.env.NEXT_PUBLIC_GUMROAD_PRO_URL || "").trim(),
+    gumroadBundleUrl: (process.env.NEXT_PUBLIC_GUMROAD_BUNDLE_URL || "").trim(),
+    paypalMeUrl: (process.env.NEXT_PUBLIC_PAYPAL_ME_URL || "").trim(),
   },
 
   supabase: {
-    url: (process.env.SUPABASE_URL || "").replace(/\/$/, ""),
-    serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || "",
+    url: (process.env.SUPABASE_URL || "").trim().replace(/\/+$/, ""),
+    serviceRoleKey: (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim(),
   },
 
   finance: {
@@ -124,10 +134,26 @@ export function buildVietQrUrl(params: {
   amountVnd: number;
   memo: string;
 }): string {
-  const bank = encodeURIComponent(params.bankId.trim());
-  const acc = encodeURIComponent(params.accountNo.trim());
-  const amount = Math.max(0, Math.round(params.amountVnd));
-  const addInfo = encodeURIComponent(params.memo.trim());
-  const accountName = encodeURIComponent(params.accountName.trim());
+  const bank = encodeURIComponent(params.bankId.replace(/[\r\n\t]/g, "").trim());
+  const acc = encodeURIComponent(params.accountNo.replace(/[\r\n\t\s]/g, "").trim());
+  const amount = Number.isFinite(params.amountVnd) ? Math.max(0, Math.round(params.amountVnd)) : 0;
+  const addInfo = encodeURIComponent(params.memo.replace(/[\r\n\t]/g, "").trim().slice(0, 50));
+  const accountName = encodeURIComponent(params.accountName.replace(/[\r\n\t]/g, "").trim().slice(0, 70));
   return `https://img.vietqr.io/image/${bank}-${acc}-compact2.png?amount=${amount}&addInfo=${addInfo}&accountName=${accountName}`;
+}
+
+export function buildPayPalMeUrl(baseUrl: string, amountUsd: number): string {
+  const cleaned = baseUrl.trim().replace(/\/+$/, "");
+  if (!cleaned || !Number.isFinite(amountUsd) || amountUsd <= 0) return "";
+  try {
+    const parsed = new URL(cleaned);
+    if (parsed.protocol !== "https:") return "";
+    const host = parsed.hostname.toLowerCase();
+    if (host !== "paypal.me" && host !== "www.paypal.me" && host !== "paypal.com" && host !== "www.paypal.com") {
+      return "";
+    }
+    return `${cleaned}/${amountUsd.toFixed(2)}USD`;
+  } catch {
+    return "";
+  }
 }

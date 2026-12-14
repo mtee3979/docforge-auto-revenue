@@ -270,7 +270,7 @@ async function executeToolCall(
       }
       const customerEmail = (typeof args.customerEmail === "string" ? args.customerEmail : "").trim().slice(0, 120);
       const privacyMemoMode = privFlag.value;
-      const orderCode = generateOrderCode();
+      const orderCode = generateOrderCode("SOLANA_DEVNET", product.id);
       const reference = deriveSolanaPayReference(orderCode);
       const privacyMemoTag = computePrivacyMemoTag(orderCode);
       const amountMicroUsdc = usdToMicroUsdc(product.priceUsd);
@@ -325,7 +325,7 @@ async function executeToolCall(
         locale: "en",
         utm_source: "mcp-agent",
         path: "/api/mcp",
-      });
+      }).catch(() => {});
 
       const activeMemo = privacyMemoMode ? privacyMemoTag : orderCode;
       const solanaPayUrl = privacyMemoMode ? solanaPayPrivacyUrl : solanaPayOrderUrl;

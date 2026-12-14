@@ -264,7 +264,7 @@ export async function settleSolanaOrder(params: {
       locale: "en",
       utm_source: order.utm_source || params.utmFallback || "solana-devnet",
       path: params.sourcePath,
-    });
+    }).catch(() => {});
 
     return {
       httpStatus: 200,

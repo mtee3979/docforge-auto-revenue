@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { appConfig } from "./config";
@@ -144,6 +145,7 @@ async function supabaseFetch(
     },
     body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     cache: "no-store",
+    signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) {
     const text = await res.text();
@@ -190,9 +192,24 @@ function readLocalDb(): LocalDbShape {
 
 function writeLocalDb(data: LocalDbShape): void {
   const dbPath = resolveLocalDbPath();
+  const payload = JSON.stringify(data, null, 2);
+  const tmpPath = `${dbPath}.${process.pid}.${crypto.randomBytes(4).toString("hex")}.tmp`;
   try {
-    fs.writeFileSync(dbPath, JSON.stringify(data, null, 2), "utf8");
+    // Atomic write-then-rename prevents truncated/corrupted JSON under concurrent requests
+    fs.writeFileSync(tmpPath, payload, "utf8");
+    try {
+      fs.renameSync(tmpPath, dbPath);
+    } catch {
+      // Fallback for Windows antivirus/file-handle lock on rename target
+      fs.writeFileSync(dbPath, payload, "utf8");
+      try {
+        fs.unlinkSync(tmpPath);
+      } catch {}
+    }
   } catch {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {}
     // Ignore write failure on strictly read-only environments
   }
 }
@@ -217,10 +234,45 @@ export async function createOrder(order: OrderRecord): Promise<OrderRecord> {
     return order;
   }
   const db = readLocalDb();
-  db.orders.unshift(order);
+  const code = order.order_code.trim().toUpperCase();
+  if (!db.orders.some((o) => o.order_code.toUpperCase() === code)) {
+    db.orders.unshift(order);
+    db.orders = pruneLocalOrders(db.orders);
+    writeLocalDb(db);
+  }
+  return order;
+}
+
+/**
+ * Inserts an order only if no record exists for `order_code` yet (conflict-safe in both
+ * Supabase and LOCAL_JSON). Never overwrites an existing order (preserving PAID status & replay history).
+ */
+export async function ensureOrderIfMissing(order: OrderRecord): Promise<OrderRecord> {
+  const code = order.order_code.trim().toUpperCase();
+  const existing = await getOrderByCode(code);
+  if (existing) return existing;
+
+  if (hasSupabase()) {
+    try {
+      await supabaseFetch("orders", {
+        method: "POST",
+        body: { ...order, order_code: code },
+        prefer: "resolution=ignore-duplicates,return=representation",
+      });
+    } catch {
+      // Fall through to authoritative read-back on concurrent insert race
+    }
+    return (await getOrderByCode(code)) || { ...order, order_code: code };
+  }
+
+  const db = readLocalDb();
+  const found = db.orders.find((o) => o.order_code.toUpperCase() === code);
+  if (found) return found;
+  const normalized = { ...order, order_code: code };
+  db.orders.unshift(normalized);
   db.orders = pruneLocalOrders(db.orders);
   writeLocalDb(db);
-  return order;
+  return normalized;
 }
 
 /**
@@ -292,14 +344,26 @@ export async function markOrderPaid(
     });
     const order = Array.isArray(updated) && updated.length > 0 ? updated[0] : null;
     if (order) {
-      await saveLicense({
-        license_key: details.licenseKey,
-        product_id: order.product_id,
-        order_code: order.order_code,
-        customer_email: order.customer_email,
-        active: true,
-        created_at: paidAt,
-      });
+      try {
+        await saveLicense({
+          license_key: details.licenseKey,
+          product_id: order.product_id,
+          order_code: order.order_code,
+          customer_email: order.customer_email,
+          active: true,
+          created_at: paidAt,
+        });
+      } catch {
+        // Order is already atomically marked PAID with license_key; retry once then never block delivery
+        await saveLicense({
+          license_key: details.licenseKey,
+          product_id: order.product_id,
+          order_code: order.order_code,
+          customer_email: order.customer_email,
+          active: true,
+          created_at: paidAt,
+        }).catch(() => {});
+      }
     }
     return order;
   }

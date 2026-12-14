@@ -17,6 +17,7 @@
     "audit:m1": "node tests/machine1-audit.mjs",
     "audit:m4": "node tests/machine4-sixsigma-audit.mjs",
     "audit:solana": "node tests/solana-mcp-audit.mjs",
+    "audit:payments": "node tests/payment-e2e-audit.mjs",
     "mcp:stdio": "node mcp/docforge-pay-sol-mcp.mjs",
     "bot:evolve": "node automation/machine1_evolver.mjs",
     "bot:hunt": "node automation/opportunity_hunter.mjs"

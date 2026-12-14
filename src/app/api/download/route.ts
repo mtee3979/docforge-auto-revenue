@@ -3,6 +3,8 @@ import { verifyLicenseKeyCrypto } from "@/lib/license";
 import { getLicense } from "@/lib/store";
 import { getDeliverableById, getDeliverablesForTier } from "@/lib/deliverables";
 
+export const dynamic = "force-dynamic";
+
 const SECURITY_HEADERS = {
   "Cache-Control": "no-store",
   "Referrer-Policy": "no-referrer",

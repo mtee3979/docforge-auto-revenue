@@ -18,6 +18,7 @@ export default function StorePage() {
   const { locale, isPro, licenseKey, proTier, clearLicense } = useApp();
   const [downloads, setDownloads] = useState<DownloadItem[]>([]);
   const [downloadStatus, setDownloadStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [reloadSeq, setReloadSeq] = useState(0);
 
   useEffect(() => {
     if (!isPro || !licenseKey) {
@@ -27,7 +28,7 @@ export default function StorePage() {
     }
     let cancelled = false;
     setDownloadStatus("loading");
-    fetch(`/api/license/verify?key=${encodeURIComponent(licenseKey)}`)
+    fetch(`/api/license/verify?key=${encodeURIComponent(licenseKey)}`, { cache: "no-store" })
       .then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) }))
       .then(({ ok, data }) => {
         if (cancelled) return;
@@ -48,7 +49,7 @@ export default function StorePage() {
     return () => {
       cancelled = true;
     };
-  }, [isPro, licenseKey, clearLicense]);
+  }, [isPro, licenseKey, clearLicense, reloadSeq]);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -76,12 +77,26 @@ export default function StorePage() {
               : `Your Active Pro Downloads (${proTier})`}
           </h2>
           <p className="mt-1 font-mono text-xs text-emerald-800">License Key: {licenseKey}</p>
-          {downloadStatus === "error" && (
-            <p className="mt-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-              {locale === "vi"
-                ? "Tạm thời không tải được danh sách file Pro (máy chủ bận). Vui lòng tải lại trang sau vài giây."
-                : "Temporarily unable to load Pro downloads. Please refresh in a moment."}
+          {downloadStatus === "loading" && (
+            <p className="mt-3 text-xs font-medium text-emerald-800">
+              {locale === "vi" ? "Đang tải danh sách tài nguyên Pro..." : "Loading your Pro downloads..."}
             </p>
+          )}
+          {downloadStatus === "error" && (
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+              <span>
+                {locale === "vi"
+                  ? "Tạm thời không tải được danh sách file Pro (máy chủ bận). Vui lòng thử lại."
+                  : "Temporarily unable to load Pro downloads. Please retry."}
+              </span>
+              <button
+                type="button"
+                onClick={() => setReloadSeq((n) => n + 1)}
+                className="rounded-md bg-amber-900 px-2.5 py-1 font-semibold text-white hover:bg-amber-800"
+              >
+                {locale === "vi" ? "Thử lại" : "Retry"}
+              </button>
+            </div>
           )}
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {downloads.map((item) => (
@@ -121,7 +136,7 @@ export default function StorePage() {
                   {p.priceVnd.toLocaleString("vi-VN")} VNĐ
                 </p>
                 <p className="text-xs font-semibold text-slate-500">
-                  Global: ${p.priceUsd.toFixed(2)} USD (Card / PayPal via Gumroad)
+                  Global: ${p.priceUsd.toFixed(2)} USD (PayPal / Card)
                 </p>
               </div>
 

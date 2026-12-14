@@ -22,7 +22,30 @@ function signPayload(payload: string): string {
     .toUpperCase();
 }
 
-export function generateOrderCode(): string {
+const MARKET_CODE_MAP: Record<"VN" | "GLOBAL" | "SOLANA_DEVNET", string> = {
+  VN: "V",
+  GLOBAL: "G",
+  SOLANA_DEVNET: "S",
+};
+
+const PRODUCT_CHAR_MAP: Record<string, string> = {
+  "pro-pass": "P",
+  "career-excel-bundle": "K",
+  "automation-blueprint": "A",
+};
+
+export function generateOrderCode(
+  market?: "VN" | "GLOBAL" | "SOLANA_DEVNET",
+  productId?: string
+): string {
+  if (market && productId && MARKET_CODE_MAP[market] && PRODUCT_CHAR_MAP[productId]) {
+    const mChar = MARKET_CODE_MAP[market];
+    const pChar = PRODUCT_CHAR_MAP[productId];
+    const timePart = Date.now().toString(36).slice(-2).toUpperCase().padStart(2, "0");
+    const random = crypto.randomBytes(3).toString("hex").toUpperCase().slice(0, 5);
+    // 11 chars: DF + market(V|G|S) + tier(P|K|A) + time2 + rand5 (matches ^DF[A-Z0-9]{8,12}$)
+    return `DF${mChar}${pChar}${timePart}${random}`;
+  }
   const random = crypto.randomBytes(3).toString("hex").toUpperCase();
   const timePart = Date.now().toString(36).slice(-3).toUpperCase();
   return `DF${timePart}${random}`;

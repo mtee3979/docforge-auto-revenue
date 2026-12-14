@@ -98,7 +98,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       if (res.ok && data.valid) {
         setLicenseKey(trimmed);
         setProTier(data.tier || "PRO");
-        localStorage.setItem("docforge_license_key", trimmed);
+        try {
+          localStorage.setItem("docforge_license_key", trimmed);
+        } catch {
+          // Restricted browser storage (e.g. Safari Private mode) — keep active in session memory
+        }
         return {
           ok: true,
           message:

@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { appConfig, buildVietQrUrl } from "@/lib/config";
+import { appConfig, buildPayPalMeUrl, buildVietQrUrl } from "@/lib/config";
 import { generateOrderCode } from "@/lib/license";
+import {
+  buildEmvVietQrPayload,
+  resolveVietQrBankBin,
+  validateEmailOptional,
+} from "@/lib/payments";
 import { getProductById } from "@/lib/seo";
 import { createOrder, trackEvent } from "@/lib/store";
 import {
@@ -14,16 +19,29 @@ import {
   usdToMicroUsdc,
 } from "@/lib/solana-devnet";
 
+export const dynamic = "force-dynamic";
+
+const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store",
+  "Referrer-Policy": "no-referrer",
+};
+
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
   try {
     const parsed = await req.json();
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return NextResponse.json({ error: "Request body must be a JSON object" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Request body must be a JSON object" },
+        { status: 400, headers: NO_STORE_HEADERS }
+      );
     }
     body = parsed as Record<string, unknown>;
   } catch {
-    return NextResponse.json({ error: "Malformed JSON request body" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Malformed JSON request body" },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
   }
 
   try {
@@ -35,25 +53,27 @@ export async function POST(req: NextRequest) {
         : rawMarket === "GLOBAL"
         ? "GLOBAL"
         : "VN";
-    const customerEmail = typeof body.email === "string" ? body.email.trim().slice(0, 120) : "";
+
+    const emailCheck = validateEmailOptional(body.email);
+    if (!emailCheck.ok) {
+      return NextResponse.json({ error: emailCheck.error }, { status: 400, headers: NO_STORE_HEADERS });
+    }
+    const customerEmail = emailCheck.email;
     const customerName = typeof body.name === "string" ? body.name.trim().slice(0, 100) : "";
-    const utmSource = typeof body.utmSource === "string" && body.utmSource.trim() ? body.utmSource.trim().slice(0, 80) : "direct";
+    const utmSource =
+      typeof body.utmSource === "string" && body.utmSource.trim()
+        ? body.utmSource.trim().slice(0, 80)
+        : "direct";
 
     const product = getProductById(productId);
     if (!product) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+      return NextResponse.json({ error: "Product not found" }, { status: 404, headers: NO_STORE_HEADERS });
     }
 
-    const orderCode = generateOrderCode();
+    const orderCode = generateOrderCode(market, product.id);
     const currency =
       market === "VN" ? "VND" : market === "SOLANA_DEVNET" ? "USDC" : "USD";
     const amount = market === "VN" ? product.priceVnd : product.priceUsd;
-    const paymentMethod =
-      market === "VN"
-        ? "VIETQR_CASSO"
-        : market === "SOLANA_DEVNET"
-        ? "SOLANA_DEVNET_USDC"
-        : "GUMROAD";
 
     // Build payment metadata BEFORE persisting order so any validation error never leaves orphan DB rows
     const vietQrUrl = buildVietQrUrl({
@@ -63,6 +83,13 @@ export async function POST(req: NextRequest) {
       amountVnd: product.priceVnd,
       memo: orderCode,
     });
+    const vietQrEmvPayload = buildEmvVietQrPayload({
+      bankId: appConfig.vietqr.bankId,
+      accountNo: appConfig.vietqr.accountNo,
+      amountVnd: product.priceVnd,
+      memo: orderCode,
+    });
+    const vietQrBankBin = resolveVietQrBankBin(appConfig.vietqr.bankId);
 
     const baseGumroadUrl =
       product.id === "pro-pass"
@@ -75,9 +102,18 @@ export async function POST(req: NextRequest) {
         )}&email=${encodeURIComponent(customerEmail)}`
       : "";
 
-    const paypalMeUrl = appConfig.globalPayments.paypalMeUrl
-      ? `${appConfig.globalPayments.paypalMeUrl.replace(/\/$/, "")}/${product.priceUsd.toFixed(2)}USD`
-      : "";
+    const paypalMeUrl = buildPayPalMeUrl(appConfig.globalPayments.paypalMeUrl, product.priceUsd);
+
+    const paymentMethod =
+      market === "VN"
+        ? "VIETQR_CASSO"
+        : market === "SOLANA_DEVNET"
+        ? "SOLANA_DEVNET_USDC"
+        : gumroadUrl
+        ? "GUMROAD"
+        : paypalMeUrl
+        ? "PAYPAL"
+        : "GUMROAD";
 
     const solanaReference = deriveSolanaPayReference(orderCode);
     const privacyMemoTag = computePrivacyMemoTag(orderCode);
@@ -136,16 +172,19 @@ export async function POST(req: NextRequest) {
       locale: market === "VN" ? "vi" : "en",
       utm_source: utmSource,
       path: market === "SOLANA_DEVNET" ? "/checkout?market=SOLANA_DEVNET" : "/checkout",
-    });
+    }).catch(() => {});
 
     return NextResponse.json(
       {
         order,
         vietqr: {
           qrUrl: vietQrUrl,
+          emvQrPayload: vietQrEmvPayload,
           bankId: appConfig.vietqr.bankId,
+          bankBin: vietQrBankBin,
           accountNo: appConfig.vietqr.accountNo,
           accountName: appConfig.vietqr.accountName,
+          configured: appConfig.vietqr.configured,
           amountVnd: product.priceVnd,
           memo: orderCode,
         },
@@ -174,12 +213,12 @@ export async function POST(req: NextRequest) {
           faucetSolUrl: SOLANA_DEVNET_FAUCET_URL,
         },
       },
-      { headers: { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" } }
+      { headers: NO_STORE_HEADERS }
     );
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : "Failed to create order" },
-      { status: 500 }
+      { status: 500, headers: NO_STORE_HEADERS }
     );
   }
 }
