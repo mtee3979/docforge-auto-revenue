@@ -91,6 +91,37 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-03453a3b7ba3",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Elation Health)",
+    "title": "[Hiring] Director, Customer Services — Elation Health",
+    "url": "https://remoteOK.com/remote-jobs/remote-director-customer-services-elation-health-1138858",
+    "publishedAt": "2026-12-11T00:20:21+00:00",
+    "discoveredAt": "2026-12-14T13:52:33.446Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 18,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 76
+    },
+    "blueprintSummary": "1. Audit current onboarding/professional services workflows and bottlenecks. 2. Architect scalable Python/API/Webhook automation and AI triage agents. 3. Deploy, test against throughput targets, and hand over. Milestone 1: $75 upon discovery & architecture sign-off. Milestone 2: $75 upon live deployment. Verification: Zero manual ticket routing, 100% webhook reliability, and sub-second AI response validation.",
+    "proposalOrPrompt": "Hi Elation Health team, scaling clinical onboarding while maintaining a delightful physician experience requires robust systems engineering, not just headcount. I build durable Python automation, API integrations, and AI agent workflows that eliminate operational friction. I can audit your current stack and prototype an automated triage agent for $150 to prove value upfront. Check my live portfolio proof here: https://docforge-auto-revenue.vercel.app. Let's build a scalable operating model together.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-cefe51cba93b",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
