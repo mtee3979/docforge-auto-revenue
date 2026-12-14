@@ -1,5 +1,34 @@
 [
   {
+    "slug": "checklist-10-loi-dinh-dang-khien-cv-sinh-vien-moi-ra-truong-bi-he-thong-ats-loai",
+    "lang": "vi",
+    "title": "Checklist 10 lỗi định dạng khiến CV sinh viên mới ra trường bị hệ thống ATS loại",
+    "excerpt": "Hướng dẫn chi tiết cách giải quyết bài toán CV sinh viên mới ra trường nhanh chóng, giảm lỗi thủ công và áp dụng ngay công cụ miễn phí trên DocForge AI.",
+    "publishedAt": "2026-12-14T14:53:45.518Z",
+    "toolTarget": "cv-ats",
+    "keywords": [
+      "CV sinh viên mới ra trường",
+      "lỗi ATS hay gặp",
+      "chấm điểm CV online",
+      "viết CV ngành kỹ thuật"
+    ],
+    "source": "editorial-template",
+    "sections": [
+      {
+        "heading": "Vì sao quy trình thủ công thường mất thời gian và dễ sai sót?",
+        "body": "Khi xử lý CV sinh viên mới ra trường theo cách thủ công, người làm thường tốn từ 30 đến 90 phút cho việc định dạng, kiểm tra trùng lặp và đối chiếu từng dòng dữ liệu. Chỉ một sai lệch nhỏ về định dạng chữ, số liệu hoặc thiếu từ khóa quan trọng cũng có thể ảnh hưởng trực tiếp tới kết quả công việc."
+      },
+      {
+        "heading": "Quy trình 3 bước chuẩn hóa nhanh trong 5 phút",
+        "body": "Bước 1: Tập hợp dữ liệu đầu vào gốc gọn gàng theo từng mục rõ ràng. Bước 2: Dùng công cụ tự động kiểm tra và lọc các lỗi phổ biến (CV sinh viên mới ra trường, lỗi ATS hay gặp, chấm điểm CV online, viết CV ngành kỹ thuật). Bước 3: Xuất tệp kết quả chuẩn hóa (UTF-8 / PDF / báo cáo rõ ràng) và kiểm tra lại một lượt trước khi gửi đi."
+      },
+      {
+        "heading": "Thực hành ngay miễn phí trên DocForge AI",
+        "body": "Bạn có thể mở ngay công cụ cv-ats miễn phí ngay trên trình duyệt tại DocForge AI để chạy thử dữ liệu thật của mình. Khi cần mở khóa không giới hạn số lượng và tải trọn bộ mẫu chuyên nghiệp, gói Pro Pass sẽ tự động kích hoạt trong 3 giây qua VietQR."
+      }
+    ]
+  },
+  {
     "slug": "freelance-invoice-checklist-5-terms-that-prevent-late-client-payments",
     "lang": "en",
     "title": "Freelance Invoice Checklist: 5 Terms That Prevent Late Client Payments",
