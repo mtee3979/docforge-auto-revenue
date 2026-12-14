@@ -192,6 +192,16 @@ const MCP_PRESETS: Array<{ id: string; label: string; payload: Record<string, un
   },
 ];
 
+const safeReadJson = async <T = Record<string, unknown>>(res: Response): Promise<T | null> => {
+  try {
+    const text = await res.text();
+    if (!text.trim()) return null;
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+};
+
 export default function SolanaPaySolPage() {
   const { locale, activateLicense } = useApp();
 
@@ -214,6 +224,7 @@ export default function SolanaPaySolPage() {
   activateLicenseRef.current = activateLicense;
   const activeOrderCodeRef = useRef<string>("");
   activeOrderCodeRef.current = order?.orderCode || "";
+  const pollInFlightRef = useRef(false);
 
   // Panel 3: Read-only Devnet Inspector
   const [inspectSig, setInspectSig] = useState("");
@@ -231,27 +242,30 @@ export default function SolanaPaySolPage() {
     setHealthLoading(true);
     try {
       const res = await fetch("/api/solana/health", { cache: "no-store" });
-      const raw = (await res.json()) as Partial<DevnetHealth> | null;
+      const raw = await safeReadJson<Partial<DevnetHealth>>(res);
+      if (!raw) {
+        throw new Error(`Devnet health endpoint returned HTTP ${res.status} (non-JSON response)`);
+      }
       setHealth({
-        ok: Boolean(raw?.ok),
-        network: typeof raw?.network === "string" ? raw.network : "devnet",
-        rpcProvider: typeof raw?.rpcProvider === "string" ? raw.rpcProvider : "Solana Devnet RPC",
-        slot: typeof raw?.slot === "number" && Number.isFinite(raw.slot) ? raw.slot : 0,
+        ok: Boolean(raw.ok),
+        network: typeof raw.network === "string" ? raw.network : "devnet",
+        rpcProvider: typeof raw.rpcProvider === "string" ? raw.rpcProvider : "Solana Devnet RPC",
+        slot: typeof raw.slot === "number" && Number.isFinite(raw.slot) ? raw.slot : 0,
         usdcMint:
-          typeof raw?.usdcMint === "string" && raw.usdcMint
+          typeof raw.usdcMint === "string" && raw.usdcMint
             ? raw.usdcMint
             : "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
-        usdcDecimals: typeof raw?.usdcDecimals === "number" ? raw.usdcDecimals : 6,
-        usdcSupplyFormatted: typeof raw?.usdcSupplyFormatted === "string" ? raw.usdcSupplyFormatted : "—",
-        recipientWallet: typeof raw?.recipientWallet === "string" ? raw.recipientWallet : "—",
-        recipientConfigured: Boolean(raw?.recipientConfigured),
-        explorerMintUrl: typeof raw?.explorerMintUrl === "string" ? raw.explorerMintUrl : "",
-        explorerRecipientUrl: typeof raw?.explorerRecipientUrl === "string" ? raw.explorerRecipientUrl : "",
-        recentMintSignatures: Array.isArray(raw?.recentMintSignatures) ? raw.recentMintSignatures : [],
-        checkedAt: typeof raw?.checkedAt === "string" ? raw.checkedAt : new Date().toISOString(),
-        error: typeof raw?.error === "string" ? raw.error : undefined,
+        usdcDecimals: typeof raw.usdcDecimals === "number" ? raw.usdcDecimals : 6,
+        usdcSupplyFormatted: typeof raw.usdcSupplyFormatted === "string" ? raw.usdcSupplyFormatted : "—",
+        recipientWallet: typeof raw.recipientWallet === "string" ? raw.recipientWallet : "—",
+        recipientConfigured: Boolean(raw.recipientConfigured),
+        explorerMintUrl: typeof raw.explorerMintUrl === "string" ? raw.explorerMintUrl : "",
+        explorerRecipientUrl: typeof raw.explorerRecipientUrl === "string" ? raw.explorerRecipientUrl : "",
+        recentMintSignatures: Array.isArray(raw.recentMintSignatures) ? raw.recentMintSignatures : [],
+        checkedAt: typeof raw.checkedAt === "string" ? raw.checkedAt : new Date().toISOString(),
+        error: typeof raw.error === "string" ? raw.error : undefined,
       });
-    } catch {
+    } catch (err) {
       setHealth({
         ok: false,
         network: "devnet",
@@ -266,7 +280,7 @@ export default function SolanaPaySolPage() {
         explorerRecipientUrl: "",
         recentMintSignatures: [],
         checkedAt: new Date().toISOString(),
-        error: "Could not reach /api/solana/health",
+        error: err instanceof Error ? err.message : "Could not reach /api/solana/health",
       });
     } finally {
       setHealthLoading(false);
@@ -298,8 +312,27 @@ export default function SolanaPaySolPage() {
           utmSource: "solana-hub",
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Order creation failed");
+      const data = await safeReadJson<{
+        error?: string;
+        order?: { order_code: string; product_id: string };
+        solana?: {
+          amountUsdc: number;
+          amountMicroUsdc: string;
+          recipientWallet: string;
+          usdcMint: string;
+          memo: string;
+          privacyMemoTag: string;
+          reference: string;
+          orderToken?: string | null;
+          solanaPayUrl: string;
+          solanaPayPrivacyUrl: string;
+          faucetUsdcUrl: string;
+          faucetSolUrl: string;
+        };
+      }>(res);
+      if (!res.ok || !data?.order || !data?.solana) {
+        throw new Error(data?.error || `Order creation failed (HTTP ${res.status})`);
+      }
       setOrder({
         orderCode: data.order.order_code,
         productId: data.order.product_id,
@@ -327,14 +360,24 @@ export default function SolanaPaySolPage() {
   }
 
   const pollOrderReference = useCallback(async (orderCode: string, orderToken?: string | null) => {
+    if (pollInFlightRef.current) return;
+    pollInFlightRef.current = true;
     setPollingRef(true);
     try {
       const res = await fetch(`/api/solana/poll?orderCode=${encodeURIComponent(orderCode)}`, {
         cache: "no-store",
         headers: orderToken ? { "x-order-token": orderToken } : undefined,
       });
-      const data = await res.json();
-      if (activeOrderCodeRef.current !== orderCode) return;
+      const data = await safeReadJson<{
+        status?: string;
+        licenseKey?: string;
+        tier?: string;
+        explorerUrl?: string;
+        checks?: VerifyFeedback["checks"];
+        checkedSignatures?: number;
+        lastReason?: string | null;
+      }>(res);
+      if (!data || activeOrderCodeRef.current !== orderCode) return;
       if (data.status === "PAID" && data.licenseKey) {
         setVerifyResult({
           ok: true,
@@ -354,6 +397,7 @@ export default function SolanaPaySolPage() {
     } catch {
       // Retry silently on next poll cycle
     } finally {
+      pollInFlightRef.current = false;
       setPollingRef(false);
     }
   }, []);
@@ -370,6 +414,7 @@ export default function SolanaPaySolPage() {
 
   async function runVerify(sigOverride?: string) {
     if (!order) return;
+    const targetOrderCode = order.orderCode;
     const targetSig = (sigOverride ?? verifySig).trim();
     if (!targetSig) return;
     setVerifySig(targetSig);
@@ -380,12 +425,30 @@ export default function SolanaPaySolPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          orderCode: order.orderCode,
+          orderCode: targetOrderCode,
           signature: targetSig,
           ...(order.orderToken ? { orderToken: order.orderToken } : {}),
         }),
       });
-      const data = await res.json();
+      const data = await safeReadJson<{
+        verified?: boolean;
+        licenseKey?: string;
+        tier?: string;
+        explorerUrl?: string;
+        reasonCode?: string;
+        error?: string;
+        checks?: VerifyFeedback["checks"];
+        verification?: { explorerUrl?: string };
+      }>(res);
+      if (activeOrderCodeRef.current !== targetOrderCode) return;
+      if (!data) {
+        setVerifyResult({
+          ok: false,
+          reasonCode: `HTTP_${res.status}`,
+          message: `Verification endpoint returned HTTP ${res.status} (non-JSON response). Please retry.`,
+        });
+        return;
+      }
       if (res.ok && data.verified && data.licenseKey) {
         setVerifyResult({
           ok: true,
@@ -401,11 +464,12 @@ export default function SolanaPaySolPage() {
           ok: false,
           reasonCode: data.reasonCode,
           message: data.error || "Verification rejected by on-chain gates.",
-          explorerUrl: data.verification?.explorerUrl,
+          explorerUrl: data.verification?.explorerUrl || data.explorerUrl,
           checks: data.checks,
         });
       }
     } catch {
+      if (activeOrderCodeRef.current !== targetOrderCode) return;
       setVerifyResult({ ok: false, message: "Network error calling /api/solana/verify" });
     } finally {
       setVerifying(false);
@@ -425,9 +489,11 @@ export default function SolanaPaySolPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ signature: targetSig }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Inspection failed");
-      setInspectReport(data as InspectReport);
+      const data = await safeReadJson<InspectReport & { error?: string }>(res);
+      if (!res.ok || !data) {
+        throw new Error(data?.error || `Devnet tx inspection failed (HTTP ${res.status}). Please retry.`);
+      }
+      setInspectReport(data);
     } catch (err) {
       setInspectError(err instanceof Error ? err.message : "Failed to inspect tx");
     } finally {
@@ -652,7 +718,7 @@ export default function SolanaPaySolPage() {
       {/* Panel 2 + Panel 3 Grid */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Panel 2: Order + 6-Gate Verifier */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7 space-y-4">
+        <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-7 space-y-4">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-emerald-600" />
             <h2 className="text-lg font-extrabold text-slate-900">
@@ -664,7 +730,7 @@ export default function SolanaPaySolPage() {
             <select
               value={productId}
               onChange={(e) => setProductId(e.target.value)}
-              className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800"
+              className="max-w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800"
             >
               {productsData.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -835,12 +901,22 @@ export default function SolanaPaySolPage() {
                   ))}
                 </div>
               )}
+              {verifyResult.explorerUrl && (
+                <a
+                  href={verifyResult.explorerUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold underline"
+                >
+                  Inspect on Solana Devnet Explorer <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </div>
           )}
         </section>
 
         {/* Panel 3: Read-only Devnet Tx Inspector */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5 space-y-4">
+        <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-5 space-y-4">
           <div className="flex items-center gap-2">
             <Search className="h-5 w-5 text-indigo-600" />
             <h2 className="text-lg font-extrabold text-slate-900">
@@ -991,8 +1067,8 @@ export default function SolanaPaySolPage() {
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
               <span>JSON-RPC 2.0 Request (POST /api/mcp)</span>
               <button
                 type="button"
@@ -1012,8 +1088,8 @@ export default function SolanaPaySolPage() {
             />
           </div>
 
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-700">
               <span>
                 Live MCP Response {mcpStatus !== null ? `(HTTP ${mcpStatus})` : ""}
               </span>
@@ -1027,15 +1103,15 @@ export default function SolanaPaySolPage() {
                 </button>
               )}
             </div>
-            <pre className="h-[252px] overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-800">
+            <pre className="h-[252px] w-full max-w-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-800">
               {mcpOutput || 'Click any preset button above or "Run Live MCP Call" to execute JSON-RPC 2.0 against /api/mcp.'}
             </pre>
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <div className="flex items-center justify-between">
-            <p className="text-xs font-bold text-slate-800">
+        <div className="min-w-0 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-bold text-slate-800 break-words">
               Connect Claude Desktop / Cursor / Antigravity (<code>mcp/docforge-pay-sol-mcp.mjs</code>):
             </p>
             <button
@@ -1047,7 +1123,7 @@ export default function SolanaPaySolPage() {
               {copied === "mcp-cfg" ? "Copied Config!" : "Copy MCP Config"}
             </button>
           </div>
-          <pre className="mt-2 overflow-x-auto rounded-lg bg-white p-3 font-mono text-[11px] text-slate-800 border border-slate-200">
+          <pre className="mt-2 w-full max-w-full overflow-x-auto rounded-lg bg-white p-3 font-mono text-[11px] text-slate-800 border border-slate-200">
             {claudeMcpConfigSnippet}
           </pre>
         </div>

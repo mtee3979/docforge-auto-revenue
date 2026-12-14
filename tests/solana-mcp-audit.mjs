@@ -1178,8 +1178,10 @@ async function runAudit() {
   );
 
   const solanaPageSrc = fs.readFileSync(path.join(ROOT, "src", "app", "solana", "page.tsx"), "utf8");
+  const checkoutPageSrc = fs.readFileSync(path.join(ROOT, "src", "app", "checkout", "page.tsx"), "utf8");
   const healthRouteSrc = fs.readFileSync(path.join(ROOT, "src", "app", "api", "solana", "health", "route.ts"), "utf8");
   const ordersRouteSrc = fs.readFileSync(path.join(ROOT, "src", "app", "api", "orders", "route.ts"), "utf8");
+  const inspectRouteSrc = fs.readFileSync(path.join(ROOT, "src", "app", "api", "solana", "inspect", "route.ts"), "utf8");
   check(
     solanaPageSrc.includes("Array.isArray(health.recentMintSignatures)") &&
       solanaPageSrc.includes("x-order-token") &&
@@ -1187,6 +1189,141 @@ async function runAudit() {
       ordersRouteSrc.includes('market === "SOLANA_DEVNET"') &&
       ordersRouteSrc.includes("signSolanaOrderToken"),
     "Solana UI guards recentMintSignatures against 502 crashes, forwards stateless orderToken, and /api/orders scopes orderToken strictly to SOLANA_DEVNET"
+  );
+
+  // 11. Adversarial Hardening Regressions — Token TTL, RPC Retry Hygiene, MCP Health Fallback & Responsive/UX Safety
+  const nowRefMs = Date.now();
+  const expiredTok = solMod.signSolanaOrderToken({
+    orderCode: tokOrderCode,
+    productId: "pro-pass",
+    market: "SOLANA_DEVNET",
+    currency: "USDC",
+    amount: 4.99,
+    createdAt: new Date(nowRefMs - solMod.SOLANA_ORDER_TOKEN_MAX_AGE_MS - 60_000).toISOString(),
+    utmSource: "solana-hub",
+  });
+  const futureTok = solMod.signSolanaOrderToken({
+    orderCode: tokOrderCode,
+    productId: "pro-pass",
+    market: "SOLANA_DEVNET",
+    currency: "USDC",
+    amount: 4.99,
+    createdAt: new Date(nowRefMs + solMod.SOLANA_ORDER_TOKEN_FUTURE_SKEW_MS + 60_000).toISOString(),
+    utmSource: "solana-hub",
+  });
+  const freshBoundaryTok = solMod.signSolanaOrderToken({
+    orderCode: tokOrderCode,
+    productId: "pro-pass",
+    market: "SOLANA_DEVNET",
+    currency: "USDC",
+    amount: 4.99,
+    createdAt: new Date(nowRefMs - 60_000).toISOString(),
+    utmSource: "solana-hub",
+  });
+  check(
+    solMod.verifySolanaOrderToken(expiredTok, tokOrderCode, undefined, { nowMs: nowRefMs }) === null &&
+      solMod.verifySolanaOrderToken(futureTok, tokOrderCode, undefined, { nowMs: nowRefMs }) === null &&
+      solMod.verifySolanaOrderToken(freshBoundaryTok, tokOrderCode, undefined, { nowMs: nowRefMs }) !== null,
+    "verifySolanaOrderToken enforces 24h TTL and +5m future clock-skew bounds (rejects expired & future-dated tokens)"
+  );
+
+  // RPC retry discipline & malformed JSON-RPC envelope handling (using stubbed fetch cleanly restored in finally)
+  const realFetch = globalThis.fetch;
+  try {
+    let callsOn500 = 0;
+    globalThis.fetch = async () => {
+      callsOn500++;
+      return new Response("Internal Server Error", { status: 500 });
+    };
+    let err500 = "";
+    try {
+      await solMod.findSignaturesForReference(USDC_MINT);
+    } catch (e) {
+      err500 = e instanceof Error ? e.message : String(e);
+    }
+
+    let callsOn429 = 0;
+    globalThis.fetch = async () => {
+      callsOn429++;
+      return new Response("Too Many Requests", { status: 429 });
+    };
+    let err429 = "";
+    try {
+      await solMod.findSignaturesForReference(USDC_MINT);
+    } catch (e) {
+      err429 = e instanceof Error ? e.message : String(e);
+    }
+
+    let callsOnNullJson = 0;
+    globalThis.fetch = async () => {
+      callsOnNullJson++;
+      return new Response("null", { status: 200, headers: { "content-type": "application/json" } });
+    };
+    let errNullJson = "";
+    try {
+      await solMod.findSignaturesForReference(USDC_MINT);
+    } catch (e) {
+      errNullJson = e instanceof Error ? e.message : String(e);
+    }
+
+    check(
+      callsOn500 === 1 &&
+        err500.includes("HTTP 500") &&
+        callsOn429 === 2 &&
+        err429.includes("HTTP 429") &&
+        callsOnNullJson === 1 &&
+        errNullJson.includes("malformed JSON-RPC envelope") &&
+        !errNullJson.includes("Cannot read properties"),
+      "solanaRpcCall avoids retrying non-retryable HTTP 500, retries 429 bounded once, and handles JSON null safely"
+    );
+
+    // MCP solana_devnet_health degrades to structured fallback CallToolResult on RPC failure (never -32603 crash)
+    globalThis.fetch = async () => {
+      throw new Error("HTTP 503 from https://devnet.helius-rpc.com/?api-key=LEAKED_KEY_999");
+    };
+    const mcpHealthFallback = await mcpMod.handleMcpRequest({
+      jsonrpc: "2.0",
+      id: 101,
+      method: "tools/call",
+      params: { name: "solana_devnet_health", arguments: {} },
+    });
+    const mcpFallbackBody = mcpHealthFallback?.result?.structuredContent;
+    check(
+      !mcpHealthFallback?.error &&
+        mcpHealthFallback?.result?.isError === true &&
+        mcpFallbackBody?.ok === false &&
+        Array.isArray(mcpFallbackBody?.recentMintSignatures) &&
+        mcpFallbackBody.recentMintSignatures.length === 0 &&
+        typeof mcpFallbackBody?.error === "string" &&
+        !mcpFallbackBody.error.includes("LEAKED_KEY_999"),
+      "MCP solana_devnet_health returns structured fallback DevnetHealthReport with redacted RPC secrets on outage"
+    );
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+
+  check(
+    !pollRouteSrc.includes('searchParams.get("orderToken")') &&
+      pollRouteSrc.includes('req.headers.get("x-order-token")') &&
+      pollRouteSrc.includes("redactRpcError") &&
+      verifyRouteSrc.includes("redactRpcError") &&
+      verifyRouteSrc.includes("INVALID_PARAMS") &&
+      verifyRouteSrc.includes("RPC_UNAVAILABLE") &&
+      inspectRouteSrc.includes("redactRpcError"),
+    "Solana API routes keep orderToken header-only (no URL leakage), validate orderToken type, map RPC failures to 502, and redact RPC errors"
+  );
+
+  check(
+    solanaPageSrc.includes("safeReadJson") &&
+      solanaPageSrc.includes("pollInFlightRef") &&
+      solanaPageSrc.includes("verifyResult.explorerUrl") &&
+      solanaPageSrc.includes("min-w-0") &&
+      checkoutPageSrc.includes("safeReadJson") &&
+      checkoutPageSrc.includes("productsData.some") &&
+      checkoutPageSrc.includes("let cancelled = false") &&
+      fs.existsSync(path.join(ROOT, "src", "app", "favicon.ico")) &&
+      fs.existsSync(path.join(ROOT, "src", "app", "icon.svg")),
+    "Solana & Checkout UIs use safe JSON parsing, mobile min-w-0 overflow guards, invalid-product fallback, poll cancellation/dedupe, explorer links & favicon"
   );
 
   console.log(`\nSolana Pay-Sol & MCP Audit Summary: ${passed} passed, ${findings.length} failed.`);

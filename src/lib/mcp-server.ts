@@ -4,6 +4,7 @@ import { generateOrderCode, verifyLicenseKeyCrypto } from "./license";
 import { getProductById, getProducts } from "./seo";
 import {
   buildExplorerAddressUrl,
+  buildFallbackDevnetHealth,
   buildSolanaPayUrl,
   CIRCLE_DEVNET_FAUCET_URL,
   computePrivacyMemoTag,
@@ -11,6 +12,7 @@ import {
   fetchDevnetHealth,
   inspectDevnetTransaction,
   isValidSolanaSignature,
+  redactRpcError,
   signSolanaOrderToken,
   SOLANA_DEVNET_FAUCET_URL,
   usdToMicroUsdc,
@@ -238,8 +240,15 @@ async function executeToolCall(
 ): Promise<ReturnType<typeof makeToolResult>> {
   switch (name) {
     case "solana_devnet_health": {
-      const report = await fetchDevnetHealth();
-      return makeToolResult(report, !report.ok);
+      try {
+        const report = await fetchDevnetHealth();
+        return makeToolResult(report, !report.ok);
+      } catch (err) {
+        const fallback = buildFallbackDevnetHealth(
+          err instanceof Error ? err.message : "Solana Devnet RPC unreachable"
+        );
+        return makeToolResult(fallback, true);
+      }
     }
 
     case "create_solana_checkout_order": {
@@ -673,7 +682,7 @@ export async function handleMcpRequest(raw: unknown): Promise<JsonRpcResponse | 
       id,
       error: {
         code: -32603,
-        message: err instanceof Error ? err.message : "Internal MCP server error",
+        message: redactRpcError(err instanceof Error ? err.message : "Internal MCP server error"),
       },
     };
   }

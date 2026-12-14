@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { inspectDevnetTransaction, isValidSolanaSignature } from "@/lib/solana-devnet";
+import { inspectDevnetTransaction, isValidSolanaSignature, redactRpcError } from "@/lib/solana-devnet";
+
+export const dynamic = "force-dynamic";
 
 const NO_STORE_HEADERS = {
   "Cache-Control": "no-store",
@@ -38,7 +40,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(report, { headers: NO_STORE_HEADERS });
   } catch (err) {
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to inspect Devnet transaction" },
+      { error: redactRpcError(err instanceof Error ? err.message : "Failed to inspect Devnet transaction") },
       { status: 502, headers: NO_STORE_HEADERS }
     );
   }

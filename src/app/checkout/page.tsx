@@ -74,13 +74,26 @@ interface OrderResponse {
   };
 }
 
+async function safeReadJson<T = Record<string, unknown>>(res: Response): Promise<T | null> {
+  try {
+    const text = await res.text();
+    if (!text.trim()) return null;
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
 function CheckoutContent() {
   const searchParams = useSearchParams();
   const { locale, utmSource, activateLicense } = useApp();
   const activateLicenseRef = useRef(activateLicense);
   activateLicenseRef.current = activateLicense;
 
-  const initialProduct = searchParams.get("product") || "pro-pass";
+  const rawProductParam = (searchParams.get("product") || "").trim();
+  const initialProduct = productsData.some((p) => p.id === rawProductParam)
+    ? rawProductParam
+    : productsData[0].id;
   const rawMarketParam = (searchParams.get("market") || "VN").toUpperCase();
   const initialMarket: CheckoutMarket =
     rawMarketParam === "SOLANA_DEVNET"
@@ -115,6 +128,15 @@ function CheckoutContent() {
 
   const selectedProduct = productsData.find((p) => p.id === productId) || productsData[0];
 
+  function resetDraftOrder() {
+    setCreated(null);
+    setError("");
+    setPaidKey(null);
+    setPaidExplorerUrl(null);
+    setSolanaFeedback(null);
+    setSolanaSig("");
+  }
+
   async function handleCreateOrder(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
@@ -128,15 +150,17 @@ function CheckoutContent() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          productId,
+          productId: selectedProduct.id,
           market,
           email,
           name,
           utmSource,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Order failed");
+      const data = await safeReadJson<OrderResponse & { error?: string }>(res);
+      if (!res.ok || !data?.order) {
+        throw new Error(data?.error || `Order creation failed (HTTP ${res.status})`);
+      }
       setCreated(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create order");
@@ -160,7 +184,26 @@ function CheckoutContent() {
           ...(created.solana.orderToken ? { orderToken: created.solana.orderToken } : {}),
         }),
       });
-      const data = await res.json();
+      const data = await safeReadJson<{
+        verified?: boolean;
+        licenseKey?: string;
+        explorerUrl?: string;
+        reasonCode?: string;
+        error?: string;
+        checks?: SolanaVerifyChecks;
+        verification?: { explorerUrl?: string };
+      }>(res);
+      if (!data) {
+        setSolanaFeedback({
+          ok: false,
+          reasonCode: `HTTP_${res.status}`,
+          message:
+            locale === "vi"
+              ? `Máy chủ trả về HTTP ${res.status}. Vui lòng thử xác thực lại.`
+              : `Verification returned HTTP ${res.status}. Please retry.`,
+        });
+        return;
+      }
       if (res.ok && data.verified && data.licenseKey) {
         setPaidKey(data.licenseKey);
         setPaidExplorerUrl(data.explorerUrl || null);
@@ -180,7 +223,7 @@ function CheckoutContent() {
           reasonCode: data.reasonCode,
           message: data.error || "Transaction failed on-chain verification gates.",
           checks: data.checks,
-          explorerUrl: data.verification?.explorerUrl,
+          explorerUrl: data.verification?.explorerUrl || data.explorerUrl,
         });
       }
     } catch {
@@ -200,8 +243,12 @@ function CheckoutContent() {
     const isSolana = created.order.market === "SOLANA_DEVNET";
     const orderToken = isSolana ? created.solana.orderToken || null : null;
     const intervalMs = isSolana ? 5500 : 4000;
+    let cancelled = false;
+    let inFlight = false;
 
     const timer = setInterval(async () => {
+      if (cancelled || inFlight) return;
+      inFlight = true;
       try {
         const endpoint = isSolana
           ? `/api/solana/poll?orderCode=${encodeURIComponent(code)}`
@@ -210,7 +257,14 @@ function CheckoutContent() {
           cache: "no-store",
           headers: isSolana && orderToken ? { "x-order-token": orderToken } : undefined,
         });
-        const data = await res.json();
+        const data = await safeReadJson<{
+          status?: string;
+          licenseKey?: string;
+          license_key?: string;
+          explorerUrl?: string;
+          explorer_url?: string;
+        }>(res);
+        if (cancelled || !data) return;
         const key = data.licenseKey || data.license_key;
         if (data.status === "PAID" && key) {
           setPaidKey(key);
@@ -219,9 +273,14 @@ function CheckoutContent() {
         }
       } catch {
         // Retry silently on next tick
+      } finally {
+        inFlight = false;
       }
     }, intervalMs);
-    return () => clearInterval(timer);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
   }, [created, paidKey]);
 
   function copyText(label: string, text: string) {
@@ -292,7 +351,7 @@ function CheckoutContent() {
                       checked={productId === p.id}
                       onChange={() => {
                         setProductId(p.id);
-                        setCreated(null);
+                        resetDraftOrder();
                       }}
                     />
                     <div>
@@ -322,7 +381,7 @@ function CheckoutContent() {
                 type="button"
                 onClick={() => {
                   setMarket("VN");
-                  setCreated(null);
+                  resetDraftOrder();
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-xs font-bold transition ${
                   market === "VN"
@@ -337,7 +396,7 @@ function CheckoutContent() {
                 type="button"
                 onClick={() => {
                   setMarket("GLOBAL");
-                  setCreated(null);
+                  resetDraftOrder();
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-xs font-bold transition ${
                   market === "GLOBAL"
@@ -352,7 +411,7 @@ function CheckoutContent() {
                 type="button"
                 onClick={() => {
                   setMarket("SOLANA_DEVNET");
-                  setCreated(null);
+                  resetDraftOrder();
                 }}
                 className={`flex items-center justify-center gap-1.5 rounded-xl border px-2.5 py-2.5 text-xs font-bold transition ${
                   market === "SOLANA_DEVNET"

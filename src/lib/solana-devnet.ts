@@ -132,6 +132,8 @@ export interface SignedSolanaOrderPayload {
 
 const SOLANA_ORDER_TOKEN_CODE_RE = /^DF[A-Z0-9]{6,16}$/;
 const SOLANA_ORDER_TOKEN_MAX_LEN = 1024;
+export const SOLANA_ORDER_TOKEN_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+export const SOLANA_ORDER_TOKEN_FUTURE_SKEW_MS = 5 * 60 * 1000;
 
 /**
  * Signs a compact, 0-PII HMAC-SHA256 order token for Solana Devnet orders so serverless
@@ -183,7 +185,12 @@ export function signSolanaOrderToken(
 export function verifySolanaOrderToken(
   token: unknown,
   expectedOrderCode: string,
-  secret = appConfig.appSecret
+  secret = appConfig.appSecret,
+  options?: {
+    nowMs?: number;
+    maxAgeMs?: number;
+    maxFutureSkewMs?: number;
+  }
 ): SignedSolanaOrderPayload | null {
   if (typeof token !== "string") return null;
   const trimmed = token.trim();
@@ -219,7 +226,14 @@ export function verifySolanaOrderToken(
   if (parsed.m !== "SOLANA_DEVNET" || parsed.c !== "USDC") return null;
   if (typeof parsed.p !== "string" || !parsed.p.trim() || parsed.p.trim().length > 64) return null;
   if (typeof parsed.a !== "number" || !Number.isFinite(parsed.a) || parsed.a <= 0) return null;
-  if (typeof parsed.t !== "string" || !Number.isFinite(Date.parse(parsed.t))) return null;
+  const createdAtMs = typeof parsed.t === "string" ? Date.parse(parsed.t) : Number.NaN;
+  if (!Number.isFinite(createdAtMs)) return null;
+
+  const nowMs = options?.nowMs ?? Date.now();
+  const maxAgeMs = options?.maxAgeMs ?? SOLANA_ORDER_TOKEN_MAX_AGE_MS;
+  const maxFutureSkewMs = options?.maxFutureSkewMs ?? SOLANA_ORDER_TOKEN_FUTURE_SKEW_MS;
+  if (nowMs - createdAtMs > maxAgeMs) return null;
+  if (createdAtMs - nowMs > maxFutureSkewMs) return null;
 
   return {
     orderCode,
@@ -227,7 +241,7 @@ export function verifySolanaOrderToken(
     market: "SOLANA_DEVNET",
     currency: "USDC",
     amount: parsed.a,
-    createdAt: parsed.t,
+    createdAt: parsed.t as string,
     utmSource: typeof parsed.u === "string" && parsed.u.trim() ? parsed.u.trim().slice(0, 80) : "solana-devnet",
   };
 }
@@ -855,6 +869,9 @@ export function evaluateSolanaUsdcPayment(params: {
 // ============================================================================
 
 const RETRYABLE_RPC_STATUSES = new Set([429, 502, 503, 504]);
+const RETRYABLE_JSONRPC_CODES = new Set([429, -32005]);
+
+class NonRetryableRpcError extends Error {}
 
 function sleepMs(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -863,15 +880,23 @@ function sleepMs(ms: number): Promise<void> {
 async function solanaRpcCall<T>(
   method: string,
   params: unknown[] = [],
-  options: { timeoutMs?: number; retries?: number } = {}
+  options: { timeoutMs?: number; totalTimeoutMs?: number; retries?: number } = {}
 ): Promise<T> {
-  const timeoutMs = options.timeoutMs ?? 7_500;
+  // Keep total retry wall-time safely below Vercel's 10s default Serverless Function timeout
+  const totalTimeoutMs = options.totalTimeoutMs ?? 8_000;
+  const perAttemptCapMs = options.timeoutMs ?? 4_200;
   const retries = options.retries ?? 1;
+  const deadline = Date.now() + totalTimeoutMs;
   let lastError: Error | null = null;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
+    const remainingBeforeAttempt = deadline - Date.now();
+    if (remainingBeforeAttempt < 500) {
+      throw lastError || new Error("Solana Devnet RPC request timed out");
+    }
+    const attemptTimeoutMs = Math.min(perAttemptCapMs, remainingBeforeAttempt);
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    const timeout = setTimeout(() => controller.abort(), attemptTimeoutMs);
     try {
       const res = await fetch(appConfig.solana.rpcUrl, {
         method: "POST",
@@ -886,27 +911,40 @@ async function solanaRpcCall<T>(
         signal: controller.signal,
       });
       if (!res.ok) {
-        const statusErr = new Error(`Solana Devnet RPC HTTP ${res.status}`);
-        if (attempt < retries && RETRYABLE_RPC_STATUSES.has(res.status)) {
-          lastError = statusErr;
-          await sleepMs(350 * (attempt + 1));
-          continue;
+        const msg = `Solana Devnet RPC HTTP ${res.status}`;
+        if (!RETRYABLE_RPC_STATUSES.has(res.status)) {
+          throw new NonRetryableRpcError(msg);
         }
-        throw statusErr;
+        throw new Error(msg);
       }
-      const json = (await res.json()) as { result?: T; error?: { code?: number; message?: string } };
+
+      const rawJson: unknown = await res.json();
+      if (!rawJson || typeof rawJson !== "object" || Array.isArray(rawJson)) {
+        throw new NonRetryableRpcError("Solana Devnet RPC returned malformed JSON-RPC envelope");
+      }
+      const json = rawJson as { result?: T; error?: { code?: number; message?: string } };
       if (json.error) {
-        throw new Error(`Solana RPC error (${json.error.code ?? "unknown"}): ${json.error.message || "RPC failed"}`);
+        const rpcErrMsg = `Solana RPC error (${json.error.code ?? "unknown"}): ${json.error.message || "RPC failed"}`;
+        if (typeof json.error.code === "number" && RETRYABLE_JSONRPC_CODES.has(json.error.code)) {
+          throw new Error(rpcErrMsg);
+        }
+        throw new NonRetryableRpcError(rpcErrMsg);
       }
       return json.result as T;
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Solana Devnet RPC request failed";
-      lastError = new Error(redactRpcError(msg));
-      if (attempt < retries && !/Solana RPC error \(/.test(msg) && !/Solana Devnet RPC HTTP 4\d\d/.test(msg)) {
-        await sleepMs(350 * (attempt + 1));
-        continue;
+      const redactedErr = new Error(redactRpcError(msg));
+      lastError = redactedErr;
+
+      if (err instanceof NonRetryableRpcError || attempt >= retries) {
+        throw redactedErr;
       }
-      throw lastError;
+
+      const backoffMs = 300 * (attempt + 1);
+      if (deadline - Date.now() <= backoffMs + 600) {
+        throw redactedErr;
+      }
+      await sleepMs(backoffMs);
     } finally {
       clearTimeout(timeout);
     }

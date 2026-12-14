@@ -197,6 +197,16 @@ function writeLocalDb(data: LocalDbShape): void {
   }
 }
 
+function pruneLocalOrders(orders: OrderRecord[], maxPending = 500): OrderRecord[] {
+  // Always keep every PAID order intact so anti-replay provider_tx_id history is never lost
+  let pendingKept = 0;
+  return orders.filter((o) => {
+    if (o.status === "PAID") return true;
+    pendingKept++;
+    return pendingKept <= maxPending;
+  });
+}
+
 export async function createOrder(order: OrderRecord): Promise<OrderRecord> {
   if (hasSupabase()) {
     await supabaseFetch("orders", {
@@ -208,6 +218,7 @@ export async function createOrder(order: OrderRecord): Promise<OrderRecord> {
   }
   const db = readLocalDb();
   db.orders.unshift(order);
+  db.orders = pruneLocalOrders(db.orders);
   writeLocalDb(db);
   return order;
 }
@@ -224,6 +235,7 @@ export async function ensureLocalOrderIfMissing(order: OrderRecord): Promise<Ord
   const existing = db.orders.find((o) => o.order_code.toUpperCase() === code);
   if (existing) return existing;
   db.orders.unshift(order);
+  db.orders = pruneLocalOrders(db.orders);
   writeLocalDb(db);
   return order;
 }

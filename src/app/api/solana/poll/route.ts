@@ -5,6 +5,7 @@ import {
   buildExplorerTxUrl,
   deriveSolanaPayReference,
   findSignaturesForReference,
+  redactRpcError,
 } from "@/lib/solana-devnet";
 import {
   ORDER_CODE_REGEX,
@@ -29,9 +30,8 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const orderToken =
-      (req.headers.get("x-order-token") || req.nextUrl.searchParams.get("orderToken") || "").trim() ||
-      undefined;
+    // Accept signed orderToken strictly via header so capability tokens never leak into URL logs
+    const orderToken = (req.headers.get("x-order-token") || "").trim() || undefined;
     const order = await resolveOrRehydrateSolanaOrder(orderCode, orderToken);
     if (!order) {
       return NextResponse.json({ error: "Order not found" }, { status: 404, headers: NO_STORE_HEADERS });
@@ -116,7 +116,7 @@ export async function GET(req: NextRequest) {
       {
         status: "PENDING",
         verified: false,
-        error: err instanceof Error ? err.message : "Failed to poll Solana Devnet",
+        error: redactRpcError(err instanceof Error ? err.message : "Failed to poll Solana Devnet"),
       },
       { status: 502, headers: NO_STORE_HEADERS }
     );
