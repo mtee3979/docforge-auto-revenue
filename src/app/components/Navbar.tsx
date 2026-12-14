@@ -3,12 +3,13 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, KeyRound, Globe, BarChart3, ShoppingBag, BookOpen, Wrench, X, History, Coins } from "lucide-react";
+import { Sparkles, KeyRound, Globe, BarChart3, ShoppingBag, BookOpen, Wrench, X, History, Coins, ArrowUpRight } from "lucide-react";
 import { useApp } from "./LanguageProvider";
+import { getTierDisplayName } from "@/lib/entitlements";
 
 export function Navbar() {
   const pathname = usePathname();
-  const { locale, setLocale, isPro, proTier, licenseKey, activateLicense, clearLicense } = useApp();
+  const { locale, setLocale, isPro, tier, entitlements, licenseKey, activateLicense, clearLicense } = useApp();
   const [showKeyModal, setShowKeyModal] = useState(false);
   const [keyInput, setKeyInput] = useState("");
   const [feedback, setFeedback] = useState<{ ok: boolean; message: string } | null>(null);
@@ -33,6 +34,28 @@ export function Navbar() {
       setKeyInput("");
     }
   }
+
+  const tierPillStyle =
+    tier === "ALL"
+      ? "bg-amber-600 text-white hover:bg-amber-700"
+      : tier === "KIT"
+      ? "bg-indigo-600 text-white hover:bg-indigo-700"
+      : tier === "PRO"
+      ? "bg-emerald-600 text-white hover:bg-emerald-700"
+      : "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50";
+
+  const tierShortLabel =
+    tier === "ALL"
+      ? "ALL • Playbook"
+      : tier === "KIT"
+      ? "KIT • Career"
+      : tier === "PRO"
+      ? "PRO Active"
+      : locale === "vi"
+      ? "Nhập Key"
+      : "Enter Key";
+
+  const nextUpgradeId = entitlements.nextUpgradeProductId;
 
   return (
     <>
@@ -86,26 +109,29 @@ export function Navbar() {
                 setFeedback(null);
                 setShowKeyModal(true);
               }}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                isPro
-                  ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                  : "border border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
-              }`}
+              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${tierPillStyle}`}
             >
               <KeyRound className="h-3.5 w-3.5" />
-              {isPro
-                ? `PRO (${proTier})`
-                : locale === "vi"
-                ? "Nhập Key Pro"
-                : "Enter Pro Key"}
+              {tierShortLabel}
             </button>
 
-            {!isPro && (
+            {nextUpgradeId && (
               <Link
-                href="/checkout?product=pro-pass"
-                className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                href={`/checkout?product=${nextUpgradeId}`}
+                className="hidden rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800 sm:inline-flex sm:items-center sm:gap-1"
               >
-                {locale === "vi" ? "Nâng cấp Pro" : "Upgrade Pro"}
+                {tier === "FREE"
+                  ? locale === "vi"
+                    ? "Nâng cấp"
+                    : "Upgrade"
+                  : tier === "PRO"
+                  ? locale === "vi"
+                    ? "Lên KIT"
+                    : "Go KIT"
+                  : locale === "vi"
+                  ? "Lên ALL"
+                  : "Go ALL"}
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             )}
           </div>
@@ -135,7 +161,7 @@ export function Navbar() {
           <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900">
-                {locale === "vi" ? "Kích hoạt mã License Pro" : "Activate Pro License Key"}
+                {locale === "vi" ? "Quản lý mã License Key" : "Manage License Key"}
               </h3>
               <button
                 type="button"
@@ -148,19 +174,63 @@ export function Navbar() {
 
             {isPro ? (
               <div className="mt-4 space-y-3">
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-                  <p className="font-semibold">
-                    {locale === "vi" ? "Tài khoản đang ở chế độ PRO" : "PRO Mode is Active"} ({proTier})
+                <div
+                  className={`rounded-xl border p-4 text-sm ${
+                    tier === "ALL"
+                      ? "border-amber-200 bg-amber-50 text-amber-950"
+                      : tier === "KIT"
+                      ? "border-indigo-200 bg-indigo-50 text-indigo-950"
+                      : "border-emerald-200 bg-emerald-50 text-emerald-950"
+                  }`}
+                >
+                  <p className="font-bold">
+                    {locale === "vi" ? "Gói đang kích hoạt:" : "Active Plan:"}{" "}
+                    {getTierDisplayName(tier, locale)}
                   </p>
-                  <p className="mt-1 font-mono text-xs break-all">{licenseKey}</p>
+                  <p className="mt-1 font-mono text-xs break-all opacity-90">{licenseKey}</p>
+                  <p className="mt-2 text-xs">
+                    {locale === "vi"
+                      ? `Đã mở khóa ${entitlements.deliverableCount}/9 tài nguyên số tải ngay tại Cửa hàng.`
+                      : `Unlocked ${entitlements.deliverableCount}/9 instant digital downloads in Store.`}
+                  </p>
                 </div>
+
+                {nextUpgradeId && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+                    <p className="font-semibold text-slate-900">
+                      {tier === "PRO"
+                        ? locale === "vi"
+                          ? "Muốn thêm kiểm toán 6 mục CV, phân tích cột CSV, hóa đơn đa tiền tệ & 5 file mẫu?"
+                          : "Want 6-section ATS audit, CSV column profiler, multi-currency invoices & 5 kit files?"
+                        : locale === "vi"
+                        ? "Muốn mở khóa so khớp 5 JD, lọc dòng lỗi CSV, thi thử bấm giờ, hóa đơn HTML & đủ 9 file?"
+                        : "Want 5-JD batch match, CSV anomaly split, timed exam, standalone HTML invoices & all 9 files?"}
+                    </p>
+                    <Link
+                      href={`/checkout?product=${nextUpgradeId}`}
+                      onClick={() => setShowKeyModal(false)}
+                      className="mt-2 inline-flex items-center gap-1 font-bold text-indigo-700 hover:underline"
+                    >
+                      {tier === "PRO"
+                        ? locale === "vi"
+                          ? "Nâng cấp lên gói KIT (79k / $7.99) ->"
+                          : "Upgrade to KIT ($7.99) ->"
+                        : locale === "vi"
+                        ? "Nâng cấp lên gói ALL (129k / $12.99) ->"
+                        : "Upgrade to ALL ($12.99) ->"}
+                    </Link>
+                  </div>
+                )}
+
                 <div className="flex justify-between gap-2">
                   <Link
                     href="/store"
                     onClick={() => setShowKeyModal(false)}
                     className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
                   >
-                    {locale === "vi" ? "Tải tài nguyên Pro" : "Download Pro Files"}
+                    {locale === "vi"
+                      ? `Tải ${entitlements.deliverableCount} file tài nguyên`
+                      : `Download ${entitlements.deliverableCount} Files`}
                   </Link>
                   <button
                     type="button"
@@ -175,8 +245,8 @@ export function Navbar() {
               <form onSubmit={handleActivate} className="mt-4 space-y-3">
                 <p className="text-sm text-slate-600">
                   {locale === "vi"
-                    ? "Dán mã Key bạn nhận được sau khi thanh toán VietQR hoặc Gumroad/PayPal:"
-                    : "Paste the License Key delivered after VietQR, Gumroad, or PayPal checkout:"}
+                    ? "Dán mã License Key (PRO / KIT / ALL) bạn nhận được sau khi thanh toán VietQR, PayPal, Gumroad hoặc Solana Devnet:"
+                    : "Paste your PRO / KIT / ALL License Key delivered after VietQR, PayPal, Gumroad, or Solana Devnet checkout:"}
                 </p>
                 <input
                   type="text"
@@ -198,11 +268,11 @@ export function Navbar() {
                 )}
                 <div className="flex items-center justify-between pt-2">
                   <Link
-                    href="/checkout?product=pro-pass"
+                    href="/store"
                     onClick={() => setShowKeyModal(false)}
                     className="text-xs font-semibold text-indigo-600 hover:underline"
                   >
-                    {locale === "vi" ? "Chưa có Key? Mua ngay (49k / 4.99 USD)" : "Need a key? Buy now ($4.99)"}
+                    {locale === "vi" ? "So sánh 3 gói PRO / KIT / ALL ->" : "Compare PRO / KIT / ALL ->"}
                   </Link>
                   <button
                     type="submit"

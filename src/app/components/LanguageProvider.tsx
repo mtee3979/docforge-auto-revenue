@@ -1,6 +1,14 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import {
+  getTierDisplayName,
+  getTierEntitlements,
+  hasTierAccess,
+  normalizeTier,
+  type PlanTier,
+  type TierEntitlements,
+} from "@/lib/entitlements";
 
 export type Locale = "vi" | "en";
 
@@ -9,9 +17,12 @@ interface AppContextValue {
   setLocale: (loc: Locale) => void;
   licenseKey: string;
   proTier: string | null;
+  tier: PlanTier;
   isPro: boolean;
+  entitlements: TierEntitlements;
+  hasTier: (required: PlanTier) => boolean;
   utmSource: string;
-  activateLicense: (key: string) => Promise<{ ok: boolean; message: string }>;
+  activateLicense: (key: string) => Promise<{ ok: boolean; message: string; tier?: PlanTier }>;
   clearLicense: () => void;
   trackClientEvent: (eventType: string, toolName?: string) => void;
 }
@@ -38,7 +49,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
       const savedKey = localStorage.getItem("docforge_license_key");
       if (savedKey) {
-        fetch(`/api/license/verify?key=${encodeURIComponent(savedKey)}`)
+        fetch(`/api/license/verify?key=${encodeURIComponent(savedKey)}`, { cache: "no-store" })
           .then(async (r) => ({ ok: r.ok, status: r.status, data: await r.json().catch(() => ({})) }))
           .then(({ ok, data }) => {
             if (ok && data.valid) {
@@ -88,7 +99,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       };
     }
     try {
-      const res = await fetch(`/api/license/verify?key=${encodeURIComponent(trimmed)}`);
+      const res = await fetch(`/api/license/verify?key=${encodeURIComponent(trimmed)}`, {
+        cache: "no-store",
+      });
       const data = await res.json().catch(() => ({}));
       if (res.status >= 500) {
         return {
@@ -100,19 +113,22 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         };
       }
       if (res.ok && data.valid) {
+        const resolvedTier = normalizeTier(data.tier || "PRO");
         setLicenseKey(trimmed);
-        setProTier(data.tier || "PRO");
+        setProTier(resolvedTier);
         try {
           localStorage.setItem("docforge_license_key", trimmed);
         } catch {
           // Restricted browser storage (e.g. Safari Private mode) — keep active in session memory
         }
+        const label = getTierDisplayName(resolvedTier, locale);
         return {
           ok: true,
+          tier: resolvedTier,
           message:
             locale === "vi"
-              ? `Kích hoạt thành công gói ${data.tier}! Đã mở khóa toàn bộ tính năng Pro.`
-              : `Activated ${data.tier} plan! All Pro features are now unlocked.`,
+              ? `Kích hoạt thành công gói ${label}! Đã mở khóa quyền lợi công cụ & tài nguyên tương ứng.`
+              : `Activated ${label}! Your tier tools and downloadable kit are now unlocked.`,
         };
       }
       if (typeof data.error === "string" && /revoked/i.test(data.error)) {
@@ -161,6 +177,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }).catch(() => {});
   };
 
+  const tier = normalizeTier(proTier);
+  const entitlements = useMemo(() => getTierEntitlements(tier), [tier]);
+  const hasTier = useCallback((required: PlanTier) => hasTierAccess(tier, required), [tier]);
+
   return (
     <AppContext.Provider
       value={{
@@ -168,7 +188,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         setLocale,
         licenseKey,
         proTier,
-        isPro: Boolean(proTier),
+        tier,
+        isPro: tier !== "FREE",
+        entitlements,
+        hasTier,
         utmSource,
         activateLicense,
         clearLicense,

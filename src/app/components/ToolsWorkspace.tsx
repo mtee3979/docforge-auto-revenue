@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import QRCode from "qrcode";
 import {
   FileCheck2,
   Table2,
@@ -10,19 +11,36 @@ import {
   Download,
   Lock,
   CheckCircle2,
+  XCircle,
   Printer,
   Plus,
   Trash2,
   MessageSquarePlus,
   ShieldCheck,
+  Sparkles,
+  Copy,
+  RotateCcw,
+  Timer,
+  Save,
+  Layers,
+  Filter,
 } from "lucide-react";
 import { useApp } from "./LanguageProvider";
 import { SolanaPayQr } from "./SolanaPayQr";
+import { getTierDisplayName } from "@/lib/entitlements";
+import { buildEmvVietQrPayload } from "@/lib/vietqr-emv";
 import {
   analyzeCvAgainstJd,
+  analyzeCvBatchJds,
   cleanCsvData,
   generateStudyQuiz,
   calculateInvoiceTotals,
+  calculateMilestoneSplit,
+  formatInvoiceMoney,
+  buildInvoiceCsv,
+  buildStandaloneInvoiceHtml,
+  buildInvoiceAccountingJson,
+  type InvoiceCurrency,
   type InvoiceItem,
 } from "@/lib/tools-engine";
 
@@ -64,13 +82,33 @@ const DEFAULT_INVOICE_SOLANA_WALLET = isValidBase58SolanaPubkey(ENV_SOLANA_WALLE
 
 type ToolTab = "cv-ats" | "csv-cleaner" | "quiz-maker" | "invoice-qr";
 
+interface SavedInvoicePreset {
+  id: string;
+  label: string;
+  sellerName: string;
+  bankId: string;
+  bankAcc: string;
+  bankHolder: string;
+  currency: InvoiceCurrency;
+  taxPct: number;
+  discountPct: number;
+  depositPct: number;
+  paymentNotes: string;
+  accentColor: string;
+  items: InvoiceItem[];
+}
+
+const INVOICE_PRESETS_KEY = "docforge_invoice_presets_v1";
+
 function downloadTextFile(filename: string, content: string, mime = "text/plain;charset=utf-8") {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
@@ -80,15 +118,25 @@ SUMMARY: Final-year Engineering student skilled in Python, Excel automation, SQL
 EXPERIENCE:
 - Built automated data cleaning workflow reducing manual spreadsheet hours by 40%.
 - Designed KPI reporting sheets in Excel for 12 weekly project deliverables.
+- Responsible for weekly data checks and assisted with reporting updates.
 SKILLS: Python, Excel, SQL, TypeScript, Git, Data Analysis`;
 
 const SAMPLE_JD = `We are hiring a Junior Data & Automation Analyst.
 Required skills: Python, SQL, Excel, Power BI, ETL, Data Cleaning, REST API, Git, KPI Reporting, Stakeholder Communication, Forecasting, Automation.`;
 
+const SAMPLE_BATCH_JDS = `Junior Data & Automation Analyst
+Required: Python, SQL, Excel, Power BI, ETL, KPI Reporting, Forecasting, Git, Automation
+---
+Full-Stack TypeScript Automation Engineer
+Required: TypeScript, Next.js, React, Node.js, SQL, PostgreSQL, REST API, Git, Docker, CI/CD
+---
+Business Operations & CRM Analyst
+Required: Excel, SQL, CRM, Data Cleaning, Forecasting, KPI Reporting, Stakeholder Communication, Power BI`;
+
 const SAMPLE_CSV = `Full Name,Email,Phone,City
-  nguyen van an ,AN.NGUYEN@GMAIL.COM,+84 912 345 678,Ho Chi Minh
+  nguyen van an ,AN.NGUYEN@GMIAL.COM,+84 912 345 678,Ho Chi Minh
 nguyen van an,an.nguyen@gmail.com,0912345678,Ho Chi Minh
-TRAN THI  BINH,Binh.Tran@Outlook.com,987654321,Ha Noi
+TRAN THI  BINH,Binh.Tran@Outlok.com,987654321,Ha Noi
   le hoang nam,NAM.LE@COMPANY.VN,84-909-111-222,Da Nang
 le hoang nam,nam.le@company.vn,0909111222,Da Nang`;
 
@@ -100,15 +148,27 @@ Net Profit: Total realized revenue minus all direct infrastructure, API, payment
 Active Recall: A study method where learners actively test themselves on material instead of passively re-reading notes.
 Programmatic SEO: Generating structured, search-intent web pages from data templates to capture organic search traffic at scale.`;
 
+const ACCENT_PALETTE = [
+  { hex: "#0f172a", label: "Slate" },
+  { hex: "#065f46", label: "Emerald" },
+  { hex: "#3730a3", label: "Indigo" },
+  { hex: "#92400e", label: "Amber" },
+];
+
 export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab }) {
-  const { locale, isPro, utmSource, trackClientEvent } = useApp();
+  const { locale, isPro, tier, entitlements, hasTier, utmSource, trackClientEvent } = useApp();
+  const isKit = hasTier("KIT");
+  const isAll = hasTier("ALL");
+
   const [activeTab, setActiveTab] = useState<ToolTab>(initialTab);
 
-  // Tool 1: ATS CV state + local score progression history (retention stickiness)
+  // Tool 1: ATS CV state + local score progression history + ALL Batch Multi-JD
   const [cvText, setCvText] = useState(SAMPLE_CV);
   const [jdText, setJdText] = useState(SAMPLE_JD);
   const [atsRan, setAtsRan] = useState(true);
   const [atsHistory, setAtsHistory] = useState<Array<{ score: number; at: string }>>([]);
+  const [batchJdsText, setBatchJdsText] = useState(SAMPLE_BATCH_JDS);
+  const [copiedId, setCopiedId] = useState("");
 
   // Retention subscriber strip state
   const [subEmail, setSubEmail] = useState("");
@@ -138,30 +198,61 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
     }
   }
 
-  // Tool 2: CSV Cleaner state
+  function copyQuick(id: string, text: string) {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(""), 1600);
+  }
+
+  // Tool 2: CSV Cleaner state (including fixEmailTypos toggle + KIT key-col dedup + ALL filter/split)
   const [csvRaw, setCsvRaw] = useState(SAMPLE_CSV);
   const [csvOpts, setCsvOpts] = useState({
     deduplicate: true,
     trimSpaces: true,
     normalizeVnPhone: true,
     lowercaseEmails: true,
+    fixEmailTypos: true,
     titleCaseNames: true,
   });
+  const [dedupKeyCol, setDedupKeyCol] = useState("");
+  const [csvFilterQuery, setCsvFilterQuery] = useState("");
+  const [csvOnlyModified, setCsvOnlyModified] = useState(false);
 
-  // Tool 3: Study Quiz & Anki state
+  // Tool 3: Study Quiz & Anki state + KIT Flashcard/Retry + ALL Timed Exam
   const [notesText, setNotesText] = useState(SAMPLE_NOTES);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [ankiMode, setAnkiMode] = useState<"cloze" | "basic">("cloze");
   const [ankiDeckTag, setAnkiDeckTag] = useState("docforge study_quiz");
+  const [studyMode, setStudyMode] = useState<"quiz" | "flashcards" | "retry-missed">("quiz");
+  const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
+  const [examRunning, setExamRunning] = useState(false);
+  const [examSecondsLeft, setExamSecondsLeft] = useState(0);
+  const [examFinished, setExamFinished] = useState(false);
 
-  // Tool 4: Invoice + VietQR / Solana Devnet USDC state
+  // Tool 4: Invoice + VietQR (w/ offline NAPAS247 fallback) / Solana + KIT multi-currency/presets + ALL HTML/split
   const [sellerName, setSellerName] = useState("Nguyen Van Minh Studio");
   const [clientName, setClientName] = useState("Cong ty TNHH ABC");
   const [invoiceNo, setInvoiceNo] = useState("INV-2026-001");
+  const [invoiceCurrency, setInvoiceCurrency] = useState<InvoiceCurrency>("VND");
+  const [issueDate, setIssueDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [dueDate, setDueDate] = useState(() => {
+    const d = new Date(Date.now() + 7 * 86_400_000);
+    return d.toISOString().slice(0, 10);
+  });
+  const [depositPct, setDepositPct] = useState(50);
+  const [paymentNotes, setPaymentNotes] = useState(
+    "50% deposit before kickoff; 50% balance upon preview approval before raw source delivery. Includes 2 revision rounds."
+  );
+  const [accentColor, setAccentColor] = useState("#0f172a");
+  const [savedPresets, setSavedPresets] = useState<SavedInvoicePreset[]>([]);
+  const [presetName, setPresetName] = useState("");
+
   const [invoicePayRail, setInvoicePayRail] = useState<"vietqr" | "solana">("vietqr");
   const [bankId, setBankId] = useState("MB");
   const [bankAcc, setBankAcc] = useState("0912345678");
   const [bankHolder, setBankHolder] = useState("NGUYEN VAN MINH");
+  const [invoiceQrFallback, setInvoiceQrFallback] = useState(false);
+  const [invoiceLocalQrPng, setInvoiceLocalQrPng] = useState("");
   const [solanaWallet, setSolanaWallet] = useState(DEFAULT_INVOICE_SOLANA_WALLET);
   const [vndPerUsdc, setVndPerUsdc] = useState(25500);
   const [copiedSolanaInvoice, setCopiedSolanaInvoice] = useState(false);
@@ -172,6 +263,16 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
     { description: "Cau hinh thanh toan VietQR tu dong", qty: 1, unitPrice: 500000 },
   ]);
 
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(INVOICE_PRESETS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setSavedPresets(parsed.slice(0, 10));
+      }
+    } catch {}
+  }, []);
+
   // Self-Evolution Feedback & Auto-Error Capture state
   const [fbOpen, setFbOpen] = useState(false);
   const [fbCategory, setFbCategory] = useState<"BUG" | "FEATURE" | "UX">("FEATURE");
@@ -180,7 +281,6 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
   const [fbSent, setFbSent] = useState(false);
   const autoErrSentRef = useRef(false);
 
-  // Silent client runtime error catcher -> feeds straight into Machine 1 Self-Evolver
   useEffect(() => {
     const onError = (ev: ErrorEvent) => {
       if (autoErrSentRef.current) return;
@@ -224,27 +324,81 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
     }
   }
 
+  // Computed Tool Results (Tier-Aware!)
   const atsResult = useMemo(
-    () => (atsRan ? analyzeCvAgainstJd(cvText, jdText, isPro) : null),
-    [atsRan, cvText, jdText, isPro]
+    () => (atsRan ? analyzeCvAgainstJd(cvText, jdText, tier) : null),
+    [atsRan, cvText, jdText, tier]
   );
 
+  const atsBatchResult = useMemo(() => {
+    if (!isAll) return null;
+    const parts = batchJdsText.split(/\n---+\n/);
+    return analyzeCvBatchJds(cvText, parts, tier);
+  }, [cvText, batchJdsText, tier, isAll]);
+
   const csvResult = useMemo(
-    () => cleanCsvData(csvRaw, csvOpts, isPro),
-    [csvRaw, csvOpts, isPro]
+    () =>
+      cleanCsvData(
+        csvRaw,
+        {
+          ...csvOpts,
+          dedupKeyColumn: isKit ? dedupKeyCol : undefined,
+          filterQuery: isAll ? csvFilterQuery : undefined,
+          onlyModifiedRows: isAll ? csvOnlyModified : false,
+        },
+        tier
+      ),
+    [csvRaw, csvOpts, dedupKeyCol, csvFilterQuery, csvOnlyModified, tier, isKit, isAll]
   );
 
   const quizResult = useMemo(
-    () => generateStudyQuiz(notesText, isPro, { deckTag: ankiDeckTag }),
-    [notesText, isPro, ankiDeckTag]
+    () => generateStudyQuiz(notesText, tier, { deckTag: ankiDeckTag }),
+    [notesText, tier, ankiDeckTag]
   );
 
+  // Quiz score tracking & missed list
+  const quizStats = useMemo(() => {
+    let answered = 0;
+    let correct = 0;
+    const missedIds = new Set<number>();
+    for (const q of quizResult.questions) {
+      const pick = selectedAnswers[q.id];
+      if (pick !== undefined) {
+        answered++;
+        if (pick === q.answerIndex) correct++;
+        else missedIds.add(q.id);
+      }
+    }
+    return { answered, correct, missedIds };
+  }, [quizResult.questions, selectedAnswers]);
+
+  // Exam timer tick (ALL tier)
+  useEffect(() => {
+    if (!examRunning) return;
+    if (examSecondsLeft <= 0) {
+      setExamRunning(false);
+      setExamFinished(true);
+      return;
+    }
+    const id = setInterval(() => {
+      setExamSecondsLeft((s) => (s <= 1 ? 0 : s - 1));
+    }, 1000);
+    return () => clearInterval(id);
+  }, [examRunning, examSecondsLeft]);
+
+  const effectiveCurrency: InvoiceCurrency = isKit ? invoiceCurrency : "VND";
   const invoiceTotals = useMemo(
-    () => calculateInvoiceTotals(items, taxPct, discountPct),
-    [items, taxPct, discountPct]
+    () => calculateInvoiceTotals(items, taxPct, discountPct, effectiveCurrency),
+    [items, taxPct, discountPct, effectiveCurrency]
+  );
+
+  const milestoneSplit = useMemo(
+    () => calculateMilestoneSplit(invoiceTotals.grandTotal, depositPct, effectiveCurrency),
+    [invoiceTotals.grandTotal, depositPct, effectiveCurrency]
   );
 
   const liveInvoiceQrUrl = useMemo(() => {
+    if (effectiveCurrency !== "VND") return "";
     const safeAmount = Math.max(0, Math.round(invoiceTotals.grandTotal));
     const cleanBankId = bankId.replace(/[^a-zA-Z0-9]/g, "");
     const cleanBankAcc = bankAcc.replace(/[^a-zA-Z0-9]/g, "");
@@ -254,13 +408,53 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
     )}-compact2.png?amount=${safeAmount}&addInfo=${encodeURIComponent(
       invoiceNo.trim()
     )}&accountName=${encodeURIComponent(bankHolder.trim())}`;
-  }, [bankId, bankAcc, bankHolder, invoiceNo, invoiceTotals.grandTotal]);
+  }, [bankId, bankAcc, bankHolder, invoiceNo, invoiceTotals.grandTotal, effectiveCurrency]);
+
+  const invoiceEmvPayload = useMemo(() => {
+    if (effectiveCurrency !== "VND") return null;
+    return buildEmvVietQrPayload({
+      bankId,
+      accountNo: bankAcc,
+      amountVnd: Math.max(0, Math.round(invoiceTotals.grandTotal)),
+      memo: invoiceNo.trim(),
+    });
+  }, [bankId, bankAcc, invoiceTotals.grandTotal, invoiceNo, effectiveCurrency]);
+
+  useEffect(() => {
+    setInvoiceQrFallback(false);
+    if (!invoiceEmvPayload) {
+      setInvoiceLocalQrPng("");
+      return;
+    }
+    let active = true;
+    QRCode.toDataURL(invoiceEmvPayload, {
+      errorCorrectionLevel: "M",
+      margin: 2,
+      width: 280,
+      color: { dark: "#0f172a", light: "#ffffff" },
+    })
+      .then((url) => {
+        if (active) setInvoiceLocalQrPng(url);
+      })
+      .catch(() => {
+        if (active) setInvoiceLocalQrPng("");
+      });
+    return () => {
+      active = false;
+    };
+  }, [invoiceEmvPayload]);
 
   const invoiceUsdcAmount = useMemo(() => {
+    if (effectiveCurrency === "USD") {
+      return Number(Math.max(0, invoiceTotals.grandTotal).toFixed(2));
+    }
+    if (effectiveCurrency === "EUR") {
+      return Number(Math.max(0, invoiceTotals.grandTotal * 1.08).toFixed(2));
+    }
     const safeRate = Number.isFinite(vndPerUsdc) && vndPerUsdc > 0 ? vndPerUsdc : 25500;
     const raw = invoiceTotals.grandTotal / safeRate;
     return raw > 0 ? Number(raw.toFixed(2)) : 0;
-  }, [invoiceTotals.grandTotal, vndPerUsdc]);
+  }, [invoiceTotals.grandTotal, vndPerUsdc, effectiveCurrency]);
 
   const liveSolanaInvoiceUri = useMemo(() => {
     const wallet = solanaWallet.trim();
@@ -276,6 +470,104 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
     ];
     return `solana:${wallet}?${parts.join("&")}`;
   }, [solanaWallet, invoiceUsdcAmount, invoiceNo, sellerName]);
+
+  const invoiceExportPayload = useMemo(
+    () => ({
+      sellerName,
+      clientName,
+      invoiceNo,
+      issueDate: isKit ? issueDate : undefined,
+      dueDate: isKit ? dueDate : undefined,
+      currency: effectiveCurrency,
+      items: invoiceTotals.normalizedItems,
+      subtotal: invoiceTotals.subtotal,
+      discountPct: invoiceTotals.safeDiscountPct,
+      discountAmount: invoiceTotals.discountAmount,
+      taxPct: invoiceTotals.safeTaxPct,
+      taxAmount: invoiceTotals.taxAmount,
+      grandTotal: invoiceTotals.grandTotal,
+      depositPct: isKit ? depositPct : undefined,
+      paymentNotes: isKit ? paymentNotes : undefined,
+      paymentRail: invoicePayRail,
+      bankId,
+      bankAcc,
+      bankHolder,
+      solanaWallet,
+      usdcAmount: invoiceUsdcAmount,
+      accentColor: isAll ? accentColor : "#0f172a",
+    }),
+    [
+      sellerName,
+      clientName,
+      invoiceNo,
+      issueDate,
+      dueDate,
+      effectiveCurrency,
+      invoiceTotals,
+      depositPct,
+      paymentNotes,
+      invoicePayRail,
+      bankId,
+      bankAcc,
+      bankHolder,
+      solanaWallet,
+      invoiceUsdcAmount,
+      accentColor,
+      isKit,
+      isAll,
+    ]
+  );
+
+  function handleSaveInvoicePreset() {
+    if (!isKit) return;
+    const maxPresets = entitlements.invoice.maxSavedPresets || 5;
+    const label = presetName.trim() || `${sellerName.slice(0, 20)} (${effectiveCurrency})`;
+    const next: SavedInvoicePreset[] = [
+      {
+        id: `preset-${Date.now()}`,
+        label,
+        sellerName,
+        bankId,
+        bankAcc,
+        bankHolder,
+        currency: effectiveCurrency,
+        taxPct,
+        discountPct,
+        depositPct,
+        paymentNotes,
+        accentColor,
+        items: items.slice(0, 12),
+      },
+      ...savedPresets,
+    ].slice(0, maxPresets);
+    setSavedPresets(next);
+    setPresetName("");
+    try {
+      localStorage.setItem(INVOICE_PRESETS_KEY, JSON.stringify(next));
+    } catch {}
+  }
+
+  function handleLoadInvoicePreset(p: SavedInvoicePreset) {
+    setSellerName(p.sellerName);
+    setBankId(p.bankId);
+    setBankAcc(p.bankAcc);
+    setBankHolder(p.bankHolder);
+    setInvoiceCurrency(p.currency);
+    setTaxPct(p.taxPct);
+    setDiscountPct(p.discountPct);
+    setDepositPct(p.depositPct);
+    setPaymentNotes(p.paymentNotes);
+    if (isAll && p.accentColor) setAccentColor(p.accentColor);
+    if (Array.isArray(p.items) && p.items.length > 0) setItems(p.items);
+  }
+
+  function handleDeleteInvoicePreset(id: string) {
+    const next = savedPresets.filter((p) => p.id !== id);
+    setSavedPresets(next);
+    try {
+      localStorage.setItem(INVOICE_PRESETS_KEY, JSON.stringify(next));
+    } catch {}
+  }
 
   const tabs: Array<{ id: ToolTab; vi: string; en: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: "cv-ats", vi: "1. Chấm điểm CV ATS", en: "1. ATS Resume Scorer", icon: FileCheck2 },
@@ -294,13 +586,63 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
         trackClientEvent("tool_run", "csv-cleaner");
       }
     };
-    // Cap browser memory read at 600KB (aligned with MAX_CSV_CHARS) and reset input so re-uploading the same file works
     reader.readAsText(file.slice(0, 600_000), "UTF-8");
     e.target.value = "";
   }
 
+  const displayedQuizQuestions = useMemo(() => {
+    if (studyMode === "retry-missed" && isKit) {
+      return quizResult.questions.filter((q) => quizStats.missedIds.has(q.id));
+    }
+    return quizResult.questions;
+  }, [studyMode, isKit, quizResult.questions, quizStats.missedIds]);
+
+  const effectiveAccent = isAll ? accentColor : "#0f172a";
+
   return (
     <section id="tools" className="mx-auto max-w-6xl px-4 py-8">
+      {/* Active Tier Indicator Strip */}
+      <div className="no-print mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs shadow-xs">
+        <div className="flex flex-wrap items-center gap-2">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-bold ${
+              tier === "ALL"
+                ? "bg-amber-100 text-amber-900"
+                : tier === "KIT"
+                ? "bg-indigo-100 text-indigo-800"
+                : tier === "PRO"
+                ? "bg-emerald-100 text-emerald-800"
+                : "bg-slate-100 text-slate-700"
+            }`}
+          >
+            <Sparkles className="h-3 w-3" />
+            {locale === "vi" ? "Tầng đang kích hoạt:" : "Active Tier:"}{" "}
+            {getTierDisplayName(tier, locale)}
+          </span>
+          <span className="text-slate-500">
+            {tier === "ALL"
+              ? locale === "vi"
+                ? "Đã mở 100% tính năng cao cấp nhất của cả 4 công cụ + 9 tài nguyên."
+                : "100% flagship capabilities unlocked across all 4 tools + 9 downloads."
+              : tier === "KIT"
+              ? locale === "vi"
+                ? "Đã mở Pro + KIT (Audit CV, Profile CSV, Flashcards, Hóa đơn đa tiền tệ + 5 file)."
+                : "Pro + KIT unlocked (ATS Audit, CSV Profiler, Flashcards, Multi-Currency Invoices + 5 files)."
+              : tier === "PRO"
+              ? locale === "vi"
+                ? "Đã mở giới hạn cơ bản + bỏ watermark + 2 file. Nâng cấp KIT/ALL để mở tính năng chuyên sâu."
+                : "Core limits & watermarks removed + 2 files. Upgrade to KIT/ALL for deep power features."
+              : locale === "vi"
+              ? "Đang dùng bản Miễn phí. Mở khóa PRO (49k), KIT (79k) hoặc ALL (129k) để tăng sức mạnh công cụ."
+              : "Free tier active. Unlock PRO ($4.99), KIT ($7.99), or ALL ($12.99) for deeper capabilities."}
+          </span>
+        </div>
+        <Link href="/store" className="font-bold text-indigo-600 hover:underline">
+          {locale === "vi" ? "So sánh 4 tầng ->" : "Compare 4 tiers ->"}
+        </Link>
+      </div>
+
+      {/* Tool Tabs */}
       <div className="no-print mb-5 flex flex-wrap gap-2">
         {tabs.map((t) => {
           const Icon = t.icon;
@@ -336,8 +678,8 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               </h2>
               <p className="text-sm text-slate-600">
                 {locale === "vi"
-                  ? "Phát hiện ngay từ khóa bị thiếu so với JD và gợi ý tăng điểm vượt vòng lọc hồ sơ."
-                  : "Find missing JD keywords, quantify impact metrics, and raise your ATS match score."}
+                  ? "Phát hiện từ khóa thiếu (PRO), kiểm toán 6 mục CV & sinh câu Google XYZ (KIT), so khớp 5 JD cùng lúc & tạo Thư chào nhà tuyển dụng (ALL)."
+                  : "Full keyword gaps (PRO), 6-section audit & dynamic XYZ rewrites (KIT), 5-JD batch match & Recruiter Pitch (ALL)."}
               </p>
             </div>
             <button
@@ -345,7 +687,7 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               onClick={() => {
                 setAtsRan(true);
                 trackClientEvent("tool_run", "cv-ats");
-                const fresh = analyzeCvAgainstJd(cvText, jdText, isPro);
+                const fresh = analyzeCvAgainstJd(cvText, jdText, tier);
                 const next = [
                   { score: fresh.score, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) },
                   ...atsHistory,
@@ -366,7 +708,7 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                 {locale === "vi" ? "Lịch sử tiến độ CV của bạn:" : "Your saved CV score history:"}
               </span>
               {atsHistory.map((h, i) => (
-                <span key={i} className="rounded bg-white px-2 py-0.5 font-mono border border-slate-200">
+                <span key={i} className="rounded border border-slate-200 bg-white px-2 py-0.5 font-mono">
                   {h.score}/100 ({h.at})
                 </span>
               ))}
@@ -399,104 +741,145 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
           </div>
 
           {atsResult && (
-            <div className="mt-6 grid gap-4 border-t border-slate-100 pt-6 md:grid-cols-3">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-                <p className="text-xs font-semibold uppercase text-slate-500">
-                  {locale === "vi" ? "Điểm tổng ATS" : "ATS Match Score"}
-                </p>
-                <p
-                  className={`mt-2 text-4xl font-extrabold ${
-                    atsResult.score >= 75
-                      ? "text-emerald-600"
-                      : atsResult.score >= 50
-                      ? "text-amber-600"
-                      : "text-rose-600"
-                  }`}
-                >
-                  {atsResult.score}/100
-                </p>
-                <p className="mt-1 text-xs text-slate-600">
-                  {locale === "vi"
-                    ? `Khớp từ khóa JD: ${atsResult.keywordMatchPct}% | Số liệu định lượng: ${atsResult.metricsCount}`
-                    : `Keyword Match: ${atsResult.keywordMatchPct}% | Quantified Metrics: ${atsResult.metricsCount}`}
-                </p>
-              </div>
-
-              <div className="rounded-xl border border-slate-200 p-4">
-                <p className="text-xs font-semibold uppercase text-emerald-700">
-                  {locale === "vi"
-                    ? `Từ khóa đã khớp (${atsResult.matchedKeywords.length})`
-                    : `Matched Keywords (${atsResult.matchedKeywords.length})`}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {atsResult.matchedKeywords.slice(0, 14).map((kw) => (
-                    <span
-                      key={kw}
-                      className="rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800 border border-emerald-200"
-                    >
-                      {kw}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-slate-200 p-4">
-                <p className="text-xs font-semibold uppercase text-rose-700">
-                  {locale === "vi"
-                    ? `Từ khóa còn thiếu (${atsResult.totalMissingCount})`
-                    : `Missing Keywords (${atsResult.totalMissingCount})`}
-                </p>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {atsResult.missingKeywords.map((kw) => (
-                    <span
-                      key={kw}
-                      className="rounded-md bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-800 border border-rose-200"
-                    >
-                      {kw}
-                    </span>
-                  ))}
-                </div>
-                {atsResult.proLockedExtras && (
-                  <Link
-                    href="/checkout?product=pro-pass"
-                    className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+            <div className="mt-6 space-y-5 border-t border-slate-100 pt-6">
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+                  <p className="text-xs font-semibold uppercase text-slate-500">
+                    {locale === "vi" ? "Điểm tổng ATS" : "ATS Match Score"}
+                  </p>
+                  <p
+                    className={`mt-2 text-4xl font-extrabold ${
+                      atsResult.score >= 75
+                        ? "text-emerald-600"
+                        : atsResult.score >= 50
+                        ? "text-amber-600"
+                        : "text-rose-600"
+                    }`}
                   >
-                    <Lock className="h-3.5 w-3.5" />
+                    {atsResult.score}/100
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600">
                     {locale === "vi"
-                      ? `Mở khóa thêm ${atsResult.totalMissingCount - 5} từ khóa + mẫu viết lại (Pro)`
-                      : `Unlock ${atsResult.totalMissingCount - 5} more missing keywords + rewrite tips (Pro)`}
-                  </Link>
-                )}
+                      ? `Khớp từ khóa JD: ${atsResult.keywordMatchPct}% | Số liệu định lượng: ${atsResult.metricsCount}`
+                      : `Keyword Match: ${atsResult.keywordMatchPct}% | Quantified Metrics: ${atsResult.metricsCount}`}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 p-4">
+                  <p className="text-xs font-semibold uppercase text-emerald-700">
+                    {locale === "vi"
+                      ? `Từ khóa đã khớp (${atsResult.matchedKeywords.length})`
+                      : `Matched Keywords (${atsResult.matchedKeywords.length})`}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {atsResult.matchedKeywords.slice(0, 14).map((kw) => (
+                      <span
+                        key={kw}
+                        className="rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-800"
+                      >
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-slate-200 p-4">
+                  <p className="text-xs font-semibold uppercase text-rose-700">
+                    {locale === "vi"
+                      ? `Từ khóa còn thiếu (${atsResult.totalMissingCount})`
+                      : `Missing Keywords (${atsResult.totalMissingCount})`}
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {atsResult.missingKeywords.map((kw) => (
+                      <span
+                        key={kw}
+                        className="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-800"
+                      >
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                  {atsResult.proLockedExtras && (
+                    <Link
+                      href="/checkout?product=pro-pass"
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline"
+                    >
+                      <Lock className="h-3.5 w-3.5" />
+                      {atsResult.totalMissingCount > 5
+                        ? locale === "vi"
+                          ? `Mở khóa thêm ${atsResult.totalMissingCount - 5} từ khóa + đủ gợi ý (PRO)`
+                          : `Unlock ${atsResult.totalMissingCount - 5} more missing keywords + tips (PRO)`
+                        : locale === "vi"
+                        ? "Mở khóa đầy đủ gợi ý & xuất báo cáo (PRO)"
+                        : "Unlock full recommendations & report export (PRO)"}
+                    </Link>
+                  )}
+                </div>
               </div>
 
-              <div className="md:col-span-3 rounded-xl border border-slate-200 bg-white p-4">
-                <div className="flex items-center justify-between">
+              {/* Priority Recommendations + Tier Export Bar */}
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-bold text-slate-900">
                     {locale === "vi" ? "Đề xuất tối ưu ưu tiên" : "Priority Optimization Recommendations"}
                   </p>
-                  {isPro ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        downloadTextFile(
-                          "DocForge-ATS-Report.txt",
-                          `ATS SCORE: ${atsResult.score}/100\nMATCHED: ${atsResult.matchedKeywords.join(", ")}\nMISSING: ${atsResult.missingKeywords.join(", ")}\n\nRECOMMENDATIONS:\n- ${atsResult.suggestions.join("\n- ")}`
-                        )
-                      }
-                      className="flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      {locale === "vi" ? "Tải báo cáo (.txt)" : "Download Report (.txt)"}
-                    </button>
-                  ) : (
-                    <Link
-                      href="/checkout?product=pro-pass"
-                      className="flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
-                    >
-                      <Lock className="h-3.5 w-3.5" />
-                      {locale === "vi" ? "Mở khóa tải báo cáo đầy đủ" : "Unlock Full Report Export"}
-                    </Link>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {isPro ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadTextFile(
+                            "DocForge-ATS-Report.txt",
+                            `ATS SCORE: ${atsResult.score}/100\nMATCHED: ${atsResult.matchedKeywords.join(", ")}\nMISSING: ${atsResult.missingKeywords.join(", ")}\n\nRECOMMENDATIONS:\n- ${atsResult.suggestions.join("\n- ")}`
+                          )
+                        }
+                        className="flex items-center gap-1 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        {locale === "vi" ? "Tải .txt (PRO)" : "Export .txt (PRO)"}
+                      </button>
+                    ) : (
+                      <Link
+                        href="/checkout?product=pro-pass"
+                        className="flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                      >
+                        <Lock className="h-3.5 w-3.5" />
+                        {locale === "vi" ? "Mở khóa tải .txt (PRO)" : "Unlock .txt Export (PRO)"}
+                      </Link>
+                    )}
+                    {isKit && atsResult.markdownReport && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadTextFile(
+                            "DocForge-ATS-Action-Plan.md",
+                            atsResult.markdownReport || "",
+                            "text/markdown;charset=utf-8"
+                          )
+                        }
+                        className="flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        {locale === "vi" ? "Kế hoạch .md (KIT)" : "Action Plan .md (KIT)"}
+                      </button>
+                    )}
+                    {isAll && atsResult.jsonReport && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          downloadTextFile(
+                            "DocForge-ATS-Analysis.json",
+                            atsResult.jsonReport || "",
+                            "application/json;charset=utf-8"
+                          )
+                        }
+                        className="flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        JSON API (ALL)
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
                   {atsResult.suggestions.map((s, idx) => (
@@ -504,6 +887,219 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                   ))}
                 </ul>
               </div>
+
+              {/* KIT UPGRADE: 6-Section Audit + Weak Phrases + Dynamic XYZ Bullets */}
+              {isKit ? (
+                <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="rounded bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white">KIT</span>
+                      <h3 className="text-sm font-bold text-slate-900">
+                        {locale === "vi"
+                          ? `Kiểm toán 6 mục CV (${atsResult.sectionCoveragePct ?? 0}%) & Bộ viết lại Google XYZ`
+                          : `6-Section Structural ATS Audit (${atsResult.sectionCoveragePct ?? 0}%) & Dynamic Google XYZ Bullets`}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {atsResult.sectionAudit.map((sec) => (
+                      <div
+                        key={sec.section}
+                        className={`rounded-lg border p-2.5 text-xs ${
+                          sec.detected ? "border-emerald-200 bg-white" : "border-amber-200 bg-amber-50/70"
+                        }`}
+                      >
+                        <div className="flex items-center gap-1.5 font-bold text-slate-900">
+                          {sec.detected ? (
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                          ) : (
+                            <XCircle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                          )}
+                          {sec.section}
+                        </div>
+                        <p className="mt-1 text-[11px] text-slate-600">{sec.tip}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  {atsResult.weakPhrases.length > 0 && (
+                    <div className="rounded-lg border border-rose-200 bg-white p-3 text-xs">
+                      <p className="font-bold text-rose-800">
+                        {locale === "vi"
+                          ? `Phát hiện ${atsResult.weakPhrases.length} cụm từ thụ động cần thay:`
+                          : `Detected ${atsResult.weakPhrases.length} weak passive phrase(s):`}
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-2">
+                        {atsResult.weakPhrases.map((w) => (
+                          <span key={w.phrase} className="rounded bg-rose-50 px-2 py-1 text-[11px] text-rose-900">
+                            &quot;{w.phrase}&quot; -&gt; <strong className="text-emerald-800">{w.replacement}</strong>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {atsResult.xyzBulletTemplates.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-bold text-slate-800">
+                        {locale === "vi"
+                          ? "Mẫu dòng kinh nghiệm Google XYZ tạo theo từ khóa JD còn thiếu (bấm Copy):"
+                          : "Copy-Ready Google XYZ Rewrite Starters tailored to your missing JD keywords:"}
+                      </p>
+                      {atsResult.xyzBulletTemplates.map((bullet, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-start justify-between gap-2 rounded-lg border border-indigo-200 bg-white px-3 py-2 text-xs text-slate-800"
+                        >
+                          <span>{bullet}</span>
+                          <button
+                            type="button"
+                            onClick={() => copyQuick(`xyz-${idx}`, bullet)}
+                            className="inline-flex shrink-0 items-center gap-1 rounded bg-slate-900 px-2 py-1 text-[10px] font-semibold text-white"
+                          >
+                            <Copy className="h-3 w-3" />
+                            {copiedId === `xyz-${idx}` ? "OK" : "Copy"}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/40 p-4 text-xs">
+                  <div className="flex items-start gap-2 text-slate-700">
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+                    <div>
+                      <p className="font-bold text-indigo-950">
+                        {locale === "vi"
+                          ? "Nâng cấp tầng KIT (79k / $7.99): Kiểm toán 6 mục CV + Bắt cụm từ thụ động + Sinh mẫu Google XYZ + Xuất .md"
+                          : "KIT Upgrade ($7.99): 6-Section Structural Audit + Passive-Phrase Detector + Dynamic XYZ Rewrites + .md Plan"}
+                      </p>
+                      <p className="mt-0.5 text-slate-600">
+                        {locale === "vi"
+                          ? "Kèm bộ 3 mẫu CV chuẩn ATS Anh-Việt & 60 động từ XYZ tải ngay."
+                          : "Plus 3 bilingual EN/VI ATS Resume Templates & 60 Action Verbs Bank."}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href="/checkout?product=career-excel-bundle"
+                    className="rounded-lg bg-indigo-600 px-3 py-1.5 font-bold text-white hover:bg-indigo-700"
+                  >
+                    {locale === "vi" ? "Mở khóa KIT ->" : "Unlock KIT ->"}
+                  </Link>
+                </div>
+              )}
+
+              {/* ALL EXCLUSIVE: Multi-JD Batch Comparison + Recruiter Pitch */}
+              {isAll ? (
+                <div className="rounded-xl border border-amber-300 bg-amber-50/40 p-4 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white">ALL</span>
+                    <h3 className="text-sm font-bold text-slate-900">
+                      {locale === "vi"
+                        ? "So khớp 1 CV với tối đa 5 JD cùng lúc & Thư chào Nhà tuyển dụng"
+                        : "Multi-JD Batch Fit Matrix (up to 5 JDs) & Tailored Recruiter Pitch"}
+                    </h3>
+                  </div>
+
+                  {atsResult.recruiterPitch && (
+                    <div className="rounded-lg border border-amber-200 bg-white p-3 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="font-bold text-slate-900">
+                          {locale === "vi" ? "Đoạn mở đầu gửi Nhà tuyển dụng (tạo tự động từ điểm mạnh CV):" : "Tailored Recruiter Intro Pitch:"}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => copyQuick("pitch", atsResult.recruiterPitch || "")}
+                          className="inline-flex items-center gap-1 rounded bg-slate-900 px-2 py-1 text-[10px] font-semibold text-white"
+                        >
+                          <Copy className="h-3 w-3" />
+                          {copiedId === "pitch" ? "Copied!" : "Copy Pitch"}
+                        </button>
+                      </div>
+                      <p className="mt-1.5 leading-relaxed text-slate-700">{atsResult.recruiterPitch}</p>
+                    </div>
+                  )}
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      {locale === "vi"
+                        ? "Dán 2–5 JD cần so sánh (ngăn cách mỗi JD bằng dòng ---):"
+                        : "Paste 2–5 target JDs separated by a --- line to rank best role fit:"}
+                    </label>
+                    <textarea
+                      rows={5}
+                      value={batchJdsText}
+                      onChange={(e) => setBatchJdsText(e.target.value)}
+                      className="w-full rounded-lg border border-amber-300 bg-white p-2.5 font-mono text-xs focus:border-slate-900 focus:outline-none"
+                    />
+                  </div>
+
+                  {atsBatchResult && atsBatchResult.results.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="grid gap-2 sm:grid-cols-3">
+                        {atsBatchResult.results.map((r) => (
+                          <div
+                            key={r.index}
+                            className={`rounded-lg border p-3 text-xs ${
+                              r.index === atsBatchResult.bestMatchIndex
+                                ? "border-emerald-400 bg-emerald-50/70"
+                                : "border-slate-200 bg-white"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="truncate font-bold text-slate-900">{r.label}</span>
+                              <span className="shrink-0 rounded bg-slate-900 px-1.5 py-0.5 font-mono font-bold text-white">
+                                {r.score}/100
+                              </span>
+                            </div>
+                            {r.index === atsBatchResult.bestMatchIndex && (
+                              <span className="mt-1 inline-block rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                                {locale === "vi" ? "Khớp tốt nhất" : "Best Fit"}
+                              </span>
+                            )}
+                            <p className="mt-1.5 text-[11px] text-slate-600">
+                              Match: {r.keywordMatchPct}% ({r.matchedCount} matched / {r.missingCount} missing)
+                            </p>
+                            {r.topMissing.length > 0 && (
+                              <p className="mt-1 text-[11px] text-rose-700">
+                                Gap: {r.topMissing.join(", ")}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      {atsBatchResult.sharedMissingKeywords.length > 0 && (
+                        <p className="text-[11px] text-slate-700">
+                          <strong>{locale === "vi" ? "Từ khóa thiếu chung ở nhiều JD:" : "High-ROI keywords missing across multiple JDs:"}</strong>{" "}
+                          {atsBatchResult.sharedMissingKeywords.join(", ")}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-amber-300 bg-amber-50/40 p-4 text-xs">
+                  <div className="flex items-start gap-2 text-slate-700">
+                    <Layers className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                    <div>
+                      <p className="font-bold text-amber-950">
+                        {locale === "vi"
+                          ? "Độc quyền gói ALL (129k / $12.99): So khớp 1 CV với 5 JD cùng lúc + Thư chào nhà tuyển dụng + Xuất JSON"
+                          : "ALL Flagship ($12.99): 5-JD Batch Fit Comparison + Auto Recruiter Pitch + Structured JSON API"}
+                      </p>
+                    </div>
+                  </div>
+                  <Link
+                    href="/checkout?product=automation-blueprint"
+                    className="rounded-lg bg-slate-900 px-3 py-1.5 font-bold text-white hover:bg-slate-800"
+                  >
+                    {locale === "vi" ? "Mở khóa ALL ->" : "Unlock ALL ->"}
+                  </Link>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -519,8 +1115,8 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               </h2>
               <p className="text-sm text-slate-600">
                 {locale === "vi"
-                  ? "Tải file .csv hoặc copy-paste thẳng từ Excel -> tự lọc trùng, sửa SĐT Việt Nam, chuẩn hóa email và xuất file không lỗi font."
-                  : "Upload .csv or paste directly from Excel -> auto deduplicate, clean spaces, normalize phones/emails, export UTF-8 BOM."}
+                  ? "Không giới hạn dòng (PRO), phân tích cột & lọc trùng theo Email/SĐT + JSON (KIT), lọc tách dòng lỗi & JSON n8n/Supabase (ALL)."
+                  : "Unlimited rows (PRO), Column Quality Profiler & Key-Column Dedup + JSON (KIT), Live Filter/Anomaly Split & Automation JSON (ALL)."}
               </p>
             </div>
             <label className="cursor-pointer rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100">
@@ -535,6 +1131,7 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               { key: "trimSpaces", vi: "Xóa khoảng trắng thừa", en: "Trim extra spaces" },
               { key: "normalizeVnPhone", vi: "Chuẩn hóa SĐT VN (09x)", en: "Normalize VN phones" },
               { key: "lowercaseEmails", vi: "Chuyển Email chữ thường", en: "Lowercase emails" },
+              { key: "fixEmailTypos", vi: "Tự sửa lỗi tên miền (gmial/outlok)", en: "Fix email domain typos" },
               { key: "titleCaseNames", vi: "Viết hoa tên chuẩn", en: "Title-case names" },
             ].map((opt) => (
               <label key={opt.key} className="flex items-center gap-1.5">
@@ -548,6 +1145,53 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                 {locale === "vi" ? opt.vi : opt.en}
               </label>
             ))}
+          </div>
+
+          {/* KIT Key-Column Dedup & ALL Filter Bar */}
+          <div className="mb-3 flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
+            <label className="flex items-center gap-2 font-medium text-slate-700">
+              <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-800">KIT</span>
+              <span>{locale === "vi" ? "Khử trùng theo cột:" : "Deduplicate key:"}</span>
+              <select
+                disabled={!isKit}
+                value={isKit && csvResult.headers.includes(dedupKeyCol) ? dedupKeyCol : ""}
+                onChange={(e) => setDedupKeyCol(e.target.value)}
+                className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs disabled:opacity-50"
+              >
+                <option value="">{locale === "vi" ? "Toàn bộ dòng (Mặc định)" : "Full Row (Default)"}</option>
+                {csvResult.headers.map((h) => (
+                  <option key={h} value={h}>
+                    {h}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">ALL</span>
+              <div className="flex items-center gap-1.5">
+                <Filter className="h-3.5 w-3.5 text-slate-400" />
+                <input
+                  type="text"
+                  disabled={!isAll}
+                  value={isAll ? csvFilterQuery : ""}
+                  onChange={(e) => setCsvFilterQuery(e.target.value)}
+                  placeholder={locale === "vi" ? "Lọc dòng theo từ khóa..." : "Filter rows by keyword..."}
+                  className="w-44 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs disabled:opacity-50"
+                />
+              </div>
+              <label className="flex items-center gap-1.5 font-medium text-slate-700">
+                <input
+                  type="checkbox"
+                  disabled={!isAll}
+                  checked={isAll && csvOnlyModified}
+                  onChange={(e) => setCsvOnlyModified(e.target.checked)}
+                />
+                {locale === "vi"
+                  ? `Chỉ xem dòng đã sửa (${csvResult.modifiedRowCount})`
+                  : `Modified rows only (${csvResult.modifiedRowCount})`}
+              </label>
+            </div>
           </div>
 
           <textarea
@@ -575,7 +1219,7 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                 {locale === "vi" ? "Email đã sửa:" : "Emails fixed:"} <strong>{csvResult.emailsFixed}</strong>
               </span>
               {csvResult.emailTyposFixed > 0 && (
-                <span className="text-indigo-700 font-semibold">
+                <span className="font-semibold text-indigo-700">
                   {locale === "vi" ? "Sửa lỗi gõ tên miền:" : "Domain typos fixed:"}{" "}
                   <strong>{csvResult.emailTyposFixed}</strong>
                 </span>
@@ -589,18 +1233,62 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               )}
             </div>
 
-            <button
-              type="button"
-              disabled={csvResult.headers.length === 0}
-              onClick={() => {
-                trackClientEvent("tool_run", "csv-export");
-                downloadTextFile("DocForge-Cleaned-Excel-UTF8.csv", csvResult.csvOutputWithBom, "text/csv;charset=utf-8");
-              }}
-              className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Download className="h-3.5 w-3.5" />
-              {locale === "vi" ? "Tải file CSV chuẩn Excel" : "Download Excel-Safe CSV"}
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={csvResult.headers.length === 0}
+                onClick={() => {
+                  trackClientEvent("tool_run", "csv-export");
+                  downloadTextFile("DocForge-Cleaned-Excel-UTF8.csv", csvResult.csvOutputWithBom, "text/csv;charset=utf-8");
+                }}
+                className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Download className="h-3.5 w-3.5" />
+                {locale === "vi" ? "Tải CSV Excel" : "Download CSV"}
+              </button>
+
+              {isKit && csvResult.jsonOutput && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile("DocForge-Cleaned-Records.json", csvResult.jsonOutput || "[]", "application/json;charset=utf-8")
+                    }
+                    className="flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    JSON (KIT)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile("DocForge-CSV-Quality-Audit.md", csvResult.auditMarkdown || "", "text/markdown;charset=utf-8")
+                    }
+                    className="flex items-center gap-1 rounded-lg border border-indigo-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-50"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Audit .md (KIT)
+                  </button>
+                </>
+              )}
+
+              {isAll && csvResult.automationBundleJson && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadTextFile(
+                      "DocForge-Automation-Pipeline-Bundle.json",
+                      csvResult.automationBundleJson || "{}",
+                      "application/json;charset=utf-8"
+                    )
+                  }
+                  className="flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  Pipeline JSON (ALL)
+                </button>
+              )}
+            </div>
           </div>
 
           {csvResult.truncatedFreeLimit && (
@@ -611,35 +1299,96 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                   : `Free mode cleans up to 50 rows (your dataset has ${csvResult.originalRowCount} rows).`}
               </span>
               <Link href="/checkout?product=pro-pass" className="font-bold text-indigo-700 underline">
-                {locale === "vi" ? "Mở khóa không giới hạn" : "Unlock Unlimited Rows"}
+                {locale === "vi" ? "Mở khóa không giới hạn (PRO)" : "Unlock Unlimited Rows (PRO)"}
               </Link>
             </div>
           )}
 
-          {csvResult.headers.length > 0 && (
-            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-900 text-white">
-                  <tr>
-                    {csvResult.headers.map((h, i) => (
-                      <th key={i} className="px-3 py-2 font-semibold">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 bg-white">
-                  {csvResult.rows.slice(0, 15).map((row, rIdx) => (
-                    <tr key={rIdx}>
-                      {row.map((cell, cIdx) => (
-                        <td key={cIdx} className="px-3 py-2 text-slate-700">
-                          {cell}
+          {/* KIT Column Quality Profiler */}
+          {isKit && csvResult.columnProfiles.length > 0 ? (
+            <div className="mt-4 rounded-xl border border-indigo-200 bg-indigo-50/40 p-4">
+              <div className="mb-2 flex items-center gap-2">
+                <span className="rounded bg-indigo-600 px-2 py-0.5 text-[10px] font-bold text-white">KIT</span>
+                <h3 className="text-xs font-bold text-slate-900">
+                  {locale === "vi" ? "Phân tích chất lượng & kiểu dữ liệu từng cột" : "Per-Column Data Quality & Schema Profiler"}
+                </h3>
+              </div>
+              <div className="overflow-x-auto rounded-lg border border-indigo-200 bg-white">
+                <table className="w-full text-left text-xs">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-slate-600">
+                    <tr>
+                      <th className="px-3 py-2">Column</th>
+                      <th className="px-3 py-2">Type</th>
+                      <th className="px-3 py-2">Fill Rate</th>
+                      <th className="px-3 py-2">Empty</th>
+                      <th className="px-3 py-2">Unique</th>
+                      <th className="px-3 py-2">Sample</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {csvResult.columnProfiles.map((col) => (
+                      <tr key={col.index}>
+                        <td className="px-3 py-1.5 font-semibold text-slate-900">{col.header}</td>
+                        <td className="px-3 py-1.5">
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-700">
+                            {col.inferredType}
+                          </span>
                         </td>
+                        <td className="px-3 py-1.5 font-semibold text-emerald-700">{col.fillRatePct}%</td>
+                        <td className="px-3 py-1.5 text-slate-600">{col.emptyCount}</td>
+                        <td className="px-3 py-1.5 text-slate-700">{col.uniqueCount}</td>
+                        <td className="px-3 py-1.5 font-mono text-[11px] text-slate-500">{col.sampleValue || "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : !isKit ? (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/40 p-3.5 text-xs">
+              <span className="flex items-center gap-2 text-slate-700">
+                <Lock className="h-4 w-4 shrink-0 text-indigo-600" />
+                {locale === "vi"
+                  ? "Tầng KIT (79k) mở khóa Phân tích từng cột, Lọc trùng theo Email/SĐT, xuất JSON & Báo cáo Audit .md. Tầng ALL (129k) mở thêm Lọc/Tách dòng lỗi & Pipeline JSON."
+                  : "KIT ($7.99) unlocks Column Profiler, Key-Column Dedup (Email/Phone) & JSON/Audit .md. ALL ($12.99) adds Live Row Filter, Anomaly Split & Automation Pipeline JSON."}
+              </span>
+              <Link href="/checkout?product=career-excel-bundle" className="font-bold text-indigo-700 hover:underline">
+                {locale === "vi" ? "Xem gói KIT / ALL ->" : "Explore KIT / ALL ->"}
+              </Link>
+            </div>
+          ) : null}
+
+          {csvResult.headers.length > 0 && (
+            <div className="mt-4">
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-900 text-white">
+                    <tr>
+                      {csvResult.headers.map((h, i) => (
+                        <th key={i} className="px-3 py-2 font-semibold">
+                          {h}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 bg-white">
+                    {csvResult.rows.slice(0, 15).map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td key={cIdx} className="px-3 py-2 text-slate-700">
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-1.5 text-[11px] text-slate-500">
+                {locale === "vi"
+                  ? `Đang hiển thị ${Math.min(15, csvResult.rows.length)} / ${csvResult.rows.length} dòng sạch${csvResult.filteredOutCount > 0 ? ` (đã lọc ẩn ${csvResult.filteredOutCount} dòng)` : ""}.`
+                  : `Showing ${Math.min(15, csvResult.rows.length)} of ${csvResult.rows.length} cleaned rows${csvResult.filteredOutCount > 0 ? ` (${csvResult.filteredOutCount} filtered out)` : ""}.`}
+              </p>
             </div>
           )}
         </div>
@@ -655,42 +1404,89 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               </h2>
               <p className="text-sm text-slate-600">
                 {locale === "vi"
-                  ? "Dán ghi chú dạng 'Khái niệm: Định nghĩa' mỗi dòng -> tự sinh bài test tương tác và xuất file CSV nhập thẳng vào Anki."
-                  : "Paste 'Concept: Definition' lines -> auto-generate interactive multiple-choice quizzes and Anki CSV decks."}
+                  ? "Anki Basic/Cloze không giới hạn (PRO), Lật thẻ Flashcards & Ôn câu sai + Anki đảo chiều (KIT), Thi thử bấm giờ + Đề/Đáp án & LMS JSON (ALL)."
+                  : "Unlimited Anki Basic/Cloze (PRO), Flashcard Flip, Retry-Missed & Reversed Anki (KIT), Timed Mock Exam, Exam+Key .md & LMS JSON (ALL)."}
               </p>
             </div>
-            {isPro ? (
-              <button
-                type="button"
-                disabled={quizResult.questions.length === 0}
-                onClick={() => {
-                  trackClientEvent("tool_run", ankiMode === "cloze" ? "anki-cloze-export" : "anki-basic-export");
-                  downloadTextFile(
-                    ankiMode === "cloze" ? "DocForge-Anki-Cloze.csv" : "DocForge-Anki-Basic.csv",
-                    ankiMode === "cloze" ? quizResult.ankiClozeCsvWithBom : quizResult.ankiCsvWithBom,
-                    "text/csv;charset=utf-8"
-                  );
-                }}
-                className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Download className="h-4 w-4" />
-                {ankiMode === "cloze"
-                  ? locale === "vi"
-                    ? "Xuất Anki Cloze ({{c1::...}})"
-                    : "Export Anki Cloze (.csv)"
-                  : locale === "vi"
-                  ? "Xuất Anki Basic (Front/Back)"
-                  : "Export Anki Basic (.csv)"}
-              </button>
-            ) : (
-              <Link
-                href="/checkout?product=pro-pass"
-                className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
-              >
-                <Lock className="h-3.5 w-3.5" />
-                {locale === "vi" ? "Pro: Xuất Anki Cloze + Tags" : "Pro: Anki Cloze + Tags Export"}
-              </Link>
-            )}
+
+            <div className="flex flex-wrap gap-2">
+              {isPro ? (
+                <button
+                  type="button"
+                  disabled={quizResult.questions.length === 0}
+                  onClick={() => {
+                    trackClientEvent("tool_run", ankiMode === "cloze" ? "anki-cloze-export" : "anki-basic-export");
+                    downloadTextFile(
+                      ankiMode === "cloze" ? "DocForge-Anki-Cloze.csv" : "DocForge-Anki-Basic.csv",
+                      ankiMode === "cloze" ? quizResult.ankiClozeCsvWithBom : quizResult.ankiCsvWithBom,
+                      "text/csv;charset=utf-8"
+                    );
+                  }}
+                  className="flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  {ankiMode === "cloze" ? "Anki Cloze (PRO)" : "Anki Basic (PRO)"}
+                </button>
+              ) : (
+                <Link
+                  href="/checkout?product=pro-pass"
+                  className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  <Lock className="h-3.5 w-3.5" />
+                  {locale === "vi" ? "PRO: Xuất Anki Cloze + Tags" : "PRO: Anki Cloze + Tags Export"}
+                </Link>
+              )}
+
+              {isKit && quizResult.ankiReversedCsvWithBom && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile("DocForge-Anki-Reversed.csv", quizResult.ankiReversedCsvWithBom, "text/csv;charset=utf-8")
+                    }
+                    className="flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Reversed CSV (KIT)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile("DocForge-Study-Sheet.md", quizResult.studySheetMarkdown, "text/markdown;charset=utf-8")
+                    }
+                    className="flex items-center gap-1 rounded-lg border border-indigo-300 bg-white px-3 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-50"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Study Sheet .md (KIT)
+                  </button>
+                </>
+              )}
+
+              {isAll && quizResult.examWithAnswerKeyMarkdown && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile("DocForge-Mock-Exam-And-Key.md", quizResult.examWithAnswerKeyMarkdown, "text/markdown;charset=utf-8")
+                    }
+                    className="flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Exam + Key .md (ALL)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile("DocForge-LMS-Quiz-Deck.json", quizResult.lmsJsonOutput, "application/json;charset=utf-8")
+                    }
+                    className="flex items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-50"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    LMS JSON (ALL)
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
@@ -741,6 +1537,7 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
             onChange={(e) => {
               setNotesText(e.target.value);
               setSelectedAnswers({});
+              setFlippedCards({});
             }}
             className="w-full rounded-xl border border-slate-300 p-3 text-sm focus:border-slate-900 focus:outline-none"
           />
@@ -756,87 +1553,288 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
           </p>
 
           {quizResult.truncatedFreeLimit && (
-            <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-              {locale === "vi"
-                ? `Đã phát hiện ${quizResult.totalConceptsDetected} khái niệm. Bản miễn phí tạo 5 câu hỏi đầu — nâng cấp Pro để tạo trọn bộ và xuất Anki Cloze + Tags.`
-                : `Detected ${quizResult.totalConceptsDetected} concepts. Free plan shows 5 questions — upgrade to Pro for unlimited questions & Anki Cloze/Tags export.`}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+              <span>
+                {locale === "vi"
+                  ? `Đã phát hiện ${quizResult.totalConceptsDetected} khái niệm. Bản miễn phí tạo 5 câu hỏi đầu — nâng cấp PRO để mở trọn bộ & xuất Anki Cloze.`
+                  : `Detected ${quizResult.totalConceptsDetected} concepts. Free plan shows 5 questions — upgrade to PRO for unlimited questions & Anki export.`}
+              </span>
+              <Link href="/checkout?product=pro-pass" className="font-bold text-indigo-700 underline">
+                {locale === "vi" ? "Mở khóa PRO ->" : "Unlock PRO ->"}
+              </Link>
             </div>
           )}
 
-          <div className="mt-5 space-y-4">
-            {quizResult.questions.map((q) => {
-              const picked = selectedAnswers[q.id];
-              return (
-                <div key={q.id} className="rounded-xl border border-slate-200 p-4">
-                  <p className="font-semibold text-slate-900">
-                    Q{q.id}. {q.prompt}
-                  </p>
-                  {ankiMode === "cloze" && (
-                    <p className="mt-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 font-mono text-[11px] text-slate-600">
-                      Anki Cloze: {q.clozeText}{" "}
-                      <span className="text-indigo-600">[{quizResult.clozeTagsNormalized}]</span>
-                    </p>
-                  )}
-                  <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
-                    {q.options.map((opt, oIdx) => {
-                      const isSelected = picked === oIdx;
-                      const isCorrect = oIdx === q.answerIndex;
-                      let cls = "border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
-                      if (picked !== undefined) {
-                        if (isCorrect) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
-                        else if (isSelected) cls = "border-rose-400 bg-rose-50 text-rose-900";
-                      }
-                      return (
-                        <button
-                          key={oIdx}
-                          type="button"
-                          onClick={() => setSelectedAnswers((prev) => ({ ...prev, [q.id]: oIdx }))}
-                          className={`rounded-lg border p-2.5 text-left text-xs transition ${cls}`}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
+          {/* Live Score Bar + KIT Study Mode Switcher + ALL Timed Exam Mode */}
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-bold text-slate-900">
+                {locale === "vi" ? "Điểm hiện tại:" : "Live Score:"}{" "}
+                <span className="text-emerald-700">
+                  {quizStats.correct}/{quizResult.questions.length}
+                </span>{" "}
+                <span className="font-normal text-slate-500">
+                  ({quizStats.answered} {locale === "vi" ? "đã trả lời" : "answered"})
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedAnswers({});
+                  setFlippedCards({});
+                  setExamRunning(false);
+                  setExamFinished(false);
+                }}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-1 font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                <RotateCcw className="h-3 w-3" />
+                {locale === "vi" ? "Làm lại" : "Reset"}
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setStudyMode("quiz")}
+                className={`rounded-lg px-2.5 py-1 font-semibold ${
+                  studyMode === "quiz" ? "bg-slate-900 text-white" : "border border-slate-300 bg-white text-slate-700"
+                }`}
+              >
+                {locale === "vi" ? "Trắc nghiệm" : "Quiz"}
+              </button>
+              <button
+                type="button"
+                disabled={!isKit}
+                onClick={() => setStudyMode("flashcards")}
+                className={`rounded-lg px-2.5 py-1 font-semibold disabled:opacity-50 ${
+                  studyMode === "flashcards" ? "bg-indigo-600 text-white" : "border border-indigo-200 bg-white text-indigo-800"
+                }`}
+              >
+                {!isKit && "🔒 "}Flashcards (KIT)
+              </button>
+              <button
+                type="button"
+                disabled={!isKit}
+                onClick={() => setStudyMode("retry-missed")}
+                className={`rounded-lg px-2.5 py-1 font-semibold disabled:opacity-50 ${
+                  studyMode === "retry-missed" ? "bg-indigo-600 text-white" : "border border-indigo-200 bg-white text-indigo-800"
+                }`}
+              >
+                {!isKit && "🔒 "}
+                {locale === "vi"
+                  ? `Ôn câu sai (${quizStats.missedIds.size}) (KIT)`
+                  : `Retry Missed (${quizStats.missedIds.size}) (KIT)`}
+              </button>
+              {isAll ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (examRunning) {
+                      setExamRunning(false);
+                    } else {
+                      setSelectedAnswers({});
+                      setStudyMode("quiz");
+                      setExamFinished(false);
+                      setExamSecondsLeft(Math.max(60, quizResult.questions.length * 45));
+                      setExamRunning(true);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 font-bold text-white hover:bg-amber-700"
+                >
+                  <Timer className="h-3.5 w-3.5" />
+                  {examRunning
+                    ? `${Math.floor(examSecondsLeft / 60)}:${String(examSecondsLeft % 60).padStart(2, "0")}`
+                    : locale === "vi"
+                    ? "Thi bấm giờ (ALL)"
+                    : "Timed Exam (ALL)"}
+                </button>
+              ) : (
+                <Link
+                  href="/checkout?product=automation-blueprint"
+                  className="inline-flex items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 font-semibold text-amber-900 hover:bg-amber-100"
+                >
+                  <Lock className="h-3 w-3" />
+                  {locale === "vi" ? "Thi bấm giờ (ALL)" : "Timed Exam (ALL)"}
+                </Link>
+              )}
+            </div>
           </div>
+
+          {examFinished && isAll && (
+            <div className="mt-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950">
+              <strong>
+                {locale === "vi" ? "Hết giờ thi thử!" : "Mock Exam Finished!"}
+              </strong>{" "}
+              {locale === "vi" ? "Kết quả:" : "Final Grade:"}{" "}
+              <strong>
+                {quizStats.correct}/{quizResult.questions.length} (
+                {quizResult.questions.length > 0
+                  ? Math.round((quizStats.correct / quizResult.questions.length) * 100)
+                  : 0}
+                %)
+              </strong>
+            </div>
+          )}
+
+          {/* Flashcards Flip View (KIT+) */}
+          {studyMode === "flashcards" && isKit ? (
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              {quizResult.questions.map((q) => {
+                const flipped = Boolean(flippedCards[q.id]);
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => setFlippedCards((prev) => ({ ...prev, [q.id]: !prev[q.id] }))}
+                    className={`rounded-xl border p-4 text-left transition ${
+                      flipped
+                        ? "border-indigo-400 bg-indigo-50/70"
+                        : "border-slate-200 bg-white hover:border-slate-400"
+                    }`}
+                  >
+                    <p className="text-[10px] font-bold uppercase text-slate-400">
+                      Card #{q.id} • {flipped ? "BACK (Definition)" : "FRONT (Click to flip)"}
+                    </p>
+                    <p className="mt-2 text-sm font-bold text-slate-900">
+                      {flipped ? q.explanation : q.concept}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="mt-5 space-y-4">
+              {studyMode === "retry-missed" && displayedQuizQuestions.length === 0 && (
+                <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-xs font-semibold text-emerald-800">
+                  {locale === "vi"
+                    ? "Chưa có câu nào sai! Hãy làm bài ở chế độ Trắc nghiệm hoặc chọn lại toàn bộ câu hỏi."
+                    : "Zero missed questions right now! Answer questions in Quiz mode first or switch back to all questions."}
+                </p>
+              )}
+              {displayedQuizQuestions.map((q) => {
+                const picked = selectedAnswers[q.id];
+                return (
+                  <div key={q.id} className="rounded-xl border border-slate-200 p-4">
+                    <p className="font-semibold text-slate-900">
+                      Q{q.id}. {q.prompt}
+                    </p>
+                    {ankiMode === "cloze" && (
+                      <p className="mt-1.5 rounded-lg bg-slate-50 px-2.5 py-1.5 font-mono text-[11px] text-slate-600">
+                        Anki Cloze: {q.clozeText}{" "}
+                        <span className="text-indigo-600">[{quizResult.clozeTagsNormalized}]</span>
+                      </p>
+                    )}
+                    <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                      {q.options.map((opt, oIdx) => {
+                        const isSelected = picked === oIdx;
+                        const isCorrect = oIdx === q.answerIndex;
+                        let cls = "border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
+                        if (picked !== undefined) {
+                          if (isCorrect) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+                          else if (isSelected) cls = "border-rose-400 bg-rose-50 text-rose-900";
+                        }
+                        return (
+                          <button
+                            key={oIdx}
+                            type="button"
+                            onClick={() => setSelectedAnswers((prev) => ({ ...prev, [q.id]: oIdx }))}
+                            className={`rounded-lg border p-2.5 text-left text-xs transition ${cls}`}
+                          >
+                            {opt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
-      {/* ================= TOOL 4: FREELANCE INVOICE + VIETQR ================= */}
+      {/* ================= TOOL 4: FREELANCE INVOICE + VIETQR / SOLANA ================= */}
       {activeTab === "invoice-qr" && (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="no-print mb-5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-xl font-bold text-slate-900">
-                {locale === "vi" ? "Tạo Báo giá / Hóa đơn PDF gắn mã VietQR tự động" : "Freelance Invoice & Quotation PDF + Live VietQR"}
+                {locale === "vi" ? "Tạo Báo giá / Hóa đơn PDF gắn mã VietQR & Solana tự động" : "Freelance Invoice & Quotation PDF + Live VietQR / Solana"}
               </h2>
               <p className="text-sm text-slate-600">
                 {locale === "vi"
-                  ? "Điền hạng mục & số tài khoản của bạn -> xuất PDF chuyên nghiệp gửi khách quét QR thanh toán ngay."
-                  : "Enter line items & bank details -> print clean PDF invoice with embedded VietQR code."}
+                  ? "PDF sạch không watermark (PRO), Đa tiền tệ VND/USD/EUR + Lưu mẫu Studio + CSV (KIT), Tải Hóa đơn HTML gửi khách + Chia cọc 50/50 + JSON kế toán (ALL)."
+                  : "Watermark-free PDF (PRO), Multi-currency VND/USD/EUR + Saved Presets + CSV (KIT), Standalone Branded HTML Invoice + 50/50 Split + Accounting JSON (ALL)."}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                trackClientEvent("tool_run", "invoice-print");
-                window.print();
-              }}
-              className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
-            >
-              <Printer className="h-4 w-4" />
-              {locale === "vi" ? "In / Lưu PDF" : "Print / Save PDF"}
-            </button>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  trackClientEvent("tool_run", "invoice-print");
+                  window.print();
+                }}
+                className="flex items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+              >
+                <Printer className="h-4 w-4" />
+                {locale === "vi" ? "In / Lưu PDF" : "Print / Save PDF"}
+              </button>
+              {isKit && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    downloadTextFile(
+                      `${invoiceNo || "DocForge-Invoice"}.csv`,
+                      buildInvoiceCsv(invoiceExportPayload),
+                      "text/csv;charset=utf-8"
+                    )
+                  }
+                  className="flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  CSV (KIT)
+                </button>
+              )}
+              {isAll && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile(
+                        `${invoiceNo || "DocForge-Invoice"}.html`,
+                        buildStandaloneInvoiceHtml(invoiceExportPayload),
+                        "text/html;charset=utf-8"
+                      )
+                    }
+                    className="flex items-center gap-1 rounded-lg bg-amber-600 px-3 py-2 text-xs font-semibold text-white hover:bg-amber-700"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    HTML (ALL)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      downloadTextFile(
+                        `${invoiceNo || "DocForge-Invoice"}.json`,
+                        buildInvoiceAccountingJson(invoiceExportPayload),
+                        "application/json;charset=utf-8"
+                      )
+                    }
+                    className="flex items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-amber-900 hover:bg-amber-50"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    JSON (ALL)
+                  </button>
+                </>
+              )}
+            </div>
           </div>
 
           <div className="no-print mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs">
-            <span className="font-semibold text-slate-700">
-              {locale === "vi" ? "Cổng QR gắn lên Hóa đơn:" : "Embedded Invoice Payment QR:"}
-            </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-slate-700">
+                {locale === "vi" ? "Cổng QR:" : "Payment QR:"}
+              </span>
               <button
                 type="button"
                 onClick={() => setInvoicePayRail("vietqr")}
@@ -860,9 +1858,99 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                 Solana Pay Devnet (USDC)
               </button>
             </div>
+
+            {/* KIT Multi-Currency & ALL Brand Accent Swatches */}
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-1.5 font-semibold text-slate-700">
+                <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-bold text-indigo-800">KIT</span>
+                <select
+                  disabled={!isKit}
+                  value={effectiveCurrency}
+                  onChange={(e) => setInvoiceCurrency(e.target.value as InvoiceCurrency)}
+                  className="rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs disabled:opacity-50"
+                >
+                  <option value="VND">VND (₫)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                </select>
+              </label>
+
+              {isAll && (
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">ALL</span>
+                  {ACCENT_PALETTE.map((c) => (
+                    <button
+                      key={c.hex}
+                      type="button"
+                      title={c.label}
+                      onClick={() => setAccentColor(c.hex)}
+                      className={`h-5 w-5 rounded-full border-2 ${
+                        accentColor === c.hex ? "border-slate-900 scale-110" : "border-white"
+                      }`}
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
-          <div className="no-print mb-6 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-3">
+          {/* KIT Saved Presets Manager */}
+          {isKit && (
+            <div className="no-print mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-200 bg-indigo-50/40 px-3.5 py-2.5 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded bg-indigo-600 px-1.5 py-0.5 text-[10px] font-bold text-white">KIT</span>
+                <span className="font-semibold text-slate-800">
+                  {locale === "vi" ? "Mẫu Studio đã lưu:" : "Saved Studio Presets:"}
+                </span>
+                {savedPresets.length === 0 ? (
+                  <span className="text-slate-500">{locale === "vi" ? "Chưa có mẫu nào" : "None yet"}</span>
+                ) : (
+                  savedPresets.map((p) => (
+                    <span
+                      key={p.id}
+                      className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-white px-2 py-0.5"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => handleLoadInvoicePreset(p)}
+                        className="font-semibold text-indigo-800 hover:underline"
+                      >
+                        {p.label}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteInvoicePreset(p.id)}
+                        className="text-slate-400 hover:text-rose-600"
+                        title="Delete preset"
+                      >
+                        ×
+                      </button>
+                    </span>
+                  ))
+                )}
+              </div>
+              <div className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  value={presetName}
+                  onChange={(e) => setPresetName(e.target.value)}
+                  placeholder={locale === "vi" ? "Tên mẫu..." : "Preset name..."}
+                  className="w-32 rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs"
+                />
+                <button
+                  type="button"
+                  onClick={handleSaveInvoicePreset}
+                  className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1 font-semibold text-white hover:bg-indigo-700"
+                >
+                  <Save className="h-3 w-3" />
+                  {locale === "vi" ? "Lưu mẫu" : "Save"}
+                </button>
+              </div>
+            </div>
+          )}
+
+          <div className="no-print mb-4 grid gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-3">
             <input
               value={sellerName}
               onChange={(e) => setSellerName(e.target.value)}
@@ -921,6 +2009,48 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                 />
               </>
             )}
+
+            {/* KIT Dates, Deposit % & Terms */}
+            {isKit && (
+              <>
+                <label className="text-xs text-slate-600">
+                  {locale === "vi" ? "Ngày lập:" : "Issue Date:"}
+                  <input
+                    type="date"
+                    value={issueDate}
+                    onChange={(e) => setIssueDate(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  />
+                </label>
+                <label className="text-xs text-slate-600">
+                  {locale === "vi" ? "Hạn thanh toán:" : "Due Date:"}
+                  <input
+                    type="date"
+                    value={dueDate}
+                    onChange={(e) => setDueDate(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  />
+                </label>
+                <label className="text-xs text-slate-600">
+                  {locale === "vi" ? "Tỷ lệ đặt cọc (%):" : "Deposit Milestone (%):"}
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    value={depositPct}
+                    onChange={(e) => setDepositPct(Number(e.target.value))}
+                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                  />
+                </label>
+                <textarea
+                  rows={2}
+                  value={paymentNotes}
+                  onChange={(e) => setPaymentNotes(e.target.value)}
+                  placeholder={locale === "vi" ? "Điều khoản thanh toán & phạm vi công việc..." : "Payment terms & revision policy..."}
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:col-span-3"
+                />
+              </>
+            )}
           </div>
 
           <div className="no-print mb-4 space-y-2">
@@ -949,7 +2079,7 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
                 <input
                   type="number"
                   min={0}
-                  step={50000}
+                  step={effectiveCurrency === "VND" ? 50000 : 10}
                   className="col-span-3 rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
                   value={item.unitPrice}
                   onChange={(e) =>
@@ -971,7 +2101,10 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
               <button
                 type="button"
                 onClick={() =>
-                  setItems((prev) => [...prev, { description: "Hang muc moi", qty: 1, unitPrice: 300000 }])
+                  setItems((prev) => [
+                    ...prev,
+                    { description: "Hang muc moi", qty: 1, unitPrice: effectiveCurrency === "VND" ? 300000 : 50 },
+                  ])
                 }
                 className="flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
@@ -1006,131 +2139,203 @@ export function ToolsWorkspace({ initialTab = "cv-ats" }: { initialTab?: ToolTab
           </div>
 
           {/* Printable Preview Sheet */}
-          <div className="rounded-xl border border-slate-300 bg-white p-6">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+          <div className="overflow-hidden rounded-xl border border-slate-300 bg-white">
+            <div
+              className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 p-6"
+              style={isAll ? { backgroundColor: effectiveAccent, color: "#ffffff" } : undefined}
+            >
               <div>
-                <p className="text-xl font-extrabold text-slate-900">{sellerName}</p>
-                <p className="mt-1 text-xs text-slate-500">
-                  {locale === "vi" ? "Khách hàng:" : "Billed to:"} <strong className="text-slate-800">{clientName}</strong>
+                <p className={`text-xl font-extrabold ${isAll ? "text-white" : "text-slate-900"}`}>{sellerName}</p>
+                <p className={`mt-1 text-xs ${isAll ? "text-white/85" : "text-slate-500"}`}>
+                  {locale === "vi" ? "Khách hàng:" : "Billed to:"}{" "}
+                  <strong className={isAll ? "text-white" : "text-slate-800"}>{clientName}</strong>
                 </p>
               </div>
               <div className="text-right">
-                <p className="text-sm font-bold uppercase tracking-wider text-slate-900">INVOICE / QUOTATION</p>
-                <p className="font-mono text-xs text-slate-600">{invoiceNo}</p>
-              </div>
-            </div>
-
-            <table className="mt-4 w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                  <th className="py-2">{locale === "vi" ? "Hạng mục" : "Description"}</th>
-                  <th className="py-2 text-right">{locale === "vi" ? "SL" : "Qty"}</th>
-                  <th className="py-2 text-right">{locale === "vi" ? "Đơn giá" : "Unit Price"}</th>
-                  <th className="py-2 text-right">{locale === "vi" ? "Thành tiền" : "Amount"}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {invoiceTotals.normalizedItems.map((it, idx) => (
-                  <tr key={idx}>
-                    <td className="py-2.5 text-slate-800">{it.description}</td>
-                    <td className="py-2.5 text-right text-slate-700">{it.qty}</td>
-                    <td className="py-2.5 text-right text-slate-700">{it.unitPrice.toLocaleString("vi-VN")}</td>
-                    <td className="py-2.5 text-right font-semibold text-slate-900">
-                      {it.lineTotal.toLocaleString("vi-VN")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-6 border-t border-slate-200 pt-4">
-              <div>
-                {invoicePayRail === "vietqr" && liveInvoiceQrUrl && (
-                  <div className="flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={liveInvoiceQrUrl}
-                      alt="VietQR Payment"
-                      className="h-32 w-32 rounded-lg border border-slate-200 object-contain"
-                    />
-                    <div className="text-xs text-slate-600">
-                      <p className="font-bold text-slate-900">VietQR Auto Payment</p>
-                      <p>Bank: {bankId} — {bankAcc}</p>
-                      <p>Holder: {bankHolder}</p>
-                      <p>Memo: {invoiceNo}</p>
-                    </div>
-                  </div>
-                )}
-                {invoicePayRail === "solana" && liveSolanaInvoiceUri && (
-                  <div className="flex items-center gap-3">
-                    <SolanaPayQr uri={liveSolanaInvoiceUri} size={132} label="Solana Pay Devnet USDC Invoice QR" />
-                    <div className="text-xs text-slate-600">
-                      <p className="font-bold text-emerald-900">Solana Pay Devnet (USDC)</p>
-                      <p className="font-mono text-[11px]">
-                        Wallet: {solanaWallet.slice(0, 6)}...{solanaWallet.slice(-6)}
-                      </p>
-                      <p className="font-mono font-bold text-emerald-700">
-                        Amount: {invoiceUsdcAmount.toFixed(2)} USDC (Devnet)
-                      </p>
-                      <p className="font-mono text-[11px]">SPL Memo: {invoiceNo}</p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          navigator.clipboard?.writeText(liveSolanaInvoiceUri).catch(() => {});
-                          setCopiedSolanaInvoice(true);
-                          setTimeout(() => setCopiedSolanaInvoice(false), 1600);
-                        }}
-                        className="no-print mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:underline"
-                      >
-                        {copiedSolanaInvoice ? "Copied Solana Pay URI!" : "Copy Solana Pay URI"}
-                      </button>
-                    </div>
-                  </div>
-                )}
-                {invoicePayRail === "solana" && !liveSolanaInvoiceUri && (
-                  <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-                    Enter a valid 32-byte Base58 Solana wallet address to render the Solana Pay Devnet QR.
+                <p className={`text-sm font-bold uppercase tracking-wider ${isAll ? "text-white" : "text-slate-900"}`}>
+                  INVOICE / QUOTATION
+                </p>
+                <p className={`font-mono text-xs ${isAll ? "text-white/90" : "text-slate-600"}`}>{invoiceNo}</p>
+                {isKit && (
+                  <p className={`mt-1 text-[11px] ${isAll ? "text-white/80" : "text-slate-500"}`}>
+                    {issueDate} -&gt; {dueDate}
                   </p>
                 )}
               </div>
-
-              <div className="w-60 space-y-1 text-sm">
-                <div className="flex justify-between text-slate-600">
-                  <span>Subtotal:</span>
-                  <span>{invoiceTotals.subtotal.toLocaleString("vi-VN")} VNĐ</span>
-                </div>
-                {invoiceTotals.discountAmount > 0 && (
-                  <div className="flex justify-between text-slate-600">
-                    <span>Discount ({invoiceTotals.safeDiscountPct}%):</span>
-                    <span>-{invoiceTotals.discountAmount.toLocaleString("vi-VN")} VNĐ</span>
-                  </div>
-                )}
-                {invoiceTotals.taxAmount > 0 && (
-                  <div className="flex justify-between text-slate-600">
-                    <span>VAT ({invoiceTotals.safeTaxPct}%):</span>
-                    <span>{invoiceTotals.taxAmount.toLocaleString("vi-VN")} VNĐ</span>
-                  </div>
-                )}
-                <div className="flex justify-between border-t border-slate-300 pt-2 text-base font-extrabold text-slate-900">
-                  <span>TOTAL:</span>
-                  <span>{invoiceTotals.grandTotal.toLocaleString("vi-VN")} VNĐ</span>
-                </div>
-              </div>
             </div>
 
-            {!isPro ? (
-              <div className="mt-4 flex items-center justify-between border-t border-dashed border-slate-200 pt-3 text-[11px] text-slate-400">
-                <span>Generated free with DocForge AI (Upgrade Pro to remove watermark)</span>
-                <Link href="/checkout?product=pro-pass" className="no-print font-semibold text-indigo-600 hover:underline">
-                  {locale === "vi" ? "Bỏ watermark ->" : "Remove watermark ->"}
-                </Link>
+            <div className="p-6">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
+                    <th className="py-2">{locale === "vi" ? "Hạng mục" : "Description"}</th>
+                    <th className="py-2 text-right">{locale === "vi" ? "SL" : "Qty"}</th>
+                    <th className="py-2 text-right">{locale === "vi" ? "Đơn giá" : "Unit Price"}</th>
+                    <th className="py-2 text-right">{locale === "vi" ? "Thành tiền" : "Amount"}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {invoiceTotals.normalizedItems.map((it, idx) => (
+                    <tr key={idx}>
+                      <td className="py-2.5 text-slate-800">{it.description}</td>
+                      <td className="py-2.5 text-right text-slate-700">{it.qty}</td>
+                      <td className="py-2.5 text-right text-slate-700">
+                        {formatInvoiceMoney(it.unitPrice, effectiveCurrency)}
+                      </td>
+                      <td className="py-2.5 text-right font-semibold text-slate-900">
+                        {formatInvoiceMoney(it.lineTotal, effectiveCurrency)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+
+              <div className="mt-6 flex flex-wrap items-end justify-between gap-6 border-t border-slate-200 pt-4">
+                <div>
+                  {invoicePayRail === "vietqr" && effectiveCurrency === "VND" && (liveInvoiceQrUrl || invoiceLocalQrPng) && (
+                    <div className="flex items-center gap-3">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={invoiceQrFallback && invoiceLocalQrPng ? invoiceLocalQrPng : liveInvoiceQrUrl || invoiceLocalQrPng}
+                        alt="VietQR Payment"
+                        onError={() => {
+                          if (invoiceLocalQrPng) setInvoiceQrFallback(true);
+                        }}
+                        className="h-32 w-32 rounded-lg border border-slate-200 bg-white object-contain p-1"
+                      />
+                      <div className="text-xs text-slate-600">
+                        <p className="font-bold text-slate-900">VietQR Auto Payment</p>
+                        <p>Bank: {bankId} — {bankAcc}</p>
+                        <p>Holder: {bankHolder}</p>
+                        <p>Memo: {invoiceNo}</p>
+                        {invoiceLocalQrPng && (
+                          <button
+                            type="button"
+                            onClick={() => setInvoiceQrFallback((v) => !v)}
+                            className="no-print mt-1 text-[10px] font-semibold text-indigo-600 hover:underline"
+                          >
+                            {invoiceQrFallback ? "Use VietQR.io" : "Switch to Offline NAPAS247 QR"}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                  {invoicePayRail === "vietqr" && effectiveCurrency !== "VND" && (
+                    <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                      {locale === "vi"
+                        ? `Hóa đơn ${effectiveCurrency}: chuyển sang cổng Solana Pay (USDC) hoặc đính kèm link PayPal/Wise trong Ghi chú.`
+                        : `${effectiveCurrency} invoice: switch to Solana Pay (USDC) or include PayPal/Wise details in Terms & Notes.`}
+                    </p>
+                  )}
+                  {invoicePayRail === "solana" && liveSolanaInvoiceUri && (
+                    <div className="flex items-center gap-3">
+                      <SolanaPayQr uri={liveSolanaInvoiceUri} size={132} label="Solana Pay Devnet USDC Invoice QR" />
+                      <div className="text-xs text-slate-600">
+                        <p className="font-bold text-emerald-900">Solana Pay Devnet (USDC)</p>
+                        <p className="font-mono text-[11px]">
+                          Wallet: {solanaWallet.slice(0, 6)}...{solanaWallet.slice(-6)}
+                        </p>
+                        <p className="font-mono font-bold text-emerald-700">
+                          Amount: {invoiceUsdcAmount.toFixed(2)} USDC (Devnet)
+                        </p>
+                        <p className="font-mono text-[11px]">SPL Memo: {invoiceNo}</p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(liveSolanaInvoiceUri).catch(() => {});
+                            setCopiedSolanaInvoice(true);
+                            setTimeout(() => setCopiedSolanaInvoice(false), 1600);
+                          }}
+                          className="no-print mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-700 hover:underline"
+                        >
+                          {copiedSolanaInvoice ? "Copied Solana Pay URI!" : "Copy Solana Pay URI"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                  {invoicePayRail === "solana" && !liveSolanaInvoiceUri && (
+                    <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+                      Enter a valid 32-byte Base58 Solana wallet address to render the Solana Pay Devnet QR.
+                    </p>
+                  )}
+                </div>
+
+                <div className="w-64 space-y-1 text-sm">
+                  <div className="flex justify-between text-slate-600">
+                    <span>Subtotal:</span>
+                    <span>{formatInvoiceMoney(invoiceTotals.subtotal, effectiveCurrency)}</span>
+                  </div>
+                  {invoiceTotals.discountAmount > 0 && (
+                    <div className="flex justify-between text-slate-600">
+                      <span>Discount ({invoiceTotals.safeDiscountPct}%):</span>
+                      <span>-{formatInvoiceMoney(invoiceTotals.discountAmount, effectiveCurrency)}</span>
+                    </div>
+                  )}
+                  {invoiceTotals.taxAmount > 0 && (
+                    <div className="flex justify-between text-slate-600">
+                      <span>VAT ({invoiceTotals.safeTaxPct}%):</span>
+                      <span>{formatInvoiceMoney(invoiceTotals.taxAmount, effectiveCurrency)}</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between border-t border-slate-300 pt-2 text-base font-extrabold text-slate-900">
+                    <span>TOTAL:</span>
+                    <span>{formatInvoiceMoney(invoiceTotals.grandTotal, effectiveCurrency)}</span>
+                  </div>
+                </div>
               </div>
-            ) : (
-              <div className="no-print mt-3 flex items-center gap-1 text-xs font-medium text-emerald-700">
-                <CheckCircle2 className="h-4 w-4" />
-                {locale === "vi" ? "Bản Pro sạch — Đã bỏ watermark khi in PDF" : "Clean Pro Export — Watermark removed"}
-              </div>
-            )}
+
+              {/* ALL Auto Milestone Split + KIT Terms */}
+              {isAll && depositPct > 0 && depositPct < 100 && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50/60 px-4 py-2.5 text-xs text-amber-950">
+                  <span>
+                    <strong>{locale === "vi" ? "Chia đợt thanh toán (ALL):" : "Milestone Split (ALL):"}</strong>{" "}
+                    {locale === "vi" ? "Đặt cọc" : "Deposit"} ({milestoneSplit.depositPct}%):{" "}
+                    <strong>{formatInvoiceMoney(milestoneSplit.depositAmount, effectiveCurrency)}</strong>
+                  </span>
+                  <span>
+                    {locale === "vi" ? "Bàn giao cuối" : "Final Balance"} ({100 - milestoneSplit.depositPct}%):{" "}
+                    <strong>{formatInvoiceMoney(milestoneSplit.balanceAmount, effectiveCurrency)}</strong>
+                  </span>
+                </div>
+              )}
+
+              {isKit && paymentNotes.trim() && (
+                <div className="mt-4 rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
+                  <p className="font-bold text-slate-800">{locale === "vi" ? "Điều khoản & Ghi chú:" : "Terms & Notes:"}</p>
+                  <p className="mt-1 whitespace-pre-line">{paymentNotes}</p>
+                </div>
+              )}
+
+              {!isPro ? (
+                <div className="mt-4 flex items-center justify-between border-t border-dashed border-slate-200 pt-3 text-[11px] text-slate-400">
+                  <span>Generated free with DocForge AI (Upgrade Pro to remove watermark)</span>
+                  <Link href="/checkout?product=pro-pass" className="no-print font-semibold text-indigo-600 hover:underline">
+                    {locale === "vi" ? "Bỏ watermark (PRO) ->" : "Remove watermark (PRO) ->"}
+                  </Link>
+                </div>
+              ) : (
+                <div className="no-print mt-3 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-emerald-700">
+                  <span className="flex items-center gap-1">
+                    <CheckCircle2 className="h-4 w-4" />
+                    {locale === "vi" ? `Bản ${tier} sạch — Đã bỏ watermark khi in PDF` : `Clean ${tier} Export — Watermark removed`}
+                  </span>
+                  {!isAll && (
+                    <Link
+                      href={`/checkout?product=${isKit ? "automation-blueprint" : "career-excel-bundle"}`}
+                      className="font-semibold text-indigo-600 hover:underline"
+                    >
+                      {isKit
+                        ? locale === "vi"
+                          ? "Lên ALL để tải Hóa đơn HTML độc lập & chia cọc 50/50 ->"
+                          : "Go ALL for standalone branded HTML invoice & 50/50 split ->"
+                        : locale === "vi"
+                        ? "Lên KIT để dùng VND/USD/EUR, lưu mẫu Studio & xuất CSV ->"
+                        : "Go KIT for multi-currency, saved studio presets & CSV ->"}
+                    </Link>
+                  )}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}

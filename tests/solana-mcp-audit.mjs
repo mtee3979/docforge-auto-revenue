@@ -805,7 +805,10 @@ async function runAudit() {
     jsonrpc: "2.0",
     id: 5,
     method: "tools/call",
-    params: { name: "verify_license_key", arguments: { licenseKey: testProKey.slice(0, -1) + "0" } },
+    params: {
+      name: "verify_license_key",
+      arguments: { licenseKey: testProKey.slice(0, -1) + (testProKey.endsWith("0") ? "1" : "0") },
+    },
   });
   check(
     verifyKeyRes?.result?.structuredContent?.valid === true &&

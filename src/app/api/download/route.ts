@@ -12,7 +12,13 @@ const SECURITY_HEADERS = {
 
 export async function GET(req: NextRequest) {
   const id = (req.nextUrl.searchParams.get("id") || "").trim();
-  const key = (req.nextUrl.searchParams.get("key") || "").trim().toUpperCase();
+  const key = (
+    req.nextUrl.searchParams.get("key") ||
+    req.headers.get("x-license-key") ||
+    ""
+  )
+    .trim()
+    .toUpperCase();
 
   const verified = verifyLicenseKeyCrypto(key);
   if (!verified.valid || !verified.tier) {
@@ -55,7 +61,11 @@ export async function GET(req: NextRequest) {
   const allowed = getDeliverablesForTier(verified.tier);
   if (!allowed.some((d) => d.id === file.id)) {
     return NextResponse.json(
-      { error: "Your license tier does not include this bundle" },
+      {
+        error: `Your ${verified.tier} license tier does not include this deliverable (requires ${file.minTier})`,
+        requiredTier: file.minTier,
+        currentTier: verified.tier,
+      },
       { status: 403, headers: SECURITY_HEADERS }
     );
   }

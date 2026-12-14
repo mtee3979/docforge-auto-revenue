@@ -94,6 +94,10 @@ export async function POST(req: NextRequest) {
     const baseGumroadUrl =
       product.id === "pro-pass"
         ? appConfig.globalPayments.gumroadProUrl
+        : product.id === "automation-blueprint"
+        ? appConfig.globalPayments.gumroadAllUrl ||
+          appConfig.globalPayments.gumroadBundleUrl ||
+          appConfig.globalPayments.gumroadProUrl
         : appConfig.globalPayments.gumroadBundleUrl || appConfig.globalPayments.gumroadProUrl;
 
     const gumroadUrl = baseGumroadUrl

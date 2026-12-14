@@ -2,31 +2,31 @@
   {
     "id": "pro-pass",
     "slug": "docforge-pro-pass",
-    "badgeVi": "Phổ biến nhất",
-    "badgeEn": "Most Popular",
+    "tier": "PRO",
+    "badgeVi": "Gói Tiêu chuẩn • PRO",
+    "badgeEn": "Core Unlimited • PRO",
     "nameVi": "Gói DocForge Pro Pass",
     "nameEn": "DocForge Pro Pass",
-    "shortVi": "Mở khóa toàn bộ 4 công cụ không giới hạn + tải file sạch + bỏ watermark.",
-    "shortEn": "Unlock all 4 tools without limits, clean exports, and zero watermark.",
+    "shortVi": "Mở khóa giới hạn cả 4 công cụ hằng ngày + bỏ watermark PDF + 2 cẩm nang thực chiến.",
+    "shortEn": "Remove Free limits across all 4 everyday tools, strip PDF watermarks + 2 practical playbooks.",
     "priceVnd": 49000,
     "priceUsd": 4.99,
     "gumroadEnvKey": "NEXT_PUBLIC_GUMROAD_PRO_URL",
     "featuresVi": [
-      "Chấm điểm CV chuẩn ATS không giới hạn + gợi ý viết lại từng dòng",
-      "Làm sạch file CSV/Excel không giới hạn số dòng + xuất UTF-8 chuẩn Excel",
-      "Tạo bộ đề trắc nghiệm & Flashcard Anki không giới hạn câu hỏi",
-      "Xuất Báo giá / Hóa đơn PDF gắn VietQR không watermark",
-      "Cấp mã License Key tự động trong 3 giây sau thanh toán"
+      "ATS CV: Xem toàn bộ từ khóa còn thiếu, đầy đủ gợi ý + tải báo cáo .txt",
+      "Excel/CSV: Làm sạch không giới hạn (tới 10.000 dòng) + OWASP + UTF-8 BOM",
+      "Quiz & Anki: Không giới hạn câu hỏi + xuất Anki 2.1.54+ Basic & Cloze + Tags",
+      "Báo giá PDF: Sạch 100% không watermark + VietQR NAPAS247 dự phòng offline",
+      "Kèm 2 tài liệu tải ngay: Checklist 35 điểm ATS & Cẩm nang Báo giá/Thu tiền 50/50"
     ],
     "featuresEn": [
-      "Unlimited ATS Resume scoring + keyword gap rewrite suggestions",
-      "Unlimited row cleaning for CSV/Excel exports with UTF-8 BOM support",
-      "Unlimited Study Quiz & Anki CSV flashcard generation",
-      "Watermark-free Freelance Invoice & Quotation PDFs",
-      "Instant automated License Key delivery after checkout"
+      "ATS Resume: Full missing keyword list, complete tips + .txt report export",
+      "Excel/CSV: Unlimited cleaning (up to 10,000 rows) + OWASP guard + UTF-8 BOM",
+      "Quiz & Anki: Unlimited questions + Anki 2.1.54+ Basic & Cloze CSV with Tags",
+      "Invoice PDF: 100% watermark-free export + offline-safe NAPAS247 VietQR",
+      "Includes 2 instant downloads: 35-Point ATS Checklist & Freelance 50/50 Payment Playbook"
     ],
     "deliverables": [
-      "pro-license-key",
       "ats-resume-checklist",
       "freelance-invoice-pack"
     ]
@@ -34,64 +34,75 @@
   {
     "id": "career-excel-bundle",
     "slug": "career-excel-productivity-kit",
-    "badgeVi": "Tiết kiệm 40%",
-    "badgeEn": "Save 40%",
+    "tier": "KIT",
+    "badgeVi": "Đáng giá nhất • KIT",
+    "badgeEn": "Best Value • KIT",
     "nameVi": "Bộ Công Cụ Sự Nghiệp & Bảng Tính Pro",
     "nameEn": "Ultimate Career & Spreadsheet Kit",
-    "shortVi": "Bao gồm Pro Pass + Bộ Template CV chuẩn ATS + Bộ mẫu Excel quản lý P&L & công việc.",
-    "shortEn": "Includes Pro Pass + ATS Resume Templates + Ready-to-use P&L & Task CSV/Excel kits.",
+    "shortVi": "Nâng cấp sâu cả 4 công cụ cho đi làm & Freelance + trọn bộ 5 file mẫu CV song ngữ & Excel công thức sống.",
+    "shortEn": "Pro Pass + deep Career & Ops upgrades in all 4 tools + 5 files (Bilingual Resumes & Live-Formula Excel Sheets).",
     "priceVnd": 79000,
     "priceUsd": 7.99,
     "gumroadEnvKey": "NEXT_PUBLIC_GUMROAD_BUNDLE_URL",
     "featuresVi": [
-      "Bao gồm toàn bộ quyền lợi DocForge Pro Pass",
-      "Bộ mẫu CV chuẩn ATS (Việt + Anh) dễ vượt bộ lọc nhân sự",
-      "Mẫu bảng tính quản lý thu chi, P&L & theo dõi KPI (UTF-8 Excel)",
-      "Checklist 35 lỗi trình bày hồ sơ & báo giá hay làm mất khách"
+      "Gồm toàn bộ Pro Pass + mở khóa nâng cấp KIT ngay trong cả 4 công cụ",
+      "ATS CV KIT: Kiểm toán 6 mục CV, bắt cụm từ thụ động, sinh câu Google XYZ & xuất .md",
+      "Excel/CSV KIT: Phân tích chất lượng từng cột, lọc trùng theo cột khóa (Email/SĐT), xuất JSON & Audit .md",
+      "Quiz & Invoice KIT: Chế độ Flashcard lật thẻ + Ôn câu sai + Anki đảo chiều; Hóa đơn đa tiền tệ (VND/USD/EUR), lưu 5 mẫu & xuất CSV",
+      "Kèm 5 file tải ngay: +3 Mẫu CV ATS Anh-Việt & 60 động từ XYZ, Bảng P&L công thức sống, Bảng KPI & Dòng tiền 50/50"
     ],
     "featuresEn": [
-      "Full DocForge Pro Pass included",
-      "Bilingual ATS-friendly resume templates (EN + VI)",
-      "Ready-to-use P&L, budget, and KPI spreadsheet templates",
-      "35-point checklist for error-free proposals and resumes"
+      "Everything in Pro Pass + unlocks KIT power-user modes inside all 4 live tools",
+      "ATS CV KIT: 6-Section structural audit, passive-phrase detector, dynamic Google XYZ bullets & .md plan",
+      "Excel/CSV KIT: Per-column quality profiler, key-column dedup (Email/Phone), JSON & Audit .md export",
+      "Quiz & Invoice KIT: Flashcard flip + Retry-Missed drill + Reversed Anki; Multi-currency invoices (VND/USD/EUR), 5 saved presets & CSV",
+      "Includes 5 instant downloads: +3 Bilingual EN/VI ATS Resumes (60 XYZ verbs), Live-Formula P&L CSV & Freelance KPI/Cashflow CSV"
     ],
     "deliverables": [
-      "pro-license-key",
       "ats-resume-checklist",
+      "freelance-invoice-pack",
+      "bilingual-ats-resume-pack",
       "pnl-spreadsheet-template",
-      "freelance-invoice-pack"
+      "kpi-budget-task-tracker"
     ]
   },
   {
     "id": "automation-blueprint",
     "slug": "ai-automation-solopreneur-kit",
-    "badgeVi": "Toàn diện",
-    "badgeEn": "All-in-One",
+    "tier": "ALL",
+    "badgeVi": "Cao cấp nhất • ALL",
+    "badgeEn": "All-in-One Flagship • ALL",
     "nameVi": "Bộ Playbook Tự Động Hóa AI & Kinh Doanh Số",
     "nameEn": "AI Automation & Digital Business Playbook",
-    "shortVi": "Trọn bộ Pro Pass + Templates + Tài liệu hướng dẫn dựng phễu SEO/Webhook/P&L 24/7.",
-    "shortEn": "Pro Pass + All Templates + Complete blueprint for 24/7 SEO, Webhook & P&L workflows.",
+    "shortVi": "Mở khóa 100% tính năng cao cấp nhất của 4 công cụ + API/MCP + trọn bộ 9 tài liệu Kiến trúc Cloud 0đ & 50 Prompt.",
+    "shortEn": "Unlocks 100% flagship capabilities across all 4 tools + AI/MCP + all 9 deliverables (Cloud Blueprint, Workflows & 50 Prompts).",
     "priceVnd": 129000,
     "priceUsd": 12.99,
-    "gumroadEnvKey": "NEXT_PUBLIC_GUMROAD_BUNDLE_URL",
+    "gumroadEnvKey": "NEXT_PUBLIC_GUMROAD_ALL_URL",
     "featuresVi": [
-      "Toàn bộ quyền lợi Pro Pass + Bộ Công Cụ Sự Nghiệp & Bảng Tính",
-      "Tài liệu kiến trúc hệ thống tự động hóa 0 đồng trên Cloud (GitHub Actions + Vercel)",
-      "Bộ 50 câu lệnh Prompt thực chiến cho SEO, phân tích dữ liệu và chăm sóc khách hàng",
-      "Mẫu bảng tính P&L & báo cáo đo lường phễu chuyển đổi (Conversion Funnel)"
+      "Gồm toàn bộ Pro Pass + KIT + mở khóa độc quyền tầng ALL trên cả 4 công cụ & MCP",
+      "ATS CV ALL: So khớp 1 CV với tối đa 5 JD cùng lúc, tự tạo Thư chào nhà tuyển dụng & xuất JSON",
+      "Excel/CSV ALL: Lọc & tách riêng dòng lỗi/đã sửa + xuất JSON mảng bản ghi chuẩn n8n/Supabase",
+      "Quiz & Invoice ALL: Thi thử bấm giờ + Đề & Đáp án tách riêng + LMS JSON; Tải Hóa đơn HTML gửi khách ngay + chia cọc 50/50 & JSON kế toán",
+      "Trọn bộ 9 file tải ngay: +Kiến trúc Cloud 0đ (GitHub Actions + Vercel + Supabase), Bộ mẫu YAML/SQL/MCP, 50 Prompt & Mô hình Unit Economics"
     ],
     "featuresEn": [
-      "Everything in Pro Pass + Ultimate Career & Spreadsheet Kit",
-      "Zero-cost Cloud automation architecture guide (GitHub Actions + Vercel)",
-      "50 production prompts for SEO, data cleanup, and customer onboarding",
-      "Conversion Funnel & P&L reporting CSV workbook"
+      "Everything in Pro + KIT + unlocks exclusive ALL flagship modes across all 4 tools & MCP API",
+      "ATS CV ALL: Batch compare 1 resume against up to 5 JDs side-by-side + Recruiter Pitch + JSON export",
+      "Excel/CSV ALL: Live row filter & modified-row anomaly split + Automation-ready JSON records for n8n/Supabase",
+      "Quiz & Invoice ALL: Timed Mock Exam + Exam/Answer-Key .md + LMS JSON; Standalone branded .html invoice + 50/50 split & Accounting JSON",
+      "All 9 instant downloads: +$0/mo Cloud Architecture Blueprint, GitHub Actions/SQL/MCP Starter Pack, 50 Prompts & Unit Economics Model CSV"
     ],
     "deliverables": [
-      "pro-license-key",
       "ats-resume-checklist",
-      "pnl-spreadsheet-template",
       "freelance-invoice-pack",
-      "ai-automation-prompts"
+      "bilingual-ats-resume-pack",
+      "pnl-spreadsheet-template",
+      "kpi-budget-task-tracker",
+      "cloud-automation-architecture",
+      "github-actions-starter-pack",
+      "ai-automation-prompts",
+      "conversion-funnel-unit-economics"
     ]
   }
 ]

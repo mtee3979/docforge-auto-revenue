@@ -631,8 +631,9 @@ async function runHttpE2e(baseUrl, secrets) {
   const dlAllAllowed = await fetch(
     `${baseUrl}/api/download?id=ai-automation-prompts&key=${encodeURIComponent(allLicenseKey)}`
   );
+  const tamperedVnKey = vnLicenseKey.slice(0, -1) + (vnLicenseKey.endsWith("0") ? "1" : "0");
   const dlTampered = await fetch(
-    `${baseUrl}/api/download?id=ats-resume-checklist&key=${encodeURIComponent(vnLicenseKey.slice(0, -1) + "0")}`
+    `${baseUrl}/api/download?id=ats-resume-checklist&key=${encodeURIComponent(tamperedVnKey)}`
   );
   check(
     verPro.valid === true &&

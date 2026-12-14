@@ -21,6 +21,7 @@ export interface SeoPost {
 export interface ProductItem {
   id: string;
   slug: string;
+  tier?: "PRO" | "KIT" | "ALL";
   badgeVi: string;
   badgeEn: string;
   nameVi: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MessageSquare, Send, X, Bot } from "lucide-react";
 import { useApp } from "./LanguageProvider";
@@ -10,20 +10,30 @@ interface ChatMsg {
   text: string;
 }
 
+function getGreeting(locale: "vi" | "en"): string {
+  return locale === "vi"
+    ? "Chào bạn! Tôi là trợ lý AI 24/7 của DocForge. Bạn cần chấm điểm CV ATS, làm sạch Excel/CSV, tạo đề Anki, xuất hóa đơn VietQR hay so sánh sự khác biệt giữa 3 gói PRO (49k), KIT (79k) và ALL (129k)? Cứ hỏi tôi nhé!"
+    : "Hi! I am DocForge's 24/7 AI Sales Assistant. Ask me about our 4 browser tools or how PRO ($4.99), KIT ($7.99), and ALL ($12.99) differ in features & downloads!";
+}
+
 export function AiSalesWidget() {
   const { locale, trackClientEvent } = useApp();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<ChatMsg[]>([
-    {
-      role: "assistant",
-      text:
-        locale === "vi"
-          ? "Chào bạn! Tôi là trợ lý AI 24/7 của DocForge. Bạn đang cần chấm điểm CV ATS, làm sạch Excel/CSV, tạo đề ôn thi hay báo giá VietQR? Hỏi tôi bất cứ điều gì về công cụ hoặc gói Pro (49k VNĐ / 4.99 USD) nhé!"
-          : "Hi! I am DocForge's 24/7 AI Sales Assistant. Looking to score your ATS resume, clean Excel/CSV data, make Anki quizzes, or unlock Pro ($4.99)? Ask me anything!",
-    },
+  const [messages, setMessages] = useState<ChatMsg[]>(() => [
+    { role: "assistant", text: getGreeting(locale) },
   ]);
+
+  // Keep greeting synced if user switches VI <-> EN before chatting
+  useEffect(() => {
+    setMessages((prev) => {
+      if (prev.length === 1 && prev[0].role === "assistant") {
+        return [{ role: "assistant", text: getGreeting(locale) }];
+      }
+      return prev;
+    });
+  }, [locale]);
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -50,8 +60,8 @@ export function AiSalesWidget() {
           text:
             data.reply ||
             (locale === "vi"
-              ? "Bạn có thể dùng thử miễn phí 4 công cụ ngay trên trang chủ, hoặc nâng cấp Pro Pass (49.000 VNĐ / 4.99 USD) để mở khóa không giới hạn!"
-              : "You can try all 4 tools free right now, or upgrade to Pro Pass ($4.99) for unlimited access and instant downloads."),
+              ? "Bạn có thể dùng thử miễn phí 4 công cụ ngay trên trang chủ, hoặc so sánh 3 gói PRO (49k), KIT (79k), ALL (129k) tại /store!"
+              : "Try all 4 tools free on the homepage, or compare PRO ($4.99), KIT ($7.99), and ALL ($12.99) on /store."),
         },
       ]);
     } catch {
@@ -61,8 +71,8 @@ export function AiSalesWidget() {
           role: "assistant",
           text:
             locale === "vi"
-              ? "Hệ thống đang bận nhẹ, bạn có thể bấm trực tiếp vào Nâng cấp Pro (49k VNĐ qua VietQR tự động 3 giây) hoặc hỏi lại nhé!"
-              : "Connection hiccup — you can upgrade directly on our Checkout page with instant license delivery.",
+              ? "Hệ thống đang bận nhẹ, bạn có thể xem chi tiết 3 gói PRO/KIT/ALL tại trang Cửa hàng (/store) hoặc hỏi lại nhé!"
+              : "Connection hiccup — you can compare PRO/KIT/ALL tiers directly on /store or retry your question.",
         },
       ]);
     } finally {
@@ -80,7 +90,7 @@ export function AiSalesWidget() {
               <div>
                 <p className="text-sm font-bold">DocForge AI Sales 24/7</p>
                 <p className="text-[11px] text-slate-300">
-                  {locale === "vi" ? "Tư vấn & chốt đơn tự động" : "Automated Sales Assistant"}
+                  {locale === "vi" ? "Tư vấn chọn gói PRO / KIT / ALL" : "Automated Plan Advisor"}
                 </p>
               </div>
             </div>
@@ -120,10 +130,10 @@ export function AiSalesWidget() {
           <div className="border-t border-slate-200 bg-white p-2.5">
             <div className="mb-2 flex items-center justify-between text-[11px]">
               <Link
-                href="/checkout?product=pro-pass"
+                href="/store"
                 className="font-semibold text-indigo-600 hover:underline"
               >
-                {locale === "vi" ? "-> Mua Pro tự động (VietQR / PayPal)" : "-> Instant Pro Checkout"}
+                {locale === "vi" ? "-> So sánh 3 gói PRO / KIT / ALL" : "-> Compare PRO / KIT / ALL"}
               </Link>
               <span className="text-slate-400">24/7 Cloud</span>
             </div>
@@ -132,7 +142,7 @@ export function AiSalesWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder={locale === "vi" ? "Hỏi giá, cách dùng, thanh toán..." : "Ask pricing, tools, checkout..."}
+                placeholder={locale === "vi" ? "Hỏi khác biệt 3 gói, thanh toán..." : "Ask tier differences, checkout..."}
                 className="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-slate-900 focus:outline-none"
               />
               <button

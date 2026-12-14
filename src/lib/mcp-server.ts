@@ -1,5 +1,6 @@
 import { appConfig } from "./config";
-import { getDeliverablesForTier } from "./deliverables";
+import { getDeliverablesMetaForTier } from "./deliverables";
+import { getTierEntitlements, normalizeTier } from "./entitlements";
 import { generateOrderCode, verifyLicenseKeyCrypto } from "./license";
 import { getProductById, getProducts } from "./seo";
 import {
@@ -164,7 +165,19 @@ export const MCP_TOOLS = [
         deduplicate: { type: "boolean" },
         normalizeVnPhone: { type: "boolean" },
         fixEmailTypos: { type: "boolean" },
-        licenseKey: { type: "string", description: "Optional DocForge Pro License Key for unlimited rows" },
+        dedupKeyColumn: {
+          type: "string",
+          description: "KIT/ALL tier: optional column header name to deduplicate by (e.g. Email or Phone)",
+        },
+        filterQuery: {
+          type: "string",
+          description: "ALL tier: optional case-insensitive row filter substring",
+        },
+        onlyModifiedRows: {
+          type: "boolean",
+          description: "ALL tier: if true, return only rows where phones/emails/formulas were fixed",
+        },
+        licenseKey: { type: "string", description: "Optional DocForge License Key (PRO / KIT / ALL)" },
       },
       required: ["csvText"],
       additionalProperties: false,
@@ -413,16 +426,13 @@ async function executeToolCall(
       } catch {
         return makeToolResult({ valid: false, error: "License store unavailable" }, true);
       }
-      const deliverables = getDeliverablesForTier(cryptoCheck.tier).map((d) => ({
-        id: d.id,
-        filename: d.filename,
-        titleEn: d.titleEn,
-        minTier: d.minTier,
-      }));
+      const deliverables = getDeliverablesMetaForTier(cryptoCheck.tier);
+      const entitlements = getTierEntitlements(cryptoCheck.tier);
       return makeToolResult({
         valid: true,
         tier: cryptoCheck.tier,
         productId: cryptoCheck.productId,
+        entitlements,
         deliverables,
       });
     }
@@ -437,11 +447,14 @@ async function executeToolCall(
         return makeToolResult({ error: 'Argument "licenseKey" must be a string' }, true);
       }
       const pro = await resolveProStatus(args.licenseKey);
-      const result = analyzeCvAgainstJd(cvText.slice(0, 80_000), jdText.slice(0, 80_000), pro.isPro);
+      const effectiveTier = normalizeTier(pro.tier);
+      const result = analyzeCvAgainstJd(cvText.slice(0, 80_000), jdText.slice(0, 80_000), effectiveTier);
+      const { tier: _resultTier, ...atsFields } = result;
       return makeToolResult({
         proUnlocked: pro.isPro,
         tier: pro.tier,
-        ...result,
+        effectiveTier,
+        ...atsFields,
       });
     }
 
@@ -456,11 +469,20 @@ async function executeToolCall(
       if (!normPhone.ok) return makeToolResult({ error: normPhone.error }, true);
       const fixEmail = optionalBooleanArg(args, "fixEmailTypos", true);
       if (!fixEmail.ok) return makeToolResult({ error: fixEmail.error }, true);
+      const onlyMod = optionalBooleanArg(args, "onlyModifiedRows", false);
+      if (!onlyMod.ok) return makeToolResult({ error: onlyMod.error }, true);
+      if (args.dedupKeyColumn !== undefined && typeof args.dedupKeyColumn !== "string") {
+        return makeToolResult({ error: 'Argument "dedupKeyColumn" must be a string' }, true);
+      }
+      if (args.filterQuery !== undefined && typeof args.filterQuery !== "string") {
+        return makeToolResult({ error: 'Argument "filterQuery" must be a string' }, true);
+      }
       if (args.licenseKey !== undefined && typeof args.licenseKey !== "string") {
         return makeToolResult({ error: 'Argument "licenseKey" must be a string' }, true);
       }
 
       const pro = await resolveProStatus(args.licenseKey);
+      const effectiveTier = normalizeTier(pro.tier);
       const cleaned = cleanCsvData(
         csvText.slice(0, 250_000),
         {
@@ -470,22 +492,31 @@ async function executeToolCall(
           lowercaseEmails: true,
           fixEmailTypos: fixEmail.value,
           titleCaseNames: true,
+          dedupKeyColumn: typeof args.dedupKeyColumn === "string" ? args.dedupKeyColumn : undefined,
+          filterQuery: typeof args.filterQuery === "string" ? args.filterQuery : undefined,
+          onlyModifiedRows: onlyMod.value,
         },
-        pro.isPro
+        effectiveTier
       );
       return makeToolResult({
         proUnlocked: pro.isPro,
         tier: pro.tier,
+        effectiveTier,
         originalRowCount: cleaned.originalRowCount,
         cleanedRowCount: cleaned.cleanedRowCount,
         duplicatesRemoved: cleaned.duplicatesRemoved,
+        dedupKeyUsed: cleaned.dedupKeyUsed,
         phonesFixed: cleaned.phonesFixed,
         emailTyposFixed: cleaned.emailTyposFixed,
         formulasNeutralized: cleaned.formulasNeutralized,
+        modifiedRowCount: cleaned.modifiedRowCount,
+        filteredOutCount: cleaned.filteredOutCount,
         truncatedFreeLimit: cleaned.truncatedFreeLimit,
         headers: cleaned.headers,
+        columnProfiles: cleaned.columnProfiles,
         previewRows: cleaned.rows.slice(0, 20),
         csvOutputWithBom: cleaned.csvOutputWithBom,
+        automationBundleJson: cleaned.automationBundleJson,
       });
     }
 

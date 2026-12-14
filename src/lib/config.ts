@@ -112,6 +112,7 @@ export const appConfig = {
   globalPayments: {
     gumroadProUrl: (process.env.NEXT_PUBLIC_GUMROAD_PRO_URL || "").trim(),
     gumroadBundleUrl: (process.env.NEXT_PUBLIC_GUMROAD_BUNDLE_URL || "").trim(),
+    gumroadAllUrl: (process.env.NEXT_PUBLIC_GUMROAD_ALL_URL || "").trim(),
     paypalMeUrl: (process.env.NEXT_PUBLIC_PAYPAL_ME_URL || "").trim(),
   },
 

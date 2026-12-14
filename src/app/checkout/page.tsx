@@ -20,6 +20,7 @@ import {
 import { useApp } from "../components/LanguageProvider";
 import { SolanaPayQr } from "../components/SolanaPayQr";
 import { VietQrCard } from "../components/VietQrCard";
+import { getTierDisplayName, getTierEntitlements, getTierForProductId, type PlanTier } from "@/lib/entitlements";
 import productsData from "../../../data/products.json";
 
 type CheckoutMarket = "VN" | "GLOBAL" | "SOLANA_DEVNET";
@@ -483,13 +484,16 @@ function CheckoutContent() {
             },
           });
         }
-        await activateLicenseRef.current(data.license_key);
+        const activated = await activateLicenseRef.current(data.license_key);
+        const activatedTierLabel = activated.tier
+          ? getTierDisplayName(activated.tier, locale)
+          : "PRO";
         setLookupMsg({
           ok: true,
           text:
             locale === "vi"
-              ? `Đơn ${cleaned} ĐÃ THANH TOÁN! Đã kích hoạt PRO tự động.`
-              : `Order ${cleaned} is PAID! PRO Mode has been activated.`,
+              ? `Đơn ${cleaned} ĐÃ THANH TOÁN! Đã kích hoạt gói ${activatedTierLabel} tự động.`
+              : `Order ${cleaned} is PAID! ${activatedTierLabel} has been activated.`,
         });
       } else {
         setLookupMsg({
@@ -733,42 +737,66 @@ function CheckoutContent() {
                 {locale === "vi" ? "1. Chọn gói sản phẩm" : "1. Select Plan"}
               </label>
               <div className="mt-2 space-y-2">
-                {productsData.map((p) => (
-                  <label
-                    key={p.id}
-                    className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 transition ${
-                      productId === p.id
-                        ? "border-slate-900 bg-slate-50"
-                        : "border-slate-200 hover:bg-slate-50"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <input
-                        type="radio"
-                        name="product"
-                        checked={productId === p.id}
-                        onChange={() => {
-                          if (productId !== p.id) {
-                            setProductId(p.id);
-                            resetDraftOrder();
-                          }
-                        }}
-                      />
-                      <div>
-                        <p className="text-sm font-bold text-slate-900">
-                          {locale === "vi" ? p.nameVi : p.nameEn}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          {market === "VN"
-                            ? `${p.priceVnd.toLocaleString("vi-VN")} VNĐ`
-                            : market === "SOLANA_DEVNET"
-                            ? `${p.priceUsd.toFixed(2)} USDC (Solana Devnet)`
-                            : `$${p.priceUsd.toFixed(2)} USD`}
-                        </p>
+                {productsData.map((p) => {
+                  const pTier = getTierForProductId(p.id);
+                  const fileCount = Array.isArray(p.deliverables) ? p.deliverables.length : 0;
+                  return (
+                    <label
+                      key={p.id}
+                      className={`flex cursor-pointer items-start justify-between gap-2 rounded-xl border p-3 transition ${
+                        productId === p.id
+                          ? "border-slate-900 bg-slate-50"
+                          : "border-slate-200 hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <input
+                          type="radio"
+                          name="product"
+                          className="mt-1"
+                          checked={productId === p.id}
+                          onChange={() => {
+                            if (productId !== p.id) {
+                              setProductId(p.id);
+                              resetDraftOrder();
+                            }
+                          }}
+                        />
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span
+                              className={`rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                                pTier === "ALL"
+                                  ? "bg-amber-100 text-amber-900"
+                                  : pTier === "KIT"
+                                  ? "bg-indigo-100 text-indigo-800"
+                                  : "bg-emerald-100 text-emerald-800"
+                              }`}
+                            >
+                              {pTier}
+                            </span>
+                            <span className="text-[10px] font-semibold text-slate-500">
+                              {fileCount} {locale === "vi" ? "file tải ngay" : "files"}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-sm font-bold text-slate-900">
+                            {locale === "vi" ? p.nameVi : p.nameEn}
+                          </p>
+                          <p className="text-xs font-semibold text-slate-700">
+                            {market === "VN"
+                              ? `${p.priceVnd.toLocaleString("vi-VN")} VNĐ`
+                              : market === "SOLANA_DEVNET"
+                              ? `${p.priceUsd.toFixed(2)} USDC (Solana Devnet)`
+                              : `$${p.priceUsd.toFixed(2)} USD`}
+                          </p>
+                          <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+                            {locale === "vi" ? p.shortVi : p.shortEn}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  </label>
-                ))}
+                    </label>
+                  );
+                })}
               </div>
             </div>
 
@@ -945,6 +973,14 @@ function CheckoutContent() {
               </p>
             </div>
           ) : paidKey ? (
+            (() => {
+              const keyTierMatch = paidKey.match(/^DFPRO-(PRO|KIT|ALL)-/);
+              const unlockedTier: PlanTier =
+                (keyTierMatch?.[1] as PlanTier | undefined) ||
+                getTierForProductId(created.order.product_id);
+              const unlockedEnt = getTierEntitlements(unlockedTier);
+              const tierLabel = getTierDisplayName(unlockedTier, locale);
+              return (
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-emerald-700">
                 <CheckCircle2 className="h-7 w-7 shrink-0" />
@@ -954,11 +990,13 @@ function CheckoutContent() {
               </div>
               <p className="text-sm text-slate-600">
                 {locale === "vi"
-                  ? "Hệ thống đã tự động kích hoạt chế độ PRO trên trình duyệt của bạn. Lưu lại mã Key dưới đây để dùng trên máy khác hoặc qua AI/MCP:"
-                  : "PRO Mode has been automatically activated in your browser. Save your cryptographic HMAC-SHA256 License Key below:"}
+                  ? `Hệ thống đã tự động kích hoạt gói ${tierLabel} (${unlockedEnt.deliverableCount} file tải ngay + quyền lợi công cụ tầng ${unlockedTier}). Lưu lại mã Key dưới đây để dùng trên máy khác hoặc qua AI/MCP:`
+                  : `${tierLabel} has been automatically activated (${unlockedEnt.deliverableCount} instant downloads + ${unlockedTier}-tier tool capabilities unlocked). Save your cryptographic HMAC-SHA256 License Key below:`}
               </p>
               <div className="rounded-xl border border-emerald-300 bg-emerald-50 p-4">
-                <p className="text-xs font-semibold uppercase text-emerald-800">License Key</p>
+                <p className="text-xs font-semibold uppercase text-emerald-800">
+                  License Key ({unlockedTier})
+                </p>
                 <div className="mt-1 flex items-center justify-between gap-2">
                   <code className="break-all font-mono text-sm font-bold text-emerald-950">{paidKey}</code>
                   <button
@@ -986,13 +1024,15 @@ function CheckoutContent() {
                   href="/store"
                   className="rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-slate-800"
                 >
-                  {locale === "vi" ? "Tải bộ tài nguyên Pro ->" : "Download Pro Kits ->"}
+                  {locale === "vi"
+                    ? `Tải ${unlockedEnt.deliverableCount} tài nguyên (${unlockedTier}) ->`
+                    : `Download ${unlockedEnt.deliverableCount} Files (${unlockedTier}) ->`}
                 </Link>
                 <Link
                   href="/#tools"
                   className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50"
                 >
-                  {locale === "vi" ? "Dùng 4 công cụ Pro" : "Open Pro Tools"}
+                  {locale === "vi" ? `Mở 4 công cụ (${unlockedTier})` : `Open 4 Tools (${unlockedTier})`}
                 </Link>
                 <button
                   type="button"
@@ -1003,6 +1043,8 @@ function CheckoutContent() {
                 </button>
               </div>
             </div>
+              );
+            })()
           ) : created.order.market === "SOLANA_DEVNET" ? (
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
