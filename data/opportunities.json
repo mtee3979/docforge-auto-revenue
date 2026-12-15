@@ -31,6 +31,35 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-f0d992b52947",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (ONE)",
+    "title": "[Hiring] Marketing QA Specialist — ONE",
+    "url": "https://remoteOK.com/remote-jobs/remote-marketing-qa-specialist-one-1138946",
+    "publishedAt": "2026-12-14T17:40:23+00:00",
+    "discoveredAt": "2026-12-15T19:18:46.284Z",
+    "estimatedRewardUsd": 13000,
+    "rewardLabel": "$13,000 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 88
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Marketing QA Specialist — ONE\" and can help deliver this cleanly using Python/Automation. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 13000,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-9e70754610f8",
     "track": "BOUNTY",
     "tier": "GOLD",
