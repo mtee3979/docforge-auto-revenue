@@ -1,5 +1,34 @@
 [
   {
+    "slug": "ats-resume-keywords-guide-how-to-match-job-descriptions-without-keyword-stuffing",
+    "lang": "en",
+    "title": "ATS Resume Keywords Guide: Match Job Descriptions Naturally",
+    "excerpt": "Learn how to use ATS resume keywords to pass automated applicant tracking systems without keyword stuffing. Optimize your CV with actionable steps.",
+    "publishedAt": "2026-12-15T02:42:34.262Z",
+    "toolTarget": "cv-ats",
+    "keywords": [
+      "ATS resume keywords",
+      "tailor resume to job description",
+      "resume score checker",
+      "career optimization"
+    ],
+    "source": "gemini:gemini-3.5-flash-lite",
+    "sections": [
+      {
+        "heading": "Why Traditional Keyword Stuffing Fails Modern ATS",
+        "body": "Applicant Tracking Systems parse your resume into structured data fields, scanning for specific **ATS resume keywords** related to skills, tools, and job titles. In the past, candidates pasted invisible job descriptions in white text to trick the algorithm. Today, modern parsers flag unnatural repetition, formatting anomalies, and hidden text instantly, resulting in an automatic rejection. Furthermore, recruiters review resumes flagged by ATS for readability. Instead of spamming buzzwords, you need a balanced approach to **tailor resume to job description** data naturally, embedding terms inside legitimate project bullet points and professional summaries where context supports them."
+      },
+      {
+        "heading": "4-Step Process to Extract and Integrate Keywords",
+        "body": "First, copy the target job description into a blank text document. Highlight recurring hard skills, software names, and methodologies—ignoring generic soft traits like 'team player.' Second, map these terms directly to your past achievements. Third, write action-driven bullet points using the formula: Action Verb + Task + Result + Keyword (e.g., 'Engineered high-performance data pipelines using Python and SQL, reducing latency by 40%'). Fourth, run your draft through a **resume score checker** to identify missing semantic gaps. Aim for a keyword match rate between 70% and 85% to satisfy both machine parsers and human hiring managers."
+      },
+      {
+        "heading": "Automate Your Career Optimization with DocForge AI",
+        "body": "Manually cross-referencing hundreds of job requirements wastes valuable time. You can streamline this entire workflow by using the free browser tool **cv-ats** on DocForge AI. This utility analyzes your draft against target listings instantly, providing a detailed breakdown of missing terms, semantic relevance, and overall **career optimization** scores directly in your browser without requiring downloads or hidden subscriptions."
+      }
+    ]
+  },
+  {
     "slug": "checklist-10-loi-dinh-dang-khien-cv-sinh-vien-moi-ra-truong-bi-he-thong-ats-loai",
     "lang": "vi",
     "title": "Checklist 10 lỗi định dạng khiến CV sinh viên mới ra trường bị hệ thống ATS loại",

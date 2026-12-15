@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261215-05",
+    "createdAt": "2026-12-15T02:42:37.411Z",
+    "toolFocus": "cv-ats",
+    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Nhiều bạn thắc mắc sao profile kỹ năng đầy đủ, layout CV tự thiết kế rất đẹp mắt trên Canva mà vẫn tạch vòng lọc hồ sơ công ty lớn? Lỗi không phải do bạn thiếu năng lực, mà do hệ thống ATS (Applicant Tracking System) không đọc được định dạng của bạn.\n\n3 mẹo nhỏ giúp CV vượt qua máy quét ATS:\n1. Tránh dùng hộp văn bản (text box), bảng biểu phức tạp hay chèn icon đồ họa vì AI của ATS không thể quét trọn vẹn.\n2. Chọn phông chữ tiêu chuẩn như Arial, Calibri, Times New Roman thay vì font nghệ thuật.\n3. Dùng đúng các từ khóa (keywords) xuất hiện trong mô tả công việc (JD).\n\nNếu bạn muốn kiểm tra xem CV hiện tại của mình đang đạt bao nhiêu điểm ATS và lỗi ở đâu, bên mình có làm một công cụ check CV miễn phí không cần đăng nhập tài khoản. Mọi người cứ thử test xem sao nhé:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools",
+    "linkedinThreadsEn": "Did you know up to 75% of resumes are rejected by ATS bots before a human ever reads them? Beautiful Canva designs often break ATS parsers.\n\nQuick fix checklist:\n- Stick to single-column layouts.\n- Avoid graphics, icons, and text boxes.\n- Mirror exact keywords from the job description.\n\nWant to see if your CV passes the automated scan? We built a free, privacy-first ATS checker tool that scores your resume instantly without storing your data:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Mọi người hay hỏi sao CV thiết kế đẹp long lanh mà gửi đi 10 công ty biệt vô âm tín. Lý do là đây!\n[3-23s Demo] (Quay màn hình thao tác) Máy quét ATS của nhân sự chỉ đọc được dạng text thuần túy. Nếu bạn dùng bảng biểu phức tạp, icon hay text box, hệ thống sẽ quét ra một đống chữ lỗi hoặc bỏ sót thông tin. Đây là công cụ DocForge AI mà mình hay dùng để test miễn phí: chỉ cần tải CV lên, hệ thống sẽ chấm điểm ATS, chỉ ra chính xác từ khóa nào còn thiếu và phần nào cấu trúc đang bị lỗi để sửa lại ngay lập tức.\n[23-30s CTA] Link công cụ miễn phí mình để ngay dưới phần bình luận và bio nhé, chúc các bạn sớm pass vòng hồ sơ!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
+  },
+  {
     "packId": "SEED-20261214-04",
     "createdAt": "2026-12-14T14:53:48.647Z",
     "toolFocus": "invoice-qr",
