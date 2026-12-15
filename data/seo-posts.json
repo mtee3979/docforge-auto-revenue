@@ -1,5 +1,33 @@
 [
   {
+    "slug": "chuan-hoa-so-dien-thoai-viet-nam-09x-84-hang-loat-trong-file-danh-sach-khach-han",
+    "lang": "vi",
+    "title": "Chuẩn hóa số điện thoại Việt Nam 09x/+84 hàng loạt trong Excel & CSV",
+    "excerpt": "Hướng dẫn chi tiết cách sửa lỗi mất số 0 đầu, chuẩn hóa đầu số 10/11 số và lọc trùng file danh sách khách hàng nhanh chóng mà không cần hàm phức tạp.",
+    "publishedAt": "2026-12-15T14:50:53.977Z",
+    "toolTarget": "csv-cleaner",
+    "keywords": [
+      "chuẩn hóa số điện thoại Excel",
+      "sửa lỗi mất số 0 đầu Excel",
+      "lọc trùng số điện thoại CSV"
+    ],
+    "source": "gemini:gemini-3.5-flash-lite",
+    "sections": [
+      {
+        "heading": "Tại sao file danh sách khách hàng thường bị lỗi số điện thoại?",
+        "body": "Khi bạn mở file Excel hoặc CSV chứa danh sách khách hàng, hệ thống thường tự động xóa chữ số 0 ở đầu các dãy số điện thoại (ví dụ: 0912345678 biến thành 912345678). Nguyên nhân là do định dạng ô đang ở dạng General hoặc Number thay vì Text. Ngoài ra, dữ liệu từ nhiều nguồn gộp lại thường lẫn lộn giữa các định dạng như +84, 84, hoặc thiếu số 0. Điều này khiến các chiến dịch gửi SMS Marketing, Zalo ZNS hoặc telesale bị gián đoạn, tốn thời gian và làm hỏng toàn bộ cơ sở dữ liệu CRM của bạn."
+      },
+      {
+        "heading": "Cách sửa lỗi mất số 0 đầu và chuẩn hóa số điện thoại trong Excel",
+        "body": "Để khắc phục thủ công trong Excel, bạn có thể áp dụng 3 bước sau: Thứ nhất, chuyển đổi định dạng toàn bộ cột số điện thoại sang 'Text' trước khi nhập liệu. Thứ hai, sử dụng hàm TEXT để ép định dạng: nhập công thức `=TEXT(A2, \"0000000000\")` cho các ô bị mất số 0. Thứ ba, để chuyển đổi tất cả về chuẩn quốc gia (+84), dùng hàm thay thế: `=IF(LEFT(A2,1)=\"0\",\"+84\"&MID(A2,2,LEN(A2)),\"+84\"&A2)`. Đối với việc lọc bỏ các số điện thoại trùng lặp, hãy sử dụng tính năng Remove Duplicates trong thẻ Data. Tuy nhiên, cách này rất dễ gây treo máy nếu file của bạn vượt quá 10.000 dòng dữ liệu."
+      },
+      {
+        "heading": "Chuẩn hóa và lọc trùng số điện thoại hàng loạt trong 3 giây với DocForge AI",
+        "body": "Nếu bạn không rành về hàm Excel hoặc file CSV quá nặng gây lỗi, hãy sử dụng công cụ csv-cleaner miễn phí trên DocForge AI. Truy cập trình duyệt, kéo thả file danh sách khách hàng vào công cụ csv-cleaner. Hệ thống sẽ tự động quét, khôi phục lại số 0 bị mất ở đầu, chuẩn hóa toàn bộ đầu số 09x thành định dạng +84 thống nhất và tự động lọc sạch các dòng chứa số điện thoại trùng lặp chỉ trong vài giây. Không cần cài phần mềm, bảo mật tuyệt đối và xuất file sạch sẽ sẵn sàng cho mọi chiến dịch."
+      }
+    ]
+  },
+  {
     "slug": "ats-resume-keywords-guide-how-to-match-job-descriptions-without-keyword-stuffing",
     "lang": "en",
     "title": "ATS Resume Keywords Guide: Match Job Descriptions Naturally",

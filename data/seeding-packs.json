@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261215-06",
+    "createdAt": "2026-12-15T14:51:02.257Z",
+    "toolFocus": "csv-cleaner",
+    "theme": "Cứu nguy file CSV khách hàng lỗi font tiếng Việt, sai tên miền email (gmial.com) và mất số 0 đầu SĐT trong 10 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Hôm nay mình vừa cứu được đống data khách hàng bị lỗi font chữ tiếng Việt, email gõ nhầm thành @gmial.com và bay sạch số 0 ở đầu số điện thoại trước giờ chạy campaign. Chia sẻ nhanh 3 mẹo xử lý thủ công và cách tự động hóa:\n\n1. Lỗi font tiếng Việt (Unicode/UTF-8): Thường do file export từ phần mềm cũ. Mẹo nhanh là mở bằng Google Sheets thay vì Excel trực tiếp để giảm tình trạng biến thành ký tự lạ.\n2. Lỗi email gõ sai phổ biến: Dùng hàm tìm kiếm/thay thế (Ctrl+H) để quét nhanh các lỗi kinh điển như gmial.com, yaho.com.\n3. Mất số 0 đầu SĐT: Khi import CSV vào Excel, hệ thống thường tự động cắt số 0. Cần định dạng cột SĐT về dạng Text trước khi mở file.\n\nNếu anh em lười dùng hàm phức tạp và muốn fix sạch 3 lỗi này trong 10 giây chỉ bằng một cú kéo thả (kể cả file hàng chục ngàn dòng), mình vừa dựng một tool web nhẹ nhàng miễn phí ở đây để anh em xài thử: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_csv-cleaner#tools",
+    "linkedinThreadsEn": "We've all been there: exporting a CSV from a CRM only to find broken Vietnamese accents, lost leading zeros on phone numbers, and typos like '@gmial.com'. Manual cleanup takes hours. Here is a faster way to sanitize your data instantly:\n\n1. Set phone columns to 'Text' before opening CSVs to preserve leading zeros.\n2. Run regex find-and-replace for top 10 common domain typos.\n3. Or drop your messy file into this quick free utility I built to auto-clean everything in 10 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Nhìn bảng data khách hàng thế này có phát khóc không anh em? Lỗi font tiếng Việt, mất số 0 đầu SĐT, lại còn dính email gmial.com nữa chứ!\n[3-23s Demo] Thay vì ngồi sửa từng dòng mất cả tiếng, mình vừa kéo thả file CSV vào cái tool này. Bấm một phát: font chữ về chuẩn Unicode, số 0 được khôi phục nguyên bản, và toàn bộ đuôi email sai chính tả được vá lại tự động chỉ trong vòng 10 giây. Quá mượt cho một nốt nhạc!\n[23-30s CTA] Anh em làm marketing hay sales nào hay bị lỗi data giống mình thì cứ thử ngay công cụ miễn phí tại DocForge AI nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_tiktok_csv-cleaner#tools",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
+  },
+  {
     "packId": "SEED-20261215-05",
     "createdAt": "2026-12-15T02:42:37.411Z",
     "toolFocus": "cv-ats",
