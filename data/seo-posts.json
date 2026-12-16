@@ -1,5 +1,34 @@
 [
   {
+    "slug": "active-recall-study-workflow-convert-lecture-outlines-into-practice-tests-fast",
+    "lang": "en",
+    "title": "Active Recall Study Workflow: Turn Lecture Notes Into Practice Tests Fast",
+    "excerpt": "Master exam prep using an active recall quiz generator. Learn how to convert lecture notes into practice tests and Anki CSV decks in seconds.",
+    "publishedAt": "2026-12-16T01:58:05.771Z",
+    "toolTarget": "quiz-maker",
+    "keywords": [
+      "active recall quiz generator",
+      "convert notes to quiz",
+      "Anki deck CSV maker",
+      "exam prep tools"
+    ],
+    "source": "gemini:gemini-3.5-flash-lite",
+    "sections": [
+      {
+        "heading": "Why Passive Reading Fails Exam Prep",
+        "body": "Re-reading lecture outlines creates an illusion of competence. Your brain recognizes the material, leading you to believe you have mastered it when you have only built familiarity. To actually retain complex data, you must force retrieval practice. Active recall forces your brain to reconstruct information from scratch, strengthening neural pathways. When you pair this cognitive strategy with targeted exam prep tools, you shift from passive consumption to aggressive retention. Testing yourself regularly exposes knowledge gaps immediately, allowing you to redirect your limited study hours to weak spots before finals week arrives."
+      },
+      {
+        "heading": "Step-by-Step Workflow to Build Practice Tests",
+        "body": "First, consolidate your raw lecture notes into a clean, text-based outline focusing strictly on definitions, key concepts, and cause-and-effect relationships. Second, review the text and manually highlight 15 to 20 core questions that target high-yield exam themes. Third, format these questions into a clear question-and-answer pair structure or multiple-choice options. Finally, test yourself strictly without looking at your notes, grading each response honestly. By repeating this cycle over three distinct study sessions, you ensure long-term retention of difficult technical definitions and conceptual frameworks required for top grades."
+      },
+      {
+        "heading": "Automating Your Workflow with DocForge AI",
+        "body": "Manually formatting study materials wastes valuable study time. You can skip the tedious manual copy-pasting by using DocForge AI's free quiz-maker tool. Simply paste your dense lecture outline into the active recall quiz generator, and it will instantly convert notes to quiz formats or generate an Anki deck CSV maker export file. This seamless automation lets you build robust practice tests in under thirty seconds, maximizing your actual study hours and eliminating prep friction."
+      }
+    ]
+  },
+  {
     "slug": "chuan-hoa-so-dien-thoai-viet-nam-09x-84-hang-loat-trong-file-danh-sach-khach-han",
     "lang": "vi",
     "title": "Chuẩn hóa số điện thoại Việt Nam 09x/+84 hàng loạt trong Excel & CSV",

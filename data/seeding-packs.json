@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261216-07",
+    "createdAt": "2026-12-16T01:58:08.647Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn hàng đống slide và giáo trình dày cộp chắc chắn khiến nhiều bạn nản lòng. Chia sẻ với anh em 3 mẹo nhỏ giúp mình tiết kiệm 70% thời gian ôn tập:\n\n1. Cô đọng kiến thức: Thay vì đọc lại toàn bộ, hãy dùng AI tóm tắt các ý chính, khái niệm cốt lõi của từng chương.\n2. Chủ động gợi nhớ (Active Recall): Biến lý thuyết khô khan thành các câu hỏi trắc nghiệm để tự kiểm tra mức độ hiểu bài.\n3. Lặp lại ngắt quãng (Spaced Repetition): Đưa các nội dung hay quên vào dạng thẻ ghi nhớ điền khuyết (Cloze deletion) để ép não bộ ghi nhớ sâu hơn.\n\nThay vì mất hàng giờ tự gõ thủ công từng câu hỏi hay tạo thẻ flashcard trên Anki, mình thường copy nội dung bài giảng dán vào công cụ quiz-maker miễn phí này để nó tự sinh ra bộ câu hỏi và file import Anki (bản 2.1.54+) chỉ trong 30 giây. Anh em thử xem sao nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools",
+    "linkedinThreadsEn": "Struggling to memorize endless lecture slides before finals? Stop highlighting and start active recalling. Here is a fast 3-step study workflow: 1) Paste your messy lecture notes, 2) Auto-generate practice MCQs to test knowledge gaps, and 3) Export Cloze deletion flashcards directly into Anki (v2.1.54+) for spaced repetition. Instead of spending hours manual-typing flashcards, you can automate the heavy lifting in 30 seconds using this free quiz-maker tool: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Ôn thi cuối kỳ mà lười làm flashcard với đề cương thì xem ngay cách này! \n[3-23s Demo] Chỉ cần copy đống slide bài giảng dài lê thê, dán thẳng vào đây. Bấm một phát là công cụ tự động nhả ra một bộ đề trắc nghiệm sát chương trình, kèm luôn file thẻ Anki Cloze điền khuyết chuẩn bản 2.1.54+ để học lặp lại ngắt quãng. Mọi thứ hoàn thành gọn ghẽ chỉ trong 30 giây, không tốn một công gõ tay.\n[23-30s CTA] Link công cụ mình để ngay ở phần bio/mô tả bên dưới cho bạn nào cần ôn thi gấp nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
     "packId": "SEED-20261215-06",
     "createdAt": "2026-12-15T14:51:02.257Z",
     "toolFocus": "csv-cleaner",
