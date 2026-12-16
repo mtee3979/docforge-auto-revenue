@@ -1,5 +1,35 @@
 [
   {
+    "id": "82030f383c3a",
+    "source": "Dev.to Career",
+    "title": "The Boring Spreadsheet Behind My Side Income in Romania",
+    "url": "https://dev.to/johnmcv/the-boring-spreadsheet-behind-my-side-income-in-romania-1630",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-16T13:53:29.202Z"
+  },
+  {
+    "id": "e05950f99db5",
+    "source": "HN Show/New",
+    "title": "Show HN: A resume keyword checker that runs in the browser",
+    "url": "https://www.eloovor.com/tools/resume-keyword-checker",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Show HN: A resume keyword checker that runs in the browser\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-16T13:53:28.899Z"
+  },
+  {
+    "id": "f3ba45e76cd3",
+    "source": "HN Ask",
+    "title": "Ask HN: Who's hiring more due to AI?",
+    "url": "https://news.ycombinator.com/item?id=50911750",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Ask HN: Who's hiring more due to AI?\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-16T13:53:28.639Z"
+  },
+  {
     "id": "4e75b2c70a2a",
     "source": "Dev.to Career",
     "title": "I parsed all 227 posts in the December 2026 HN \"Who is hiring?\" thread. LLM mentions up 50%, Rust down, visa sponsorship still rare",

@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261216-08",
+    "createdAt": "2026-12-16T13:53:27.672Z",
+    "toolFocus": "invoice-qr",
+    "theme": "Freelancer gửi báo giá PDF gắn sẵn mã VietQR động giúp khách quét thanh toán nhanh gấp 3 lần",
+    "engine": "template-fallback",
+    "fbGroupVi": "Mẹo nhỏ cho anh em hay dính lỗi \"Freelancer gửi báo giá PDF gắn sẵn mã VietQR động giúp khách quét thanh toán nhanh gấp 3 lần\":\n1) Chuẩn hóa định dạng ngay từ đầu (Unicode UTF-8 / bố cục rõ ràng) thay vì sửa tay từng dòng.\n2) Kiểm tra lại các lỗi hay bị bỏ sót (từ khóa thiếu, dòng trùng lặp, sai tên miền email gmial.com, mất số 0 đầu SĐT).\n3) Dùng thử bộ công cụ chạy thẳng trên trình duyệt (không cần cài phần mềm, không cần đăng ký) mình đang phát triển tại đây: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_invoice-qr#tools\nAnh em dùng thử thấy chỗ nào cần nâng cấp cứ bấm nút Góp ý dưới công cụ, hệ thống tự cập nhật cải tiến mỗi ngày nhé!",
+    "linkedinThreadsEn": "Most people still lose 30–60 minutes every week fixing formatting manually (invoice-qr).\n\nI built a zero-signup browser toolkit that handles ATS resume keyword gaps, OWASP-safe UTF-8 CSV cleanup (including gmial.com typo auto-fixes), Anki 2.1.54+ Cloze flashcards, and VietQR invoices — updated daily.\n\nTry it free right in your browser: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_invoice-qr#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Đừng ngồi sửa tay 30 phút nữa — thử cách tự động này trong 10 giây!\n[3-23s Demo] Quay màn hình dán dữ liệu thật vào tab invoice-qr trên DocForge AI -> chỉ rõ số lỗi được tự động sửa ngay lập tức -> bấm tải file sạch.\n[23-30s CTA] Dùng thử miễn phí trực tiếp trên trình duyệt tại docforge-auto-revenue.vercel.app (cập nhật tính năng mới mỗi ngày!).",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_invoice-qr#tools"
+  },
+  {
     "packId": "SEED-20261216-07",
     "createdAt": "2026-12-16T01:58:08.647Z",
     "toolFocus": "quiz-maker",
