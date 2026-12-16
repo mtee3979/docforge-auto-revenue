@@ -91,6 +91,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-0a70d634f5da",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (BrowserStack)",
+    "title": "[Hiring] Talent Acquisition Consultant — BrowserStack",
+    "url": "https://remoteOK.com/remote-jobs/remote-talent-acquisition-consultant-browserstack-1138994",
+    "publishedAt": "2026-12-15T09:40:22+00:00",
+    "discoveredAt": "2026-12-16T12:49:15.524Z",
+    "estimatedRewardUsd": 200,
+    "rewardLabel": "$200 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data",
+      "API/Backend/Webhook"
+    ],
+    "ctq": {
+      "rewardClarity": 18,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 90
+    },
+    "blueprintSummary": "1. Audit current TA tech stack, CSV tracking, and webhook flows. 2. Build automated API data pipelines to sync recruitment funnels cleanly into Excel. 3. Validate data integrity and hand over clean documentation. Milestone: 50% upfront, 50% upon successful deployment. Verification: End-to-end test run of pipeline, error-free CSV export, and webhook latency check.",
+    "proposalOrPrompt": "Hi BrowserStack team, your scale is impressive, and I can help optimize your TA data infrastructure without the bloat. I specialize in backend data pipelines, CSV processing, and webhook integrations. I will audit your current recruitment data flow and build a streamlined, automated Excel/API connector. No fluff—just clean, reliable engineering. You can review my live technical execution here: https://docforge-auto-revenue.vercel.app. Let’s connect to fix your TA bottlenecks efficiently.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-f0d992b52947",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -150,6 +180,36 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-8c3559a7258e",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (NVIDIA)",
+    "title": "[Hiring] Senior Applied Research Scientist â Computational Geometry and Meshing — NVIDIA",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-applied-research-scientist-computational-geometry-and-meshing-nvidia-1138992",
+    "publishedAt": "2026-12-15T09:00:22+00:00",
+    "discoveredAt": "2026-12-16T12:49:16.986Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 82
+    },
+    "blueprintSummary": "1. Audit current CAD-to-mesh data pipelines and GPU bottlenecks. 2. Prototype AI-native spatial data structures and discretization scripts in Python. 3. Benchmark numerical accuracy and delivery. Milestone 1 (50%): Algorithm audit & prototype. Milestone 2 (50%): Final code & GPU-ready integration. Quality check: Zero-defect data handling, automated validation tests, and execution speed.",
+    "proposalOrPrompt": "Hi NVIDIA team, Your search for an Applied Research Scientist in computational geometry and AI-native meshing directly aligns with my Python automation and algorithmic workflow expertise. I cut through the fluff to build robust, high-performance spatial data structures that move design data reliably from CAD to simulation. I can immediately help optimize your GPU-accelerated discretization pipelines. Check out my live engineering execution here: https://docforge-auto-revenue.vercel.app. Let's start with a focused technical audit of your current meshing bottlenecks before scaling up the contract. Best regards.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-oobe-capital-agent",
     "track": "BOUNTY",
     "tier": "SILVER",
@@ -178,6 +238,66 @@
     "proposalOrPrompt": "Optional (only if user approves >=20 USDC Solana mainnet budget): Design risk-bounded capital agent mandate for Steve Capital (steve.oobeprotocol.ai), log verified Arena XP & execution metrics, and prepare Superteam Earn submission for https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards.",
     "status": "QUALIFIED",
     "aiEngine": "sixsigma-live-verified"
+  },
+  {
+    "id": "opp-a242fd15a26d",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (BrowserStack)",
+    "title": "[Hiring] Lead Engineer - Customer Engineering | Automation Testing - Selenium  | Pre-sales & Post-sales — BrowserStack",
+    "url": "https://remoteOK.com/remote-jobs/remote-lead-engineer-customer-engineering-automation-testing-selenium-pre-sales-post-sales-browserstack-1138989",
+    "publishedAt": "2026-12-15T08:00:22+00:00",
+    "discoveredAt": "2026-12-16T12:49:20.040Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 78
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, AI/LLM/Agent. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Lead Engineer - Customer Engineering | Automation Testing - Selenium  | Pre-sales & Post-sales — BrowserStack\" and can help deliver this cleanly using Python/Automation, AI/LLM/Agent. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-686af14b191d",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (BrowserStack)",
+    "title": "[Hiring] Senior SDE - Customer Engineering | Automation Testing - Selenium  | Pre-sales & Post-sales | — BrowserStack",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-sde-customer-engineering-automation-testing-selenium-pre-sales-post-sales-browserstack-1139002",
+    "publishedAt": "2026-12-15T12:20:22+00:00",
+    "discoveredAt": "2026-12-16T12:49:18.124Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 78
+    },
+    "blueprintSummary": "1. Architecture & Gap Analysis: Review Selenium/Python automation stack and pre-sales integration workflows. 2. Implementation: Build robust test automation scripts and AI/LLM-driven testing enhancements. 3. Validation & Handoff: Execute end-to-end testing and document system handoff. Milestone: 50% upfront, 50% upon successful delivery. Quality Checklist: Zero-defect verification, clean code compliance, performance benchmarks met.",
+    "proposalOrPrompt": "Hi BrowserStack team, I see you need a Senior SDE for Customer Engineering and Automation Testing with Selenium, Python, and AI capabilities. As a Six Sigma technical freelancer, I focus on ruthless execution and zero fluff. I can help optimize your pre/post-sales automation pipelines and integrate smart LLM-driven testing efficiently. \n\nNo fake claims—review my live automation proof here: https://docforge-auto-revenue.vercel.app\n\nLet’s start with a quick, high-impact audit of your current setup. Ready when you are.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-d9944966073b",
@@ -240,6 +360,36 @@
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-5fb03df86984",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (NVIDIA)",
+    "title": "[Hiring] Senior Reliability Engineer, DGX Cloud — NVIDIA",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-reliability-engineer-dgx-cloud-nvidia-1138991",
+    "publishedAt": "2026-12-15T08:40:21+00:00",
+    "discoveredAt": "2026-12-16T12:49:20.226Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 76
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, AI/LLM/Agent. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Senior Reliability Engineer, DGX Cloud — NVIDIA\" and can help deliver this cleanly using Python/Automation, AI/LLM/Agent. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
   },
   {
     "id": "opp-03453a3b7ba3",
