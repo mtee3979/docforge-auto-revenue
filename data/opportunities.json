@@ -31,6 +31,66 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-029892bbf790",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (EVERSANA)",
+    "title": "[Hiring] Media Operations Associate Director — EVERSANA",
+    "url": "https://remoteOK.com/remote-jobs/remote-media-operations-associate-director-eversana-1138954",
+    "publishedAt": "2026-12-14T20:20:21+00:00",
+    "discoveredAt": "2026-12-16T01:05:29.625Z",
+    "estimatedRewardUsd": 11000,
+    "rewardLabel": "$11,000 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 94
+    },
+    "blueprintSummary": "1. Audit current media ops workflows and data bottlenecks. 2. Build Python and Excel automation scripts to streamline reporting. 3. Validate outputs against baseline data. Milestone 1: Discovery & Draft (50%). Milestone 2: Final Delivery & Handover (50%). Checklist: 100% script error handling, clean CSV outputs, documentation, and stakeholder review.",
+    "proposalOrPrompt": "Hi EVERSANA Team, I noticed your need for robust Media Operations leadership. As a Six Sigma technical freelancer, I specialize in automating messy media workflows and building reliable Python/Excel data pipelines. I can streamline your media operations and reporting overhead immediately with zero fluff. Check out my live data automation work at https://docforge-auto-revenue.vercel.app. Let's start with a quick workflow audit to identify your biggest bottlenecks before any commitment. Best, Minh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-2c9131e6753c",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (UV Cyber)",
+    "title": "[Hiring] Splunk SOAR Engineer II — UV Cyber",
+    "url": "https://remoteOK.com/remote-jobs/remote-splunk-soar-engineer-ii-uv-cyber-1138965",
+    "publishedAt": "2026-12-15T00:20:23+00:00",
+    "discoveredAt": "2026-12-16T01:05:28.033Z",
+    "estimatedRewardUsd": 11000,
+    "rewardLabel": "$11,000 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 16,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 94
+    },
+    "blueprintSummary": "1. Audit current Splunk SOAR playbooks and Python automation scripts for bottlenecks. 2. Refine, test, and optimize custom action handlers with zero-downtime deployment. 3. Document configurations and run rigorous QA testing. Milestone structure: 50% upfront, 50% upon deployment. Quality checklist: Python syntax validation, execution time benchmarking, error-handling audit, full documentation delivery, and client sign-off.",
+    "proposalOrPrompt": "Hi UV Cyber team, I build robust, production-grade Python automations and maintain airtight documentation and QA workflows for complex SecOps environments. I can immediately optimize your Splunk SOAR playbooks to ensure reliable, low-latency incident response. No fluff—just clean code, rigorous testing, and seamless execution. To prove capability upfront, I’ll audit your most complex playbook script for free. Check my live engineering portfolio here: https://docforge-auto-revenue.vercel.app. Let’s connect to review your exact automation bottlenecks.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-f0d992b52947",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -118,6 +178,37 @@
     "proposalOrPrompt": "Optional (only if user approves >=20 USDC Solana mainnet budget): Design risk-bounded capital agent mandate for Steve Capital (steve.oobeprotocol.ai), log verified Arena XP & execution metrics, and prepare Superteam Earn submission for https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards.",
     "status": "QUALIFIED",
     "aiEngine": "sixsigma-live-verified"
+  },
+  {
+    "id": "opp-d9944966073b",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Guidewire)",
+    "title": "[Hiring] Principal Sales Compensation Consultant — Guidewire",
+    "url": "https://remoteOK.com/remote-jobs/remote-principal-sales-compensation-consultant-guidewire-1138957",
+    "publishedAt": "2026-12-14T21:20:39+00:00",
+    "discoveredAt": "2026-12-16T01:05:34.645Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Excel/CSV/Data, API/Backend/Webhook, AI/LLM/Agent. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Principal Sales Compensation Consultant — Guidewire\" and can help deliver this cleanly using Excel/CSV/Data, API/Backend/Webhook, AI/LLM/Agent. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
   },
   {
     "id": "opp-6010c9e547ab",
