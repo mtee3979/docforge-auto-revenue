@@ -210,6 +210,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-77e2b8b8c72b",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Red Hat)",
+    "title": "[Hiring] Principal Technical Support Engineer — Red Hat",
+    "url": "https://remoteOK.com/remote-jobs/remote-principal-technical-support-engineer-red-hat-1139062",
+    "publishedAt": "2026-12-16T14:40:08+00:00",
+    "discoveredAt": "2026-12-17T18:39:19.593Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 80
+    },
+    "blueprintSummary": "1. Audit infrastructure logs and current escalation bottlenecks. 2. Implement automated Python/AI diagnostic scripts for rapid L3 triage. 3. Establish robust monitoring and runbooks. Milestone structure: 50% upfront to initiate diagnostic review; 50% upon deployment of automated triage tools. Verification checklist includes code review, error reduction metrics, and live environment test coverage.",
+    "proposalOrPrompt": "Hi Red Hat team, I specialize in L3 infrastructure troubleshooting, Python automation, and AI-driven diagnostic workflows for complex cloud environments. I can help optimize your OpenShift, Kubernetes, and OpenStack reliability by automating repetitive high-severity triage steps. I'd love to start with a quick audit of your current escalation pipelines. You can review my live technical implementation portfolio here: https://docforge-auto-revenue.vercel.app. Let's discuss how I can strengthen your 24/7 support framework. Best, Minh Nguyen.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-oobe-capital-agent",
     "track": "BOUNTY",
     "tier": "SILVER",
@@ -357,6 +387,36 @@
     },
     "blueprintSummary": "1. Audit Ensono's current Delivery Efficiency bottlenecks. 2. Build production-grade TypeScript/Python LLM automation scripts. 3. Deploy and validate throughput gains. Milestone 1 (50%): Architecture & prototype approval. Milestone 2 (50%): Final deployment & handoff. Verification: Automated test suite pass rate, zero-downtime execution logs, and benchmarked processing speed.",
     "proposalOrPrompt": "Hi Ensono Team, I see your Delivery Efficiency and Improvements team needs a pragmatic AI Software Engineer to cut friction using TypeScript, Python, and LLM automation—without the corporate fluff. I build high-ROI document and workflow engines. For proof of execution, test my live production app at https://docforge-auto-revenue.vercel.app. I am ready to run a rapid 48-hour diagnostic audit on your current workflow bottlenecks before writing a single line of production code. Let's optimize throughput immediately. Best, Minh Nguyen.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-407e4ce703d1",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (CDW)",
+    "title": "[Hiring] Lead Sales Operations Specialist — CDW",
+    "url": "https://remoteOK.com/remote-jobs/remote-lead-sales-operations-specialist-cdw-1139058",
+    "publishedAt": "2026-12-16T13:40:08+00:00",
+    "discoveredAt": "2026-12-17T18:39:21.314Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "API/Backend/Webhook",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 76
+    },
+    "blueprintSummary": "1. Audit existing Salesforce opportunity pipelines and multi-manufacturer quoting workflows. 2. Configure robust API/webhook integrations to automate data sync between vendors and internal systems. 3. Execute end-to-end QA testing on order execution paths. Milestone split: 50% upfront, 50% upon deployment. Verification checklist: webhook uptime log, automated quote accuracy report, Salesforce data hygiene audit.",
+    "proposalOrPrompt": "Hi CDW Team, I read your RemoteOK listing for the Lead Sales Operations Specialist. You need someone to handle complex, multi-manufacturer account work, streamline Salesforce opportunity management, and enforce strict order execution without friction. As a Six Sigma technical freelancer, I eliminate process bottlenecks using rigorous data validation and backend integrations. I built DocForge (https://docforge-auto-revenue.vercel.app) to automate complex document workflows and revenue operations cleanly. I can run an immediate audit on your quoting bottlenecks this week. Let’s connect to lock down your order progression pipeline.",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
