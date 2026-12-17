@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261217-10",
+    "createdAt": "2026-12-17T13:53:40.135Z",
+    "toolFocus": "csv-cleaner",
+    "theme": "Cứu nguy file CSV khách hàng lỗi font tiếng Việt, sai tên miền email (gmial.com) và mất số 0 đầu SĐT trong 10 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Hôm nay mình vừa cứu được một đống dữ liệu khách hàng export từ hệ thống cũ sang, đọc mà muốn khóc thét: tiếng Việt toàn ô vuông, email 'gmail.com' thành 'gmial.com', và cột số điện thoại bay sạch số 0 ở đầu (090 thành 90). Chia sẻ nhanh 3 mẹo xử lý tay trước khi dùng tool:\n\n1. Lỗi font (UTF-8 vs Unicode): Thường do lúc mở file trực tiếp bằng Excel. Bạn nên dùng Notepad++ chuyển encoding về UTF-8 trước khi mở.\n2. Lỗi mất số 0 SĐT: Đừng mở file trực tiếp bằng Excel vì nó tự động nhận diện kiểu số và xóa số 0. Hãy dùng tính năng 'Get & Transform Data' (Import từ Text/CSV) và định dạng cột SĐT là Text.\n3. Lỗi typo email: Tạo một cột phụ dùng hàm VLOOKUP hoặc công thức chuẩn hóa domain phổ biến.\n\nNhưng thú thật, ngồi làm tay cho 5,000 dòng thì mệt xỉu. Hôm qua lười quá mình viết nhanh một công cụ web nhỏ để tự động hóa 3 việc này (lọc font, vá đuôi email typo, thêm lại số 0). Ai hay phải xử lý file CSV bẩn thì dùng thử ở đây nhé, miễn phí hoàn toàn không cần đăng nhập: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_csv-cleaner#tools",
+    "linkedinThreadsEn": "Exported a legacy CRM list today and it was a mess: broken Vietnamese diacritics, 50+ emails typed as 'gmial.com', and every phone number missing its leading zero. Instead of spending an hour writing regex in Python or tedious Excel formulas, I put together a quick zero-dependency browser utility that cleans CSV encoding, patches common email typos, and restores phone number formats instantly. Try it free here (no login required): https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Cứu nguy file CSV khách hàng lỗi font tiếng Việt, sai tên miền email 'gmial.com' và mất số 0 đầu SĐT chỉ trong 10 giây!\n[3-23s Demo] (Quay màn hình thao tác kéo thả file CSV lỗi vào trang web, click một nút và toàn bộ số 0 được khôi phục, font tiếng Việt hiện rõ nét, email typo tự động sửa thành gmail.com). Các bạn thấy không, không cần dùng hàm Excel phức tạp hay code Python gì luôn.\n[23-30s CTA] Tool này hoàn toàn miễn phí và không cần đăng nhập. Link mình để ngay dưới phần bình luận tại DocForge AI nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
+  },
+  {
     "packId": "SEED-20261217-09",
     "createdAt": "2026-12-17T01:50:39.152Z",
     "toolFocus": "cv-ats",

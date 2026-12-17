@@ -1,5 +1,35 @@
 [
   {
+    "id": "fb65f9351478",
+    "source": "Dev.to Career",
+    "title": "Laid Off in Tech in 2026? How to Explain It in Your Next Interview (Answers + What to Say Next)",
+    "url": "https://dev.to/artur_czachor/laid-off-in-tech-in-2026-how-to-explain-it-in-your-next-interview-answers-what-to-say-next-1fd1",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Laid Off in Tech in 2026? How to Explain It in Your Next Interview (Answers + Wh\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-17T13:53:41.937Z"
+  },
+  {
+    "id": "1de5591432ce",
+    "source": "Dev.to Career",
+    "title": "Billing Clients Across USD, EUR & GBP in 2027: How Hidden FX Spreads & Tax Thresholds Quietly Eat 8% of Your Rate",
+    "url": "https://dev.to/vinicius_omatos_8ab36fb9/billing-clients-across-usd-eur-gbp-in-2027-how-hidden-fx-spreads-tax-thresholds-quietly-eat-2en9",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-17T13:53:41.937Z"
+  },
+  {
+    "id": "b355c94d9741",
+    "source": "Dev.to Career",
+    "title": "How We Measure STAR \"I vs We\" Drift, Backstory Bloat, and Acoustic Pauses in Engineering Interviews",
+    "url": "https://dev.to/shipcraftlabs/how-we-measure-star-i-vs-we-drift-backstory-bloat-and-acoustic-pauses-in-engineering-interviews-22an",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"How We Measure STAR \"I vs We\" Drift, Backstory Bloat, and Acoustic Pauses in Eng\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-17T13:53:41.937Z"
+  },
+  {
     "id": "3ca9dcf243a5",
     "source": "Dev.to Career",
     "title": "Why Your Beautiful Canva Resume Gets Scrambled by Workday and Greenhouse",
@@ -564,36 +594,6 @@
     "source": "HN Show/New",
     "title": "Show HN: Local Table and CSV Cleaner – Zero-upload browser utility",
     "url": "https://zonbielikesinging.github.io/test-one.github.io/table-cleaner/",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: http://localhost:3000/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-13T11:03:14.733Z"
-  },
-  {
-    "id": "4469621b322c",
-    "source": "HN Show/New",
-    "title": "E-Invoice Validator – .NET tools for electronic invoices",
-    "url": "https://github.com/debuggerone/e-invoice-validator",
-    "matched_tool": "invoice-qr",
-    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: http://localhost:3000/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-13T11:03:14.733Z"
-  },
-  {
-    "id": "1320ef514df5",
-    "source": "HN Show/New",
-    "title": "Show HN: Free ATS resume builder for India – 50 templates, no watermark",
-    "url": "https://www.resumemakery.com/",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Show HN: Free ATS resume builder for India – 50 templates, no watermark\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: http://localhost:3000/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-13T11:03:14.733Z"
-  },
-  {
-    "id": "3e9ff8804c4a",
-    "source": "HN Show/New",
-    "title": "Show HN: Supacsv, the fastest CSV parser for JavaScript/Python",
-    "url": "https://github.com/CyrusNuevoDia/supacsv",
     "matched_tool": "csv-cleaner",
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: http://localhost:3000/?utm_source=community_lead#tools",
     "status": "NEW",
