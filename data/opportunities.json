@@ -423,6 +423,35 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-b61f4be40b2e",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (VetsEZ)",
+    "title": "[Hiring] HealthShare Engineer (Remote Opportunity) — VetsEZ",
+    "url": "https://remoteOK.com/remote-jobs/remote-healthshare-engineer-remote-opportunity-vetsez-1139034",
+    "publishedAt": "2026-12-16T05:40:06+00:00",
+    "discoveredAt": "2026-12-17T06:52:07.416Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 74
+    },
+    "blueprintSummary": "1. Audit existing CI/CD pipelines and HealthShare infrastructure bottlenecks. 2. Implement automated patching, certificate tracking, and Tier 3 recovery scripts. 3. Validate deployment stability under federal DevSecOps compliance. Milestones: 50% upfront, 50% upon successful pipeline execution. Verification: Zero-downtime integration test run.",
+    "proposalOrPrompt": "Hello VetsEZ Team, I read your RemoteOK listing for the HealthShare Engineer role supporting federal healthcare modernization. With heavy expertise in Python, automation, and CI/CD pipelines, I can stabilize your production environments and streamline release cycles with zero fluff. I am US-based and ready to tackle your Tier 3 support, certificate administration, and infrastructure reliability needs. You can review my live automation engineering work here: https://docforge-auto-revenue.vercel.app. Let's start with a focused infrastructure audit to map out your exact integration bottlenecks. Best regards, Minh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-cefe51cba93b",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
