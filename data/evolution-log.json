@@ -1,5 +1,29 @@
 [
   {
+    "cycleId": "EVO-20261217-10",
+    "timestamp": "2026-12-17T15:36:19.485Z",
+    "trigger": "MANDATORY_PRO_UPGRADE",
+    "mode": "github-actions-evolver",
+    "openFeedbackCount": 0,
+    "auditStatus": "PASS",
+    "proSourcesStudied": [
+      "Freelance Contract & Cashflow Best Practices (Bonsai / Stripe Invoicing Standards)",
+      "Google web.dev (UX & Web Performance Pros): \"New to the web platform in November\"",
+      "Google web.dev (UX & Web Performance Pros): \"New to the web platform in October\"",
+      "Google web.dev (UX & Web Performance Pros): \"Experimental soft navigation metrics now available in CrUX\""
+    ],
+    "issuesDetected": [
+      "None — Mandatory proactive evolution cycle triggered by Zero-Idle Policy"
+    ],
+    "improvementShipped": {
+      "targetModule": "src/app/components/ToolsWorkspace.tsx",
+      "summary": "Add 50% Deposit / Balance Due milestone display and Invoice Due Date field in Tool 4 (Freelance Invoice + VietQR).",
+      "userImpact": "Aligns generated invoices with real-world freelance payment protection standards.",
+      "verification": "audit:m1 PASS (Audit Summary: 79 passed, 0 failed.)"
+    },
+    "nextCycleHypothesis": "Add ATS section completeness check (Summary / Experience / Skills / Education headings) to Tool 1."
+  },
+  {
     "cycleId": "EVO-20261216-09",
     "timestamp": "2026-12-16T15:37:27.546Z",
     "trigger": "MANDATORY_PRO_UPGRADE",
