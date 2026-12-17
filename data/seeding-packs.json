@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261217-09",
+    "createdAt": "2026-12-17T01:50:39.152Z",
+    "toolFocus": "cv-ats",
+    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Hôm qua có bạn intern hỏi mình: \"Em đầu tư thiết kế CV mất cả tuần, Canva đẹp lồng lộn mà sao gửi 10 công ty tạch cả 10?\". Lỗi không phải do năng lực, mà do CV của bạn đang thua trận ngay trước mắt AI.\n\nDưới đây là 3 lý do hệ thống ATS (Applicant Tracking System) loại CV đẹp:\n1. Dùng bảng (table), hộp text hoặc cột dọc: Máy quét không đọc được theo thứ tự ziczac, làm xáo trộn thông tin kinh nghiệm.\n2. Chèn icon kỹ năng/thanh level (ví dụ: Photoshop 4/5 sao): ATS không hiểu đây là gì và thường bỏ qua toàn bộ phần đó.\n3. Sai từ khóa mô tả công việc: ATS tìm kiếm từ khóa chính xác từ Job Description, nếu bạn dùng từ đồng nghĩa quá văn hoa, máy sẽ tính là 0 điểm.\n\nTrước khi gửi CV tiếp theo, hãy thử tự chấm điểm và rà soát lại lỗi định dạng với công cụ check ATS miễn phí của bên mình tại https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools nhé. Chúc các bạn sớm pass vòng gửi xe!",
+    "linkedinThreadsEn": "Spent hours on a Canva masterpiece CV, only to get ghosted instantly? The culprit isn't your skills—it's the ATS (Applicant Tracking System) parser.\n\n3 reasons why pretty CVs fail:\n1. Multi-column layouts confuse the text parser.\n2. Skill graphs/icons (e.g., 4/5 stars) translate to blank spaces for AI.\n3. Missing exact-match keywords from the Job Description.\n\nTest your resume against real ATS filters before hitting apply using our free checker tool: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Dừng thiết kế CV Canva kiểu này lại nếu không muốn bị máy tính loại ngay từ vòng gửi xe!\n[3-23s Demo] (Quay màn hình thao tác) Nhiều bạn cứ thích chèn bảng, cột dọc hay icon kỹ năng hình thanh đo thế này. Trông thì đẹp mắt nhưng hệ thống ATS của doanh nghiệp hoàn toàn không đọc được. Thay vào đó, hãy dùng định dạng text đơn giản, một cột dọc sạch sẽ. Các bạn có thể truy cập DocForge AI, vào mục công cụ CV ATS để tải CV lên, hệ thống sẽ tự động quét, chỉ ra lỗi định dạng và chấm điểm chính xác 100% miễn phí cho bạn.\n[23-30s CTA] Link công cụ mình để ở bio hoặc phần mô tả bên dưới nhé, nhớ check lại CV trước khi nộp đơn nha!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
+  },
+  {
     "packId": "SEED-20261216-08",
     "createdAt": "2026-12-16T13:53:27.672Z",
     "toolFocus": "invoice-qr",

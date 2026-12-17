@@ -1,5 +1,35 @@
 [
   {
+    "id": "3ca9dcf243a5",
+    "source": "Dev.to Career",
+    "title": "Why Your Beautiful Canva Resume Gets Scrambled by Workday and Greenhouse",
+    "url": "https://dev.to/apexcv/why-your-beautiful-canva-resume-gets-scrambled-by-workday-and-greenhouse-28g2",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Why Your Beautiful Canva Resume Gets Scrambled by Workday and Greenhouse\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-17T01:50:54.166Z"
+  },
+  {
+    "id": "b343fc7e6fc7",
+    "source": "Dev.to Career",
+    "title": "How to pull job listings from any Greenhouse careers page into a CSV (free API)",
+    "url": "https://dev.to/aleksandar_mlade_b8c39fe5/how-to-pull-job-listings-from-any-greenhouse-careers-page-into-a-csv-free-api-4j46",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-17T01:50:54.166Z"
+  },
+  {
+    "id": "7bc00326d273",
+    "source": "Dev.to Career",
+    "title": "Your biggest client might be your worst-paid one: a 3-number check for freelancers",
+    "url": "https://dev.to/yeogreenji/your-biggest-client-might-be-your-worst-paid-one-a-3-number-check-for-freelancers-4jcj",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-17T01:50:54.166Z"
+  },
+  {
     "id": "82030f383c3a",
     "source": "Dev.to Career",
     "title": "The Boring Spreadsheet Behind My Side Income in Romania",
@@ -568,15 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: http://localhost:3000/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-13T11:03:14.733Z"
-  },
-  {
-    "id": "16829662e37e",
-    "source": "HN Ask",
-    "title": "Ask HN: Would knowing the interview process upfront change where you apply?",
-    "url": "https://news.ycombinator.com/item?id=50869529",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Ask HN: Would knowing the interview process upfront change where you apply?\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: http://localhost:3000/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-13T11:03:14.226Z"
   }
 ]
