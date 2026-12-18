@@ -1,5 +1,25 @@
 [
   {
+    "id": "577966c76708",
+    "source": "Dev.to Career",
+    "title": "The 4-step email ladder I use for late invoices (without burning the client)",
+    "url": "https://dev.to/tadtad1289/the-4-step-email-ladder-i-use-for-late-invoices-without-burning-the-client-94l",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-18T01:50:22.748Z"
+  },
+  {
+    "id": "251d0cf5a0cf",
+    "source": "Dev.to Career",
+    "title": "Your CV is not rejected, it is unfindable: how parsing actually fails",
+    "url": "https://dev.to/annafu_video/your-cv-is-not-rejected-it-is-unfindable-how-parsing-actually-fails-1hb9",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Your CV is not rejected, it is unfindable: how parsing actually fails\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-18T01:50:22.748Z"
+  },
+  {
     "id": "fb65f9351478",
     "source": "Dev.to Career",
     "title": "Laid Off in Tech in 2026? How to Explain It in Your Next Interview (Answers + What to Say Next)",
@@ -578,25 +598,5 @@
     "draft_reply": "Quick tip on \"Hiring a full stack developer: a practical checklist\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: http://localhost:3000/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-13T11:03:15.898Z"
-  },
-  {
-    "id": "0ed7fb24cac1",
-    "source": "HN Show/New",
-    "title": "Show HN: Aiocalendar – Free printable calendars with holidays (PDF, Word, Excel)",
-    "url": "https://aiocalendar.com/",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: http://localhost:3000/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-13T11:03:14.733Z"
-  },
-  {
-    "id": "3054b629a792",
-    "source": "HN Show/New",
-    "title": "Show HN: Local Table and CSV Cleaner – Zero-upload browser utility",
-    "url": "https://zonbielikesinging.github.io/test-one.github.io/table-cleaner/",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: http://localhost:3000/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-13T11:03:14.733Z"
   }
 ]
