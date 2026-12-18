@@ -333,6 +333,37 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-372e3b3601a4",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Guidewire)",
+    "title": "[Hiring] AI Business Architect -Global Performance Solutions — Guidewire",
+    "url": "https://remoteOK.com/remote-jobs/remote-ai-business-architect-global-performance-solutions-guidewire-1139100",
+    "publishedAt": "2026-12-17T11:20:08+00:00",
+    "discoveredAt": "2026-12-18T12:45:51.952Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] AI Business Architect -Global Performance Solutions — Guidewire\" and can help deliver this cleanly using Python/Automation, AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-a242fd15a26d",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
@@ -455,6 +486,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-3d7fc4a6d4f2",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Red Hat)",
+    "title": "[Hiring] Strategic Accounts Manager 3 — Red Hat",
+    "url": "https://remoteOK.com/remote-jobs/remote-strategic-accounts-manager-3-red-hat-1139102",
+    "publishedAt": "2026-12-17T12:00:09+00:00",
+    "discoveredAt": "2026-12-18T12:45:53.165Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 76
+    },
+    "blueprintSummary": "1. Audit existing account planning framework and bottlenecks. 2. Build automated Python/LLM workflow to map C-level targets and whitespace opportunities. 3. Deploy orchestration dashboard and validate accuracy against historical data. Milestone 1: Discovery & Pipeline Automation ($75). Milestone 2: Executive Dashboard Deployment & Handover ($75). Verification: Zero-error data sync and tested agent response times under 2 seconds.",
+    "proposalOrPrompt": "Hi Red Hat hiring team, managing strategic accounts at scale requires orchestrating complex data without drowning in manual account planning cycles. I build Python and LLM-powered automation pipelines that streamline whitespace identification and cross-functional team alignment. I will audit your current account planning framework and deliver a functional prototype using your parameters before any commitment. Check my live automation work here: https://docforge-auto-revenue.vercel.app. Let's optimize your strategic revenue engine cleanly and efficiently.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-407e4ce703d1",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
@@ -570,6 +631,36 @@
     },
     "blueprintSummary": "1. Audit existing CI/CD pipelines and HealthShare infrastructure bottlenecks. 2. Implement automated patching, certificate tracking, and Tier 3 recovery scripts. 3. Validate deployment stability under federal DevSecOps compliance. Milestones: 50% upfront, 50% upon successful pipeline execution. Verification: Zero-downtime integration test run.",
     "proposalOrPrompt": "Hello VetsEZ Team, I read your RemoteOK listing for the HealthShare Engineer role supporting federal healthcare modernization. With heavy expertise in Python, automation, and CI/CD pipelines, I can stabilize your production environments and streamline release cycles with zero fluff. I am US-based and ready to tackle your Tier 3 support, certificate administration, and infrastructure reliability needs. You can review my live automation engineering work here: https://docforge-auto-revenue.vercel.app. Let's start with a focused infrastructure audit to map out your exact integration bottlenecks. Best regards, Minh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-b9e3cbd74058",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Unisys)",
+    "title": "[Hiring] Senior Teamcenter Application Support Engineer — Unisys",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-teamcenter-application-support-engineer-unisys-1139098",
+    "publishedAt": "2026-12-17T10:40:07+00:00",
+    "discoveredAt": "2026-12-18T12:45:59.482Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "API/Backend/Webhook",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 72
+    },
+    "blueprintSummary": "1. Audit Teamcenter 13.3+ architecture, BMIDE configs, and Tier 2 support logs. 2. Resolve production bottlenecks, FMS/Dispatcher services, and API/webhook errors. 3. Validate system stability via structured QA test scripts. Milestone 1: Diagnostic audit & root-cause report ($75). Milestone 2: Fix deployment & verification ($75). Quality Check: Zero-defect test pass on workflows and Azure-hosted components.",
+    "proposalOrPrompt": "Unisys Teamating Support Lead,\n\nI provide zero-fluff, senior-level Siemens Teamcenter 13.3+ administration, Tier 2 troubleshooting, and backend API/webhook issue resolution. I will secure your production environment, Pool Manager, and Active Workspace without downtime.\n\nLet’s start with a rapid diagnostic audit of your current workflow and BMIDE configurations to pinpoint root causes.\n\nReview my live engineering portfolio here: https://docforge-auto-revenue.vercel.app\n\nReady to start immediately. \n\nBest,\nMinh Nguyen",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
