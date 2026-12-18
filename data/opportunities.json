@@ -31,6 +31,36 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-3f2cad4a57ca",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (ClickHouse)",
+    "title": "[Hiring] Senior Deal Desk Manager — ClickHouse",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-deal-desk-manager-clickhouse-1139074",
+    "publishedAt": "2026-12-17T02:40:07+00:00",
+    "discoveredAt": "2026-12-18T06:51:52.352Z",
+    "estimatedRewardUsd": 15000,
+    "rewardLabel": "$15,000 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 96
+    },
+    "blueprintSummary": "1. Audit current quote workflows, pricing guardrails, and CRM approval bottlenecks. 2. Build Python/Webhook automation scripts to auto-generate and validate complex usage-based proposals. 3. Deploy standardized playbooks and end-to-end Deal Desk tracking. Milestone structure: 50% upfront, 50% upon live deployment. Verification: 100% automated quote-to-approval error-free testing.",
+    "proposalOrPrompt": "Hi ClickHouse team, you need a Deal Desk Manager who can accelerate complex usage-based deals while automating the operational drag. I specialize in backend Python automation, webhook integrations, and RevOps workflow optimization. I built DocForge (https://docforge-auto-revenue.vercel.app) to instantly generate accurate, margin-protected commercial proposals and eliminate approval bottlenecks. I can audit your current deal-flow constraints and build your first automated pricing guardrail script this week. Let’s get your sales cycles moving faster with zero friction. Best, Minh Nguyen.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-029892bbf790",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -178,6 +208,39 @@
     "proposalOrPrompt": "Track PR https://github.com/hanzoai/cloud/pull/245 — awaiting @zeekay native ci.hanzo.ai qualification and merge.",
     "status": "SUBMITTED",
     "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-a765ef861381",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Netomi)",
+    "title": "[Hiring] SDE II Frontend (Contract) — Netomi",
+    "url": "https://remoteOK.com/remote-jobs/remote-sde-ii-frontend-contract-netomi-1139086",
+    "publishedAt": "2026-12-17T06:40:06+00:00",
+    "discoveredAt": "2026-12-18T06:51:54.052Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "TypeScript/JS",
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 82
+    },
+    "blueprintSummary": "1. Audit existing frontend architecture and test build systems for performance bottlenecks. 2. Implement modular, responsive UI components using TypeScript/JS matching Netomi design specs. 3. Finalize integration tests and deployment pipelines.\n\nMilestones: 50% upfront to initiate architectural audit and core UI module setup; 50% upon delivery of fully tested, production-ready components.\n\nChecklist: Code review, automated test coverage, performance benchmarks, and cross-browser responsiveness validation.",
+    "proposalOrPrompt": "Hi Netomi Team,\n\nBuilding agentic AI interfaces for global brands like Delta and MetLife demands rigorous frontend performance, bulletproof build systems, and pixel-perfection. I specialize in scalable TypeScript/JS architectures, automated testing, and turning complex wireframes into high-performance UI components.\n\nTo prove capability upfront, I can run a quick diagnostic audit on your current UI module bottlenecks before any contract starts.\n\nExplore my production-ready work here: https://docforge-auto-revenue.vercel.app\n\nLet’s build reliable CX systems at scale.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-8c3559a7258e",
