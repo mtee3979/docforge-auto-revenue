@@ -455,6 +455,36 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-a2624957016d",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (BrowserStack)",
+    "title": "[Hiring] SDE - Customer Engineering | Automation Testing - Selenium | Pre-sales & Post-sales — BrowserStack",
+    "url": "https://remoteOK.com/remote-jobs/remote-sde-customer-engineering-automation-testing-selenium-pre-sales-post-sales-browserstack-1139234",
+    "publishedAt": "2026-12-18T13:00:08+00:00",
+    "discoveredAt": "2026-12-19T18:34:06.960Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit existing pre/post-sales workflows and test automation pipelines.\n2. Develop robust Python-backed automation and AI/LLM agent enhancements.\n3. Validate execution metrics and scale.\nMilestones: 50% upfront, 50% on successful deployment.\nQuality Checklist: 100% test pass rate, latency benchmarks, zero-regression guarantee.",
+    "proposalOrPrompt": "Hi BrowserStack team, I build high-reliability Python automation and AI agent workflows designed for scale. I can help bridge your pre-sales and post-sales technical needs with clean, zero-fluff code that reduces maintenance overhead. To prove capability upfront, I built a live validation system: https://docforge-auto-revenue.vercel.app. Let's solve a specific automation bottleneck together this week. No fluff, just results.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-372e3b3601a4",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
