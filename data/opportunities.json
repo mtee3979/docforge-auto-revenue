@@ -121,6 +121,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-05a8e6ffec13",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Tilt)",
+    "title": "[Hiring] Senior Manager, AI-Enabled Operations — Tilt",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-manager-ai-enabled-operations-tilt-1139157",
+    "publishedAt": "2026-12-18T05:00:07+00:00",
+    "discoveredAt": "2026-12-19T06:44:36.087Z",
+    "estimatedRewardUsd": 16000,
+    "rewardLabel": "$16,000 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 92
+    },
+    "blueprintSummary": "1. Audit existing Sierra/Vera AI agent performance metrics and escalation error logs.\n2. Configure Python-based automation pipelines to optimize resolution paths and reduce API costs.\n3. Deploy continuous monitoring for risk compliance.\n\nMilestones: 50% upfront, 50% on successful deployment.\n\nVerification: 15% drop in human escalation rates within 14 days.",
+    "proposalOrPrompt": "Hi Tilt Team,\n\nYou need to optimize Sierra and Vera without breaking compliance or ballooning LLM costs. As a Six Sigma technical freelancer, I don't use AI fluff—I fix process bottlenecks and streamline agentic workflows using Python and strict QA metrics.\n\nI built automated document and data pipelines here: https://docforge-auto-revenue.vercel.app\n\nFor $150, I will run a 48-hour diagnostic on your current AI agent error logs and deliver a prioritized optimization roadmap. If it adds value, we can scale up.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-0a70d634f5da",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -207,6 +237,37 @@
     "blueprintSummary": "PR #245 submitted (head 9c39960e). Resolved all @zeekay trust-boundary & tenant-isolation review points with loopback tests, Go vet (linux/amd64) & GitGuardian PASS. Awaiting ci.hanzo.ai qualification.",
     "proposalOrPrompt": "Track PR https://github.com/hanzoai/cloud/pull/245 — awaiting @zeekay native ci.hanzo.ai qualification and merge.",
     "status": "SUBMITTED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-c569d849538a",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Xsolla)",
+    "title": "[Hiring] IT Procurement Specialist — Xsolla",
+    "url": "https://remoteOK.com/remote-jobs/remote-it-procurement-specialist-xsolla-1139122",
+    "publishedAt": "2026-12-18T01:00:16+00:00",
+    "discoveredAt": "2026-12-19T06:44:39.238Z",
+    "estimatedRewardUsd": 25,
+    "rewardLabel": "$25 USD",
+    "matchedSkills": [
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 12,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 84
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] IT Procurement Specialist — Xsolla\" and can help deliver this cleanly using API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 25,
+    "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
   },
   {
