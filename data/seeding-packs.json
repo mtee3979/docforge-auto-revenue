@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261219-14",
+    "createdAt": "2026-12-19T13:37:18.527Z",
+    "toolFocus": "csv-cleaner",
+    "theme": "Cứu nguy file CSV khách hàng lỗi font tiếng Việt, sai tên miền email (gmial.com) và mất số 0 đầu SĐT trong 10 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Hôm nay mình vừa cứu được đống data khách hàng bị lỗi font chữ tiếng Việt, sai đuôi email thành gmial.com và bay luôn số 0 ở đầu SĐT trước giờ họp sếp. Chia sẻ nhanh 3 mẹo xử lý thủ công và cách nhanh hơn:\n\n1. Lỗi font (UTF-8/Unicode): Thường do export từ CRM cũ sang Excel. Bạn có thể dùng tính năng Text to Columns hoặc mở bằng Google Sheets thay vì Excel trực tiếp.\n2. Lỗi email 'gmial.com': Dùng hàm Excel SUBSTITUTE(A2, 'gmial.com', 'gmail.com') để quét nhanh hàng nghìn dòng.\n3. Mất số 0 đầu SĐT: Định dạng cột SĐT về dạng Text trước khi paste dữ liệu vào, tránh Excel tự động xóa số 0.\n\nNếu danh sách quá lớn (vài chục ngàn dòng) và dính cả 3 lỗi trên cùng lúc, ngồi sửa tay chắc hết ngày. Mình có dựng sẵn một công cụ web nhỏ bên lề free hoàn toàn để tự động làm sạch mấy lỗi này trong 10 giây, mọi người cứ thử dùng xem có đỡ cực không nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_csv-cleaner#tools",
+    "linkedinThreadsEn": "Ever exported a CSV and watched Excel completely ruin your data? Vietnamese diacritics turn to gibberish, phone numbers lose their leading zeros, and half your emails end up as 'gmial.com'. Instead of spending 30 minutes writing complex regex or fixing rows manually before a campaign, you can clean formatting, typos, and syntax errors instantly. Drop your raw CSV and get a pristine, CRM-ready file back in seconds. Try the free cleaner here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Trời ơi cứu tôi, file CSV khách hàng vừa lỗi font tiếng Việt, vừa mất số 0 đầu SĐT, lại còn dính đống email 'gmial.com' thế này thì sếp mắng chết!\n[3-23s Demo] Đừng ngồi sửa tay từng dòng nữa nha. Mọi người chỉ cần vào DocForge AI, kéo thả cái file lỗi vào đây. Bấm một phát là hệ thống tự động quét sạch font, sửa lỗi chính tả email và khôi phục lại toàn bộ số 0 đầu số điện thoại ngay lập tức. Nhìn này, chỉ mất đúng vài giây là có ngay file sạch đẹp để Import lên CRM.\n[23-30s CTA] Link công cụ miễn phí mình để ngay dưới phần bio hoặc comment đầu tiên nhé, anh em làm sales/marketing lưu lại ngay nha!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
+  },
+  {
     "packId": "SEED-20261219-13",
     "createdAt": "2026-12-19T01:50:20.591Z",
     "toolFocus": "cv-ats",
