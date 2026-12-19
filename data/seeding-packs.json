@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261219-13",
+    "createdAt": "2026-12-19T01:50:20.591Z",
+    "toolFocus": "cv-ats",
+    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Nhiều bạn thắc mắc sao profile rất ổn, gửi chục chỗ mà bặt vô âm tín. Thực ra 75% CV đẹp mắt hiện nay đều tạch ngay vòng gửi xe vì lỗi hệ thống ATS (Applicant Tracking System) lọc tự động trước khi đến tay HR.\n\nChia sẻ nhanh 3 lỗi ATS kinh điển mà sinh viên hay mắc phải:\n1. Dùng bảng biểu (tables), cột đôi (two-column) hoặc chèn icon/hình ảnh khiến thuật toán không đọc được thứ tự text.\n2. Lưu file dạng ảnh hoặc export từ Canva bằng định dạng đồ họa thay vì text layer chuẩn.\n3. Thiếu từ khóa trọng tâm theo mô tả công việc (JD).\n\nĐể biết CV của mình có qua được máy quét hay không, các bạn cứ upload lên công cụ quét ATS miễn phí để test trước cấu trúc:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools",
+    "linkedinThreadsEn": "Spent hours designing a beautiful 2-column CV in Canva, yet getting zero interview callbacks? 75% of resumes are rejected by ATS bots before a human ever reads them. \n\nQuick fix: Switch to a clean, single-column layout, use standard headings (Experience, Education), and always match core keywords from the job description.\n\nTest how ATS-friendly your current resume is instantly: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Sự thật phũ phàng: CV bạn làm Canva đẹp lồng lộng nhưng vẫn bị loại từ vòng gửi xe vì lỗi này!\n[3-23s Demo] (Quay màn hình thao tác kéo thả CV vào web) Thường thì hệ thống ATS của các công ty không đọc được các bảng biểu phức tạp, cột đôi hay icon đồ họa. Thay vì đoán già đoán non, bạn có thể truy cập DocForge AI, kéo thả file CV vào mục kiểm tra ATS. Hệ thống sẽ quét ngay lập tức những lỗi định dạng khiến máy quét mù chữ và gợi ý từ khóa còn thiếu so với JD.\n[23-30s CTA] Hoàn toàn miễn phí, thử ngay link ở bio hoặc dưới phần bình luận nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
+  },
+  {
     "packId": "SEED-20261218-12",
     "createdAt": "2026-12-18T13:48:58.751Z",
     "toolFocus": "invoice-qr",
