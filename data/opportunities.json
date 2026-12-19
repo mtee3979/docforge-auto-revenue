@@ -273,6 +273,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-a8d72b8d20a4",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Kaizen)",
+    "title": "[Hiring] Controller — Kaizen",
+    "url": "https://remoteOK.com/remote-jobs/remote-controller-kaizen-1139119",
+    "publishedAt": "2026-12-18T00:00:58+00:00",
+    "discoveredAt": "2026-12-19T00:49:25.233Z",
+    "estimatedRewardUsd": 35,
+    "rewardLabel": "$35 USD",
+    "matchedSkills": [
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 12,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 80
+    },
+    "blueprintSummary": "1. Audit existing financial/operational docs and AI workflows. 2. Implement automated QA testing and data validation harnesses. 3. Deploy system controls and hand off. Milestone 1: Audit and framework setup (50%). Milestone 2: Full deployment and verification (50%). Checklist: 100% test coverage, zero-defect data sync, automated document validation, and compliance sign-off.",
+    "proposalOrPrompt": "Kaizen is scaling at 35x with critical federal contracts, meaning your financial controls and AI documentation must be airtight. As a Six Sigma technical freelancer, I build automated QA, rigorous documentation, and LLM-driven testing harnesses that eliminate operational waste. I can immediately audit your current document workflows and set up continuous testing pipelines. Review my live automation portfolio here: https://docforge-auto-revenue.vercel.app. Let’s connect to lock down your financial operations before the next scaling phase.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-77e2b8b8c72b",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
