@@ -210,6 +210,37 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-59a310105ff1",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Nectar)",
+    "title": "[Hiring] Senior Engineering Manager — Nectar",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-engineering-manager-nectar-1139217",
+    "publishedAt": "2026-12-18T08:00:16+00:00",
+    "discoveredAt": "2026-12-19T12:40:07.527Z",
+    "estimatedRewardUsd": 30,
+    "rewardLabel": "$30 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 12,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 86
+    },
+    "blueprintSummary": "1. Audit existing codebase, pipeline bottlenecks, and team workflow. 2. Implement automated Python data flows and LLM agent scaling frameworks. 3. Deploy robust logging and performance dashboards. Milestone structure: 50% upfront, 50% upon successful staging sign-off. Verification: Automated test coverage checks, clean Excel/CSV data output validation, and latency benchmarks.",
+    "proposalOrPrompt": "Hi Nectar team, scaling an AI-native social OS requires bulletproof engineering management and clean data pipelines. As a technical freelancer skilled in Python automation, data processing, and LLM agent deployment, I can help optimize your core engineering workflows without the fluff. I'd love to start with a zero-risk architecture audit to pinpoint immediate efficiency gains. You can review my live production work here: https://docforge-auto-revenue.vercel.app. Let's sync on your current sprint bottlenecks and how I can accelerate your team's velocity.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-9e70754610f8",
     "track": "BOUNTY",
     "tier": "GOLD",
