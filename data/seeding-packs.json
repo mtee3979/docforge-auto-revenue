@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261220-16",
+    "createdAt": "2026-12-20T13:49:54.969Z",
+    "toolFocus": "invoice-qr",
+    "theme": "Freelancer gửi báo giá PDF gắn sẵn mã VietQR động giúp khách quét thanh toán nhanh gấp 3 lần",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Chia sẻ thật với anh em freelancer: Mình vừa rút ngắn được thời gian chờ khách chuyển khoản tiền đặt cọc thiết kế/code từ 24h xuống còn chưa đầy 1 phút nhờ một mẹo nhỏ khi xuất báo giá PDF.\n\nThay vì gửi số tài khoản dạng text để khách copy-paste dễ nhầm lẫn, anh em có thể áp dụng 3 cách sau:\n1. Tự động hóa nội dung chuyển khoản gồm Mã đơn hàng + Tên khách để phần mềm ngân hàng tự động match khi nhận tiền.\n2. In thẳng mã VietQR động trực tiếp lên góc phải của file báo giá PDF gửi đi.\n3. Khách chỉ cần mở app ngân hàng, quét camera vào file PDF là chuẩn xác 100% số tiền lẫn nội dung, không cần nhập tay.\n\nTrước đây mình hay dùng Canva làm thủ công khá mất công sửa, giờ mình dùng công cụ tạo hóa đơn tích hợp sẵn mã QR động này trên DocForge AI để tự động hóa khâu xuất file cho lẹ. Anh em nào làm dịch vụ tự do có thể ghé thử ở đây nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_invoice-qr#tools",
+    "linkedinThreadsEn": "Want clients to pay your freelance invoices 3x faster? Stop making them type out bank account numbers and transfer memos manually.\n\nInstead, embed dynamic VietQR codes directly into your PDF invoices. When clients open your quote, they just scan the screen with their banking app—amount and reference code are pre-filled instantly.\n\nIt eliminates typos, speeds up deposit payments, and looks super professional. Try generating dynamic invoice QR templates automatically here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_invoice-qr#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Mẹo cực hay giúp freelancer nhận tiền chuyển khoản đặt cọc nhanh gấp 3 lần, không lo khách nhập sai nội dung!\n[3-23s Demo] Thay vì gửi số tài khoản dạng text bắt khách copy paste dễ nhầm, mình dùng công cụ trên DocForge AI để tự động tạo file báo giá PDF đính kèm sẵn mã VietQR động. Khách vừa mở file báo giá trên máy tính hoặc điện thoại, chỉ cần mở app ngân hàng quét một phát là khớp hoàn toàn số tiền và nội dung chuyển khoản luôn.\n[23-30s CTA] Anh em freelancer làm dịch vụ muốn tối ưu hóa quy trình thanh toán thì thử ngay công cụ miễn phí này tại DocForge AI nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_invoice-qr#tools"
+  },
+  {
     "packId": "SEED-20261220-15",
     "createdAt": "2026-12-20T01:44:03.217Z",
     "toolFocus": "quiz-maker",
