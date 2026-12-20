@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261220-15",
+    "createdAt": "2026-12-20T01:44:03.217Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn hàng đống tài liệu thực sự là cực hình nếu chỉ đọc chay. Để ôn thi hiệu quả và nhớ lâu, mình áp dụng 3 mẹo nhỏ sau:\n\n1. Cô đọng nội dung: Thay vì đọc lại toàn bộ slide, hãy tóm tắt các khái niệm cốt lõi thành các ý chính ngắn gọn.\n2. Chủ động gợi nhớ (Active Recall): Tự đặt câu hỏi trắc nghiệm dựa trên bài giảng để não phải tư duy thay vì chỉ nhìn lướt.\n3. Lặp lại ngắt quãng (Spaced Repetition): Dùng thẻ Anki dạng điền khuyết (Cloze deletion) để ghi nhớ công thức và định nghĩa sâu hơn.\n\nĐể tiết kiệm thời gian gõ thủ công, mình thường copy ghi chú bài giảng dán vào công cụ quiz-maker trên DocForge AI. Nó tự động tạo đề trắc nghiệm và file thẻ Anki Cloze tương thích v2.1.54+ chỉ trong 30 giây. Bạn nào cần thử có thể ghé qua đây: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools. Chúc các bạn ôn thi điểm cao!",
+    "linkedinThreadsEn": "Stop wasting hours manually converting lecture notes into study flashcards and practice quizzes before exams.\n\nInstead, use a 3-step active recall workflow: paste your raw text, let AI extract core definitions, and export them directly into spaced-repetition tools.\n\nWe built a quick quiz and Anki Cloze generator into DocForge AI to automate this exact bottleneck in under 30 seconds. \n\nTry it out for your next study session: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Mẹo ôn thi cuối kỳ cực nhanh: Biến đống ghi chú bài giảng thành đề trắc nghiệm và thẻ Anki chỉ trong 30 giây mà không cần gõ thủ công.\n[3-23s Demo] Đầu tiên, bạn copy toàn bộ slide hoặc tóm tắt bài học. Mở công cụ quiz-maker trên DocForge AI rồi dán nội dung vào đây. Bấm tạo một phát là hệ thống tự động xuất ra bộ câu hỏi trắc nghiệm ôn tập và file import thẻ Anki Cloze 2.1.54+ cực kỳ chuẩn xác, không lệch đi đâu được.\n[23-30s CTA] Link công cụ mình để ở phần mô tả bio hoặc đây nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_tt_quiz-maker#tools. Chúc mọi người qua môn điểm cao!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
     "packId": "SEED-20261219-14",
     "createdAt": "2026-12-19T13:37:18.527Z",
     "toolFocus": "csv-cleaner",
