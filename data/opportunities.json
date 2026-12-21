@@ -333,6 +333,37 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-47f5b7f54ea7",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Zoom)",
+    "title": "[Hiring] Procurement Excellence and AI Lead — Zoom",
+    "url": "https://remoteOK.com/remote-jobs/remote-procurement-excellence-and-ai-lead-zoom-1139321",
+    "publishedAt": "2026-12-20T09:00:09+00:00",
+    "discoveredAt": "2026-12-21T12:53:50.210Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 82
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Procurement Excellence and AI Lead — Zoom\" and can help deliver this cleanly using Python/Automation, AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-a5f60275ece5",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -1057,6 +1088,35 @@
     },
     "blueprintSummary": "1. Audit Teamcenter 13.3+ architecture, BMIDE configs, and Tier 2 support logs. 2. Resolve production bottlenecks, FMS/Dispatcher services, and API/webhook errors. 3. Validate system stability via structured QA test scripts. Milestone 1: Diagnostic audit & root-cause report ($75). Milestone 2: Fix deployment & verification ($75). Quality Check: Zero-defect test pass on workflows and Azure-hosted components.",
     "proposalOrPrompt": "Unisys Teamating Support Lead,\n\nI provide zero-fluff, senior-level Siemens Teamcenter 13.3+ administration, Tier 2 troubleshooting, and backend API/webhook issue resolution. I will secure your production environment, Pool Manager, and Active Workspace without downtime.\n\nLet’s start with a rapid diagnostic audit of your current workflow and BMIDE configurations to pinpoint root causes.\n\nReview my live engineering portfolio here: https://docforge-auto-revenue.vercel.app\n\nReady to start immediately. \n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-45417c4ab625",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Unisys)",
+    "title": "[Hiring] Nexthink Experience Delivery Lead — Unisys",
+    "url": "https://remoteOK.com/remote-jobs/remote-nexthink-experience-delivery-lead-unisys-1139326",
+    "publishedAt": "2026-12-20T10:40:08+00:00",
+    "discoveredAt": "2026-12-21T12:53:55.202Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 68
+    },
+    "blueprintSummary": "1. Audit current Nexthink environment and automation bottlenecks. 2. Develop targeted Python remediation scripts to drive XLAs. 3. Final deployment and documentation. Milestone structure: 50% upfront, 50% on delivery. Verification via automated test suite and throughput metrics.",
+    "proposalOrPrompt": "Hi Unisys team, I see you need a hands-on Nexthink Technical Lead to drive automation and XLAs. As a Six Sigma technical freelancer, I don't use fluff—I build high-efficiency pipelines. You can review my live automation engineering work at https://docforge-auto-revenue.vercel.app. I can start with a rapid gap analysis of your experience use cases this week to prove capability before full commitment. Let's optimize your XMO delivery.",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
