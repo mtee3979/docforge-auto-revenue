@@ -61,6 +61,37 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-65b1ed969888",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Feedzai)",
+    "title": "[Hiring] Engineering Manager - Performance & Reliability — Feedzai",
+    "url": "https://remoteOK.com/remote-jobs/remote-engineering-manager-performance-reliability-feedzai-1139297",
+    "publishedAt": "2026-12-20T01:00:12+00:00",
+    "discoveredAt": "2026-12-21T01:16:07.467Z",
+    "estimatedRewardUsd": 282,
+    "rewardLabel": "$282 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 18,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 94
+    },
+    "blueprintSummary": "1. Audit existing reliability metrics, Python automation scripts, and API/webhook routing paths for bottlenecks. 2. Implement resilient AI/LLM agent fallback loops and distributed error tracking. 3. Stress-test telemetry pipelines against high-throughput simulation workloads. Milestone 1 (50%): Comprehensive reliability and API audit report. Milestone 2 (50%): Production-ready automation patch deployment. Verification: Zero dropped payloads under peak load, 99.9% webhook uptime.",
+    "proposalOrPrompt": "Hi Feedzai team, protecting $9T in payment volume demands absolute backend resilience and fault-tolerant AI/API pipelines. I specialize in Python automation, distributed webhook architectures, and high-throughput reliability engineering with zero fluff. I can immediately audit your current performance bottlenecks and implement robust error-handling loops for your real-time fraud detection systems. Review my live production work here: https://docforge-auto-revenue.vercel.app. Let’s connect to review your current telemetry setup and lock down your reliability targets.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-029892bbf790",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -300,6 +331,37 @@
     "recommendedQuoteUsd": 25,
     "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-a5f60275ece5",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (GitLab)",
+    "title": "[Hiring] Senior Engineering Manager, GitLab Delivery — GitLab",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-engineering-manager-gitlab-delivery-gitlab-1139295",
+    "publishedAt": "2026-12-20T00:20:06+00:00",
+    "discoveredAt": "2026-12-21T01:16:08.756Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 82
+    },
+    "blueprintSummary": "1. Audit existing GitLab Delivery pipelines, API integrations, and webhook reliability. 2. Implement AI-driven workflow multipliers and automated QA/testing frameworks. 3. Finalize comprehensive system documentation and performance validation. Milestone 1: 50% upfront for audit & architecture sign-off. Milestone 2: 50% upon deployment & test verification. Quality Checklist: Zero regression faults, 100% webhook error handling, verified AI agent latency under 200ms.",
+    "proposalOrPrompt": "Hi GitLab Team, I lead high-performance engineering delivery with a focus on robust API backends, automated QA testing, and practical AI workflow integration. I can help scale your delivery infrastructure securely and efficiently with zero fluff. You can review my live production delivery capabilities here: https://docforge-auto-revenue.vercel.app. Let's start with a quick technical audit of your current delivery bottlenecks so you can see my execution speed firsthand before committing. Ready when you are.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-a765ef861381",
@@ -725,6 +787,36 @@
     },
     "blueprintSummary": "1. Audit Ensono's current Delivery Efficiency bottlenecks. 2. Build production-grade TypeScript/Python LLM automation scripts. 3. Deploy and validate throughput gains. Milestone 1 (50%): Architecture & prototype approval. Milestone 2 (50%): Final deployment & handoff. Verification: Automated test suite pass rate, zero-downtime execution logs, and benchmarked processing speed.",
     "proposalOrPrompt": "Hi Ensono Team, I see your Delivery Efficiency and Improvements team needs a pragmatic AI Software Engineer to cut friction using TypeScript, Python, and LLM automation—without the corporate fluff. I build high-ROI document and workflow engines. For proof of execution, test my live production app at https://docforge-auto-revenue.vercel.app. I am ready to run a rapid 48-hour diagnostic audit on your current workflow bottlenecks before writing a single line of production code. Let's optimize throughput immediately. Best, Minh Nguyen.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-a464ea1418d6",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Airtable)",
+    "title": "[Hiring] Deal Desk Senior Manager — Airtable",
+    "url": "https://remoteOK.com/remote-jobs/remote-deal-desk-senior-manager-airtable-1139296",
+    "publishedAt": "2026-12-20T00:40:07+00:00",
+    "discoveredAt": "2026-12-21T01:16:10.004Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 76
+    },
+    "blueprintSummary": "1. Audit current Airtable deal routing and bottleneck points. 2. Build Python/AI automated approval triggers and validation logic. 3. Deploy, test error handling, and hand over. Milestone 1 ($75): Audit & Prototype logic. Milestone 2 ($75): Final deployment & docs. Verification: Zero-error test runs on sample complex quotes.",
+    "proposalOrPrompt": "Hi Airtable Team, As a Six Sigma technical freelancer, I automate complex deal desk operations using Python and intelligent workflows, balancing sales velocity with rigorous deal governance. I saw your need to scale your sales motion without losing control. I can audit your current bottleneck in 24 hours. Check out my live revenue automation proof here: https://docforge-auto-revenue.vercel.app. Let's optimize your deal approvals cleanly and fast, with zero fluff. Regards, Minh",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
