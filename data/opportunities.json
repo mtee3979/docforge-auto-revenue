@@ -458,6 +458,37 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-1e5222ea713c",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (BrowserStack)",
+    "title": "[Hiring] Customer Engineering Manager — BrowserStack",
+    "url": "https://remoteOK.com/remote-jobs/remote-customer-engineering-manager-browserstack-1139337",
+    "publishedAt": "2026-12-20T14:20:08+00:00",
+    "discoveredAt": "2026-12-21T18:43:04.034Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 80
+    },
+    "blueprintSummary": "1. Audit existing Python automation frameworks, LLM agents, and testing docs.\n2. Implement scalable CI/CD pipelines and automated test-healing prototypes.\n3. Validate zero-defect reliability across real-device grids.\nMilestones: 50% upfront, 50% upon deployment.\nChecklist: Code coverage verification, latency benchmarks, documentation sign-off.",
+    "proposalOrPrompt": "Hi BrowserStack Team,\n\nManaging customer engineering and modern testing infrastructure at your scale requires robust automation and zero-fluff execution. With deep expertise in Python, test automation, and LLM-driven agents, I can optimize your customer engineering workflows and technical documentation.\n\nLet’s start with a concrete audit of your current automation setup—no strings attached. You can review my live portfolio demonstrating automated documentation and revenue workflows here: https://docforge-auto-revenue.vercel.app\n\nLet’s build reliable, high-speed testing solutions together.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-a8d72b8d20a4",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
