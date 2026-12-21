@@ -1,5 +1,75 @@
 [
   {
+    "id": "a04f70e35b0f",
+    "source": "Dev.to Career",
+    "title": "Your client isn't ignoring you. Your invoice has no next step.",
+    "url": "https://dev.to/salaheddinee/your-client-isnt-ignoring-you-your-invoice-has-no-next-step-386l",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-21T13:58:06.756Z"
+  },
+  {
+    "id": "91b583da56d3",
+    "source": "StackOverflow Excel/CSV",
+    "title": "How do I write Float64 out in custom formats?",
+    "url": "https://stackoverflow.com/questions/79065751/how-do-i-write-float64-out-in-custom-formats",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"How do I write Float64 out in custom formats?\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-21T13:58:06.647Z"
+  },
+  {
+    "id": "54fc74b7356c",
+    "source": "StackOverflow Excel/CSV",
+    "title": "How to read from csv and generate excel file with same name python",
+    "url": "https://stackoverflow.com/questions/79159186/how-to-read-from-csv-and-generate-excel-file-with-same-name-python",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-21T13:58:06.647Z"
+  },
+  {
+    "id": "1492ca1ad2d1",
+    "source": "StackOverflow Excel/CSV",
+    "title": "VBA in Access - Comand: docmd.TransferText - Exporting table to CSV text file - Delimiting data with ; in place of ,",
+    "url": "https://stackoverflow.com/questions/79200083/vba-in-access-comand-docmd-transfertext-exporting-table-to-csv-text-file",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-21T13:58:06.647Z"
+  },
+  {
+    "id": "92537648d66c",
+    "source": "StackOverflow Excel/CSV",
+    "title": "Reading an irregular column CSV file using Pandas causes errors",
+    "url": "https://stackoverflow.com/questions/79240604/reading-an-irregular-column-csv-file-using-pandas-causes-errors",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-21T13:58:06.647Z"
+  },
+  {
+    "id": "fe39a7560e95",
+    "source": "StackOverflow Excel/CSV",
+    "title": "filtering function not working on macbook. not with excel, not with command line, not with R",
+    "url": "https://stackoverflow.com/questions/79297845/filtering-function-not-working-on-macbook-not-with-excel-not-with-command-line",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-21T13:58:06.647Z"
+  },
+  {
+    "id": "e65a3ef6e7a7",
+    "source": "StackOverflow Excel/CSV",
+    "title": "How to export data to CSV with correct formatting for IDs and timestamps without converting numbers to strings?",
+    "url": "https://stackoverflow.com/questions/79360484/how-to-export-data-to-csv-with-correct-formatting-for-ids-and-timestamps-without",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-21T13:58:06.647Z"
+  },
+  {
     "id": "317e5264a22c",
     "source": "Dev.to Career",
     "title": "Corporate Ride-Hailing Billing: Company Top-Ups, Employee Rides, and Invoices",
@@ -528,75 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-16T01:58:17.319Z"
-  },
-  {
-    "id": "fdecdab9e0eb",
-    "source": "HN Show/New",
-    "title": "Show HN: SeatingChartPlan – 300-DPI vector wedding seating charts from CSV",
-    "url": "https://seatingchartplan.com/",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T01:58:17.319Z"
-  },
-  {
-    "id": "c875e01cf166",
-    "source": "HN Show/New",
-    "title": "Ask HN: is there a way to resume codex review from Claude code?",
-    "url": "https://news.ycombinator.com/item?id=50913300",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Ask HN: is there a way to resume codex review from Claude code?\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T01:58:17.319Z"
-  },
-  {
-    "id": "5d94dd7646bb",
-    "source": "Dev.to Career",
-    "title": "Technical recruiter cover letter, with an example you can adapt",
-    "url": "https://dev.to/fourleaf/technical-recruiter-cover-letter-with-an-example-you-can-adapt-497l",
-    "matched_tool": "quiz-maker",
-    "draft_reply": "Active recall works much faster if you convert \"Term: Definition\" lines straight into self-test questions and Anki decks. You can paste your summary notes into this free browser tool to generate practice quizzes & Anki CSV flashcards: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-15T14:51:03.221Z"
-  },
-  {
-    "id": "09e455bbd1bc",
-    "source": "StackOverflow Excel/CSV",
-    "title": "read a csv and then read an excel spreadsheet then compare the description in csv and see if it exists as a column heading using python",
-    "url": "https://stackoverflow.com/questions/78874500/read-a-csv-and-then-read-an-excel-spreadsheet-then-compare-the-description-in-cs",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-15T14:51:03.173Z"
-  },
-  {
-    "id": "8d33f3cd9bc9",
-    "source": "StackOverflow Excel/CSV",
-    "title": "How to export csv data in table format with merged cells, in laravel",
-    "url": "https://stackoverflow.com/questions/78926563/how-to-export-csv-data-in-table-format-with-merged-cells-in-laravel",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-15T14:51:03.173Z"
-  },
-  {
-    "id": "bac976ff312e",
-    "source": "StackOverflow Excel/CSV",
-    "title": "Regional settings impacting csv file",
-    "url": "https://stackoverflow.com/questions/78948567/regional-settings-impacting-csv-file",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-15T14:51:03.173Z"
-  },
-  {
-    "id": "8d8a1e5e6a9d",
-    "source": "StackOverflow Excel/CSV",
-    "title": "How to prevent scientific notation when exporting a pandas dataframe to csv?",
-    "url": "https://stackoverflow.com/questions/78997232/how-to-prevent-scientific-notation-when-exporting-a-pandas-dataframe-to-csv",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-15T14:51:03.173Z"
   }
 ]
