@@ -302,6 +302,37 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-432f284044a9",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (CrowdStrike)",
+    "title": "[Hiring] Cloud Incident Response Sr. Consultant (Remote) — CrowdStrike",
+    "url": "https://remoteOK.com/remote-jobs/remote-cloud-incident-response-sr-consultant-remote-crowdstrike-1139356",
+    "publishedAt": "2026-12-21T04:20:08+00:00",
+    "discoveredAt": "2026-12-22T06:56:45.155Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 84
+    },
+    "blueprintSummary": "1. Audit existing cloud incident response playbooks and automation gaps. 2. Develop Python-driven detection and response scripts integrated with AI agents for rapid triage. 3. Validate logs, run stress tests, and document QA standards. Milestone structure: 50% upfront to initiate audit/prototyping, 50% upon final deployment and code handoff. Quality verification includes automated testing scripts and peer-reviewed documentation.",
+    "proposalOrPrompt": "Hi CrowdStrike Team,\n\nI specialize in building Python automation and AI-driven workflows for high-scale environments processing billions of events daily. I can help streamline your cloud incident response playbooks, reducing MTTR without adding alert fatigue.\n\nLet's start with a concrete triage and automation audit to prove capability before any heavy commitment. You can review my live production work and system architecture here: https://docforge-auto-revenue.vercel.app\n\nNo fluff—just robust code, rigorous QA, and secure execution. Let's connect.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-c569d849538a",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -331,6 +362,37 @@
     "recommendedQuoteUsd": 25,
     "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-f79d95d71494",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Thomson Reuters)",
+    "title": "[Hiring] Sr. Automation QA Engineer — Thomson Reuters",
+    "url": "https://remoteOK.com/remote-jobs/remote-sr-automation-qa-engineer-thomson-reuters-1139357",
+    "publishedAt": "2026-12-21T04:40:09+00:00",
+    "discoveredAt": "2026-12-22T06:56:50.920Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 82
+    },
+    "blueprintSummary": "1. Audit existing test framework and requirements.\n2. Implement resilient Playwright-based test suites and AI/LLM validation logic.\n3. Execute regression runs and hand over maintainable code.\n\nMilestones: 50% upfront, 50% upon deployment.\n\nChecklist: Zero flaky tests, 90%+ critical path coverage, clean documentation.",
+    "proposalOrPrompt": "Hi TRSS Team,\n\nI saw your need for a Sr. Automation QA Engineer to scale testing across your products. I specialize in robust Python automation, Playwright frameworks, and intelligent agent testing.\n\nI can start by auditing your current test coverage and delivering a sample Playwright automation script for your core workflow.\n\nCheck my live test automation framework here:\nhttps://docforge-auto-revenue.vercel.app\n\nLet's discuss your exact product requirements and kick off a quick proof of concept.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-47f5b7f54ea7",
@@ -577,6 +639,37 @@
     "proposalOrPrompt": "Optional (only if user approves >=20 USDC Solana mainnet budget): Design risk-bounded capital agent mandate for Steve Capital (steve.oobeprotocol.ai), log verified Arena XP & execution metrics, and prepare Superteam Earn submission for https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards.",
     "status": "QUALIFIED",
     "aiEngine": "sixsigma-live-verified"
+  },
+  {
+    "id": "opp-2fa21e22def0",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (NVIDIA)",
+    "title": "[Hiring] Senior Cybersecurity Engineer, Incident Commander — NVIDIA",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-cybersecurity-engineer-incident-commander-nvidia-1139354",
+    "publishedAt": "2026-12-21T03:40:09+00:00",
+    "discoveredAt": "2026-12-22T06:56:57.240Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit current NVIDIA cloud/AI incident playbooks and forensic telemetry. 2. Build automated Python/LLM detection coverage and evidence-based timeline reconstruction pipelines. 3. Deploy containment workflows and mentor responders on automated recovery. Milestone 1 (50%): Architecture audit & pipeline prototype. Milestone 2 (50%): Full integration & verification. Checklist: 100% test coverage, validated telemetry feeds, zero downtime deployment, compliance documentation.",
+    "proposalOrPrompt": "Hi NVIDIA team, I specialize in engineering high-reliability automated detection, forensics, and incident response pipelines for complex cloud and AI environments. I can help you turn incident telemetry and findings into robust Python and LLM-driven containment and recovery automation. To prove execution capability upfront, I will deliver a complimentary architectural audit of your current forensic pipelines. Check out my live production systems at https://docforge-auto-revenue.vercel.app. Let's discuss your incident command bottlenecks. Best, Minh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-7023b1519f4a",
@@ -1089,6 +1182,36 @@
     },
     "blueprintSummary": "1. Audit existing CI/CD pipelines and HealthShare infrastructure bottlenecks. 2. Implement automated patching, certificate tracking, and Tier 3 recovery scripts. 3. Validate deployment stability under federal DevSecOps compliance. Milestones: 50% upfront, 50% upon successful pipeline execution. Verification: Zero-downtime integration test run.",
     "proposalOrPrompt": "Hello VetsEZ Team, I read your RemoteOK listing for the HealthShare Engineer role supporting federal healthcare modernization. With heavy expertise in Python, automation, and CI/CD pipelines, I can stabilize your production environments and streamline release cycles with zero fluff. I am US-based and ready to tackle your Tier 3 support, certificate administration, and infrastructure reliability needs. You can review my live automation engineering work here: https://docforge-auto-revenue.vercel.app. Let's start with a focused infrastructure audit to map out your exact integration bottlenecks. Best regards, Minh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-369881dbca09",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Thomson Reuters)",
+    "title": "[Hiring] Product Specialist — Thomson Reuters",
+    "url": "https://remoteOK.com/remote-jobs/remote-product-specialist-thomson-reuters-1139351",
+    "publishedAt": "2026-12-21T02:40:08+00:00",
+    "discoveredAt": "2026-12-22T06:57:03.430Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 72
+    },
+    "blueprintSummary": "1. Audit current CoCounsel and Westlaw prompt engineering workflows and customer drop-off points. 2. Build scalable enablement guides, QA test cases, and high-impact training decks. 3. Deploy live workshops and analyze usage telemetry. \n\nMilestones: 50% upfront, 50% upon final delivery of QA resources.\n\nQuality Checklist: Zero-error technical documentation, verified prompt accuracy, standardized deployment templates.",
+    "proposalOrPrompt": "Hi Thomson Reuters team,\n\nYour CoCounsel and Westlaw enablement relies heavily on bridging complex AI prompt engineering with practical legal workflows. As a Six Sigma technical specialist focused on documentation, QA, and AI tooling, I help legal-tech teams turn adoption bottlenecks into measurable user success.\n\nI can start immediately by auditing your current training collateral and drafting a high-accuracy prompt QA framework.\n\nExplore my live technical documentation and automation portfolio here: https://docforge-auto-revenue.vercel.app\n\nLet’s cut the fluff and optimize your customer onboarding pipeline this week.\n\nBest,\nMinh Nguyen",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
