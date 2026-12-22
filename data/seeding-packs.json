@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261222-19",
+    "createdAt": "2026-12-22T01:57:40.323Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn hàng đống slide bài giảng mệt mỏi thật sự. Để mình chia sẻ 3 mẹo nhỏ giúp ae sinh viên ôn thi cuối kỳ nhàn hơn hẳn:\n1. Tóm tắt nhanh: Đọc lướt slide và gạch chân các khái niệm cốt lõi, đừng chép phạt lại từ đầu.\n2. Chủ động kiểm tra kiến thức: Tự đặt câu hỏi và trả lời ngay thay vì chỉ đọc đi đọc lại.\n3. Lặp lại ngắt quãng: Dùng flashcard để ôn lại những phần hay quên trước ngày thi 3 ngày.\n\nĐể tiết kiệm thời gian gõ đề hay tạo thẻ, mình hay copy đống ghi chú dài dằng dặc dán thẳng vào DocForge AI (phần Quiz Maker) để nó tự động sinh ra câu hỏi trắc nghiệm và file Anki Cloze. Mất đúng 30 giây là có ngay bộ đề ôn tập. Ae thử xem sao nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools",
+    "linkedinThreadsEn": "Struggling to review dense lecture notes before final exams? Here is a simple 3-step active recall workflow to study smarter, not harder: 1. Paste your raw notes. 2. Auto-generate practice quizzes and Cloze flashcards instantly. 3. Test yourself using spaced repetition. Stop wasting hours formatting flashcards manually when you can automate the busywork and focus entirely on mastering the core concepts. Try out the free quiz-maker tool here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Ôn thi cuối kỳ mà lười làm flashcard với đề trắc nghiệm thì xem ngay cách này!\n[3-23s Demo] Thay vì ngồi gõ từng câu hỏi thủ công, bạn chỉ cần copy nguyên đống ghi chú bài giảng dài ngoằn ngoèo, dán thẳng vào DocForge AI. Chọn mục Quiz Maker, hệ thống sẽ tự động quét nội dung và tạo ra bộ câu hỏi trắc nghiệm cùng thẻ Anki Cloze chuẩn bản 2.1.54+ chỉ trong vòng 30 giây. Bấm tải về là xong, siêu nhanh gọn.\n[23-30s CTA] Link công cụ miễn phí mình để ngay dưới phần bio hoặc comment nha!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
     "packId": "SEED-20261221-18",
     "createdAt": "2026-12-21T13:58:00.952Z",
     "toolFocus": "csv-cleaner",

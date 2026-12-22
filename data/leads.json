@@ -1,5 +1,85 @@
 [
   {
+    "id": "8719a32e96bd",
+    "source": "Dev.to Career",
+    "title": "The deposit line for freelance proposals, with wording for three project sizes",
+    "url": "https://dev.to/yeogreenji/the-deposit-line-for-freelance-proposals-with-wording-for-three-project-sizes-296k",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.449Z"
+  },
+  {
+    "id": "bff4cf131db4",
+    "source": "StackOverflow Excel/CSV",
+    "title": "Read excel with same column names with pandas",
+    "url": "https://stackoverflow.com/questions/79037962/read-excel-with-same-column-names-with-pandas",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.356Z"
+  },
+  {
+    "id": "3f221b920800",
+    "source": "HN Show/New",
+    "title": "I made a film in Excel [video]",
+    "url": "https://www.youtube.com/watch?v=sz_vI8V_k1E",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.222Z"
+  },
+  {
+    "id": "7560df8adfc5",
+    "source": "HN Show/New",
+    "title": "Show HN: Learn a language with comics and visual flashcards built from them",
+    "url": "https://typingg.app/",
+    "matched_tool": "quiz-maker",
+    "draft_reply": "Active recall works much faster if you convert \"Term: Definition\" lines straight into self-test questions and Anki decks. You can paste your summary notes into this free browser tool to generate practice quizzes & Anki CSV flashcards: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.222Z"
+  },
+  {
+    "id": "da5f3b13ad57",
+    "source": "HN Show/New",
+    "title": "A VS Code extension that turns project code into resume bullets",
+    "url": "https://marketplace.visualstudio.com/items?itemName=PradyumnaShukla0812.devresume-intelligence",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"A VS Code extension that turns project code into resume bullets\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.222Z"
+  },
+  {
+    "id": "84215573a0f4",
+    "source": "HN Show/New",
+    "title": "Invoice Ninja Breached",
+    "url": "https://status.invoiceninja.com/",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.222Z"
+  },
+  {
+    "id": "9dfa7b25d290",
+    "source": "HN Show/New",
+    "title": "Show HN: XJY Editor – Edit XML/JSON/YAML, CSV, SQLite, Parquet in the Browser",
+    "url": "https://xjyeditor.com/en/",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.222Z"
+  },
+  {
+    "id": "5d83f546245f",
+    "source": "HN Show/New",
+    "title": "Show HN: AI-bill-to-focus – AI provider bills to FinOps FOCUS CSV, locally",
+    "url": "https://github.com/cognocient-ai/ai-bill-to-focus",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-22T01:57:47.222Z"
+  },
+  {
     "id": "a04f70e35b0f",
     "source": "Dev.to Career",
     "title": "Your client isn't ignoring you. Your invoice has no next step.",
@@ -518,85 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-17T01:50:54.166Z"
-  },
-  {
-    "id": "7bc00326d273",
-    "source": "Dev.to Career",
-    "title": "Your biggest client might be your worst-paid one: a 3-number check for freelancers",
-    "url": "https://dev.to/yeogreenji/your-biggest-client-might-be-your-worst-paid-one-a-3-number-check-for-freelancers-4jcj",
-    "matched_tool": "invoice-qr",
-    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-17T01:50:54.166Z"
-  },
-  {
-    "id": "82030f383c3a",
-    "source": "Dev.to Career",
-    "title": "The Boring Spreadsheet Behind My Side Income in Romania",
-    "url": "https://dev.to/johnmcv/the-boring-spreadsheet-behind-my-side-income-in-romania-1630",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T13:53:29.202Z"
-  },
-  {
-    "id": "e05950f99db5",
-    "source": "HN Show/New",
-    "title": "Show HN: A resume keyword checker that runs in the browser",
-    "url": "https://www.eloovor.com/tools/resume-keyword-checker",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Show HN: A resume keyword checker that runs in the browser\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T13:53:28.899Z"
-  },
-  {
-    "id": "f3ba45e76cd3",
-    "source": "HN Ask",
-    "title": "Ask HN: Who's hiring more due to AI?",
-    "url": "https://news.ycombinator.com/item?id=50911750",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Ask HN: Who's hiring more due to AI?\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T13:53:28.639Z"
-  },
-  {
-    "id": "4e75b2c70a2a",
-    "source": "Dev.to Career",
-    "title": "I parsed all 227 posts in the December 2026 HN \"Who is hiring?\" thread. LLM mentions up 50%, Rust down, visa sponsorship still rare",
-    "url": "https://dev.to/minerjoven/i-parsed-all-227-posts-in-the-december-2026-hn-who-is-hiring-thread-llm-mentions-up-50-rust-4lbh",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"I parsed all 227 posts in the December 2026 HN \"Who is hiring?\" thread. LLM ment\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T01:58:17.634Z"
-  },
-  {
-    "id": "68399f587a72",
-    "source": "Dev.to Career",
-    "title": "A candidate tracker template for Excel and Google Sheets: columns, routine, mistakes",
-    "url": "https://dev.to/greatsage_sh/a-candidate-tracker-template-for-excel-and-google-sheets-columns-routine-mistakes-4a1g",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T01:58:17.634Z"
-  },
-  {
-    "id": "55c8d57f9a64",
-    "source": "Dev.to Career",
-    "title": "I Built a Zero-Signup 10-Second ATS Resume Checker on Cloudflare Pages ($0/mo)",
-    "url": "https://dev.to/blueskyworks/i-built-a-zero-signup-10-second-ats-resume-checker-on-cloudflare-pages-0mo-38gb",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"I Built a Zero-Signup 10-Second ATS Resume Checker on Cloudflare Pages ($0/mo)\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T01:58:17.634Z"
-  },
-  {
-    "id": "907037076f56",
-    "source": "HN Show/New",
-    "title": "Show HN: CheckedPDF – PDF/scans to Excel/Word, every cell checked or marked",
-    "url": "https://checkedpdf.com/",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-16T01:58:17.319Z"
   }
 ]
