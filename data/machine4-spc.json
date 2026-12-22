@@ -1,5 +1,26 @@
 [
   {
+    "runId": "6S-MXYPDI00",
+    "timestamp": "2026-12-22T12:51:44.547Z",
+    "mode": "github-actions-6sigma",
+    "totalScanned": 35,
+    "bountiesScanned": 15,
+    "gigsScanned": 20,
+    "passedGold": 0,
+    "passedSilver": 1,
+    "rejectedCount": 34,
+    "firstPassYieldPct": 2.9,
+    "pipelineValueUsd": 150,
+    "defectPareto": {
+      "DEFECT_BOT_SPAM_TRAP": 15,
+      "DEFECT_FULLTIME_NON_FREELANCE": 6,
+      "DEFECT_EXPIRED_STALE": 2,
+      "DEFECT_DUPLICATE": 8,
+      "DEFECT_UNMATCHED_STACK": 3
+    },
+    "auditGateStatus": "PASS"
+  },
+  {
     "runId": "6S-MXYCOWCJ",
     "timestamp": "2026-12-22T06:57:03.435Z",
     "mode": "github-actions-6sigma",

@@ -641,6 +641,37 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-d5e0a1d8ef23",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Act)",
+    "title": "[Hiring] Regional HR Manager — Act",
+    "url": "https://remoteOK.com/remote-jobs/remote-regional-hr-manager-act-1139360",
+    "publishedAt": "2026-12-21T08:00:05+00:00",
+    "discoveredAt": "2026-12-22T12:51:44.541Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Regional HR Manager — Act\" and can help deliver this cleanly using Python/Automation, AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-2fa21e22def0",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
