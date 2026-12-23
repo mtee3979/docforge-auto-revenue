@@ -1,5 +1,35 @@
 [
   {
+    "id": "8fd900db6466",
+    "source": "Dev.to Career",
+    "title": "Five Mistakes Teams Make When Hiring AI Consulting Companies",
+    "url": "https://dev.to/dorjamie/five-mistakes-teams-make-when-hiring-ai-consulting-companies-1p92",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Five Mistakes Teams Make When Hiring AI Consulting Companies\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-23T13:56:30.741Z"
+  },
+  {
+    "id": "53fe7c998127",
+    "source": "Dev.to Career",
+    "title": "Why Canva Resumes Break ATS Parsers — And How I Built a 100% Local Browser PDF Inspector",
+    "url": "https://dev.to/yinian_you/why-canva-resumes-break-ats-parsers-and-how-i-built-a-100-local-browser-pdf-inspector-1gbl",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Why Canva Resumes Break ATS Parsers — And How I Built a 100% Local Browser PDF I\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-23T13:56:30.741Z"
+  },
+  {
+    "id": "cce232b6e03d",
+    "source": "Dev.to Career",
+    "title": "I learned Excel formulas one block per week - here is the method that finally stuck",
+    "url": "https://dev.to/the_storytrain_c25ace53c4/i-learned-excel-formulas-one-block-per-week-here-is-the-method-that-finally-stuck-17lj",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-23T13:56:30.741Z"
+  },
+  {
     "id": "5b4ac7691e07",
     "source": "Dev.to Career",
     "title": "A job offer comparison spreadsheet: seven columns, and how to make two pay packages comparable",
@@ -568,35 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-18T13:49:04.049Z"
-  },
-  {
-    "id": "b4736cab4d57",
-    "source": "HN Show/New",
-    "title": "Show HN: I built an Excel formula engine to teach Excel by doing",
-    "url": "https://nailexcel.com/",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-18T13:49:04.048Z"
-  },
-  {
-    "id": "2c383a2481cd",
-    "source": "HN Show/New",
-    "title": "Show HN: RemitLocal – Browser-local X12 EDI 835/837 to Excel and EFT reconciler",
-    "url": "https://remitlocal.com/",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-18T13:49:04.048Z"
-  },
-  {
-    "id": "3d23ea550bb6",
-    "source": "HN Show/New",
-    "title": "It took me 13 years to build a successor to Excel VBA",
-    "url": "https://www.xlwings.org/blog/it-took-me-13-years-to-build-a-vba-successor",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-18T13:49:04.048Z"
   }
 ]
