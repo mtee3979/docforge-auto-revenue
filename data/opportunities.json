@@ -1494,6 +1494,35 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-aea2107d8d67",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Reddit)",
+    "title": "[Hiring] Trust & Safety Policy - Senior User Rights Policy Senior Specialist (IE) — Reddit",
+    "url": "https://remoteOK.com/remote-jobs/remote-trust-safety-policy-senior-user-rights-policy-senior-specialist-ie-reddit-1139395",
+    "publishedAt": "2026-12-22T02:20:07+00:00",
+    "discoveredAt": "2026-12-23T06:57:02.238Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 70
+    },
+    "blueprintSummary": "1. Audit existing Trust & Safety/data protection workflows. 2. Build custom Python automation scripts to parse, filter, and triage global user/legal requests securely. 3. Deploy, test, and document the pipeline.\n\nMilestones: 50% upfront, 50% upon deployment.\n\nVerification: End-to-end integration test confirming 100% accurate data extraction.",
+    "proposalOrPrompt": "Hi Reddit Trust & Safety team,\n\nI specialize in building zero-fluff Python automation pipelines for data-heavy policy and compliance workflows. Handling global user rights and data protection requests requires speed and precision without risking compliance errors.\n\nI can build a custom script to automate your legal request intake and triage workflows, drastically cutting manual processing time.\n\nLet’s start with a quick, no-obligation workflow audit to pinpoint your exact bottleneck. You can review my live production work and technical builds here: https://docforge-auto-revenue.vercel.app\n\nReady to get started when you are.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-45417c4ab625",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
