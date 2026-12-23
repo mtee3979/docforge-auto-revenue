@@ -425,6 +425,35 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-40e0ea5f2855",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (EVERSANA)",
+    "title": "[Hiring] Associate Creative Director, Market Access — EVERSANA",
+    "url": "https://remoteOK.com/remote-jobs/remote-associate-creative-director-market-access-eversana-1139422",
+    "publishedAt": "2026-12-22T18:20:20+00:00",
+    "discoveredAt": "2026-12-23T18:45:53.925Z",
+    "estimatedRewardUsd": 12257,
+    "rewardLabel": "$12,257 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 84
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Excel/CSV/Data. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Associate Creative Director, Market Access — EVERSANA\" and can help deliver this cleanly using Excel/CSV/Data. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 12257,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-4e0a96aa68fe",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
