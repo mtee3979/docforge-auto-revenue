@@ -1,5 +1,35 @@
 [
   {
+    "id": "opp-cc5e54374dbf",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Think Ahead)",
+    "title": "[Hiring] Software Delivery Manager — Think Ahead",
+    "url": "https://remoteOK.com/remote-jobs/remote-software-delivery-manager-think-ahead-1139377",
+    "publishedAt": "2026-12-21T21:00:07+00:00",
+    "discoveredAt": "2026-12-23T00:54:40.885Z",
+    "estimatedRewardUsd": 11000,
+    "rewardLabel": "$11,000 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 98
+    },
+    "blueprintSummary": "1. Audit current deployment bottlenecks via Python data scripts and CSV reports.\n2. Standardize delivery workflows using automated tracking dashboards.\n3. Run end-to-end stress tests and hand over documentation.\nMilestone 1 (50%): Audit & core pipeline setup.\nMilestone 2 (50%): Final deployment & handover.\nChecklist: Zero-error data validation, automated logs, speed benchmark verification.",
+    "proposalOrPrompt": "Hi AHEAD team, I read your Software Delivery Manager brief. You need reliable, predictable software releases for your Hatch platform without delivery drag. As a Six Sigma technical freelancer, I eliminate process waste using Python automation and rigorous data pipelines rather than fluff. \n\nI can start with a targeted audit of your current delivery bottlenecks using Python and CSV/Excel metrics. You can review my live automation work here: https://docforge-auto-revenue.vercel.app\n\nIf it makes sense, let's lock in an initial audit to map out your exact delivery velocity. \n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-stvn-winter-race",
     "track": "BOUNTY",
     "tier": "GOLD",
@@ -56,6 +86,69 @@
     },
     "blueprintSummary": "1. Audit current quote workflows, pricing guardrails, and CRM approval bottlenecks. 2. Build Python/Webhook automation scripts to auto-generate and validate complex usage-based proposals. 3. Deploy standardized playbooks and end-to-end Deal Desk tracking. Milestone structure: 50% upfront, 50% upon live deployment. Verification: 100% automated quote-to-approval error-free testing.",
     "proposalOrPrompt": "Hi ClickHouse team, you need a Deal Desk Manager who can accelerate complex usage-based deals while automating the operational drag. I specialize in backend Python automation, webhook integrations, and RevOps workflow optimization. I built DocForge (https://docforge-auto-revenue.vercel.app) to instantly generate accurate, margin-protected commercial proposals and eliminate approval bottlenecks. I can audit your current deal-flow constraints and build your first automated pricing guardrail script this week. Let’s get your sales cycles moving faster with zero friction. Best, Minh Nguyen.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-4ae3249d5be9",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Reveleer)",
+    "title": "[Hiring] Principal Analyst, Actuarial Services — Reveleer",
+    "url": "https://remoteOK.com/remote-jobs/remote-principal-analyst-actuarial-services-reveleer-1139379",
+    "publishedAt": "2026-12-21T21:40:07+00:00",
+    "discoveredAt": "2026-12-23T00:54:46.816Z",
+    "estimatedRewardUsd": 17500,
+    "rewardLabel": "$17,500 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 94
+    },
+    "blueprintSummary": "1. Audit existing actuarial/risk adjustment models in Python/Excel. 2. Build automated pricing and forecasting data pipelines using intelligent validation. 3. Deploy robust QA and documentation testing frameworks. Milestone 1: Data pipeline & model audit ($75). Milestone 2: Final automation & deployment ($75). Verification: automated unit tests, code review, and full documentation handover.",
+    "proposalOrPrompt": "Hi Reveleer team, I see you need a Principal Analyst to scale actuarial pricing, forecasting, and risk adjustment analytics for Medicare Advantage. With my expertise in Python automation, complex Excel modeling, and data QA, I can streamline your analytics workflows with zero-fluff execution. I build robust, auditable data systems. You can review my live portfolio proof here: https://docforge-auto-revenue.vercel.app. Let's start with a focused audit of your current data pipelines to prove value immediately. Best, Minh Nguyen.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-197e5cca1611",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Xsolla)",
+    "title": "[Hiring] Incident and Security Operations Lead — Xsolla",
+    "url": "https://remoteOK.com/remote-jobs/remote-incident-and-security-operations-lead-xsolla-1139389",
+    "publishedAt": "2026-12-22T00:20:06+00:00",
+    "discoveredAt": "2026-12-23T00:54:42.444Z",
+    "estimatedRewardUsd": 11000,
+    "rewardLabel": "$11,000 USD",
+    "matchedSkills": [
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 94
+    },
+    "blueprintSummary": "1. Run automated log/security audit using custom LLM agents. 2. Establish high-availability ITIL incident workflows and webhook alerts. 3. Publish clear runbooks and post-incident QA templates.\nMilestones: 50% upfront, 50% upon deployment.\nChecklist: Zero downtime validation, webhook test pass, automated root-cause documentation review.",
+    "proposalOrPrompt": "Hi Xsolla Team,\n\nI lead incident response and SecOps with a heavy focus on automation. I run AI tools daily to accelerate detection and automate repetitive post-mortem workflows, perfectly matching your GTO requirements.\n\nI’d love to run an initial diagnostic audit of your monitoring stack and docs. You can review my execution style via my live system here: https://docforge-auto-revenue.vercel.app\n\nLet’s set up a quick sync to map your incident pipelines.\n\nBest,\nMinh",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
@@ -147,6 +240,36 @@
     },
     "blueprintSummary": "1. Audit current Splunk SOAR playbooks and Python automation scripts for bottlenecks. 2. Refine, test, and optimize custom action handlers with zero-downtime deployment. 3. Document configurations and run rigorous QA testing. Milestone structure: 50% upfront, 50% upon deployment. Quality checklist: Python syntax validation, execution time benchmarking, error-handling audit, full documentation delivery, and client sign-off.",
     "proposalOrPrompt": "Hi UV Cyber team, I build robust, production-grade Python automations and maintain airtight documentation and QA workflows for complex SecOps environments. I can immediately optimize your Splunk SOAR playbooks to ensure reliable, low-latency incident response. No fluff—just clean code, rigorous testing, and seamless execution. To prove capability upfront, I’ll audit your most complex playbook script for free. Check my live engineering portfolio here: https://docforge-auto-revenue.vercel.app. Let’s connect to review your exact automation bottlenecks.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-aa56d625ce11",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (AllTrails)",
+    "title": "[Hiring] Quality Engineer II — AllTrails",
+    "url": "https://remoteOK.com/remote-jobs/remote-quality-engineer-ii-alltrails-1139378",
+    "publishedAt": "2026-12-21T21:20:16+00:00",
+    "discoveredAt": "2026-12-23T00:54:50.763Z",
+    "estimatedRewardUsd": 11000,
+    "rewardLabel": "$11,000 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 92
+    },
+    "blueprintSummary": "1. Audit current test suites and LLM workflows. 2. Implement robust Python automation scripts and AI agent validation checks. 3. Execute end-to-end performance runs.\nMilestones: 50% upfront, 50% upon deployment.\nChecklist: 95%+ test coverage, zero critical regressions, execution logs verified.",
+    "proposalOrPrompt": "Hi AllTrails team, I see you need a Quality Engineer II with strong Python automation and AI/LLM agent testing skills. As a Six Sigma technical freelancer, I focus purely on defect prevention and robust automation without fluff. I can audit your current pipeline and deliver a working prototype using Python and LLM validation.\n\nCheck out my live automation portfolio here: https://docforge-auto-revenue.vercel.app\n\nLet’s ensure high reliability for your outdoor community app. When would you like to review the initial audit?",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
@@ -299,6 +422,69 @@
     "blueprintSummary": "PR #245 submitted (head 9c39960e). Resolved all @zeekay trust-boundary & tenant-isolation review points with loopback tests, Go vet (linux/amd64) & GitGuardian PASS. Awaiting ci.hanzo.ai qualification.",
     "proposalOrPrompt": "Track PR https://github.com/hanzoai/cloud/pull/245 — awaiting @zeekay native ci.hanzo.ai qualification and merge.",
     "status": "SUBMITTED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-4e0a96aa68fe",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Mind Computing)",
+    "title": "[Hiring] DevOps Engineer (Remote Opportunity) — Mind Computing",
+    "url": "https://remoteOK.com/remote-jobs/remote-devops-engineer-remote-opportunity-mind-computing-1139382",
+    "publishedAt": "2026-12-21T22:40:07+00:00",
+    "discoveredAt": "2026-12-23T00:54:54.715Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 84
+    },
+    "blueprintSummary": "1. Audit existing AWS/IaC setup and map CI/CD bottlenecks. 2. Implement automated pipelines with integrated AI troubleshooting and security guardrails. 3. Final validation and handover. Milestone 1 ($75): Audit & pipeline design. Milestone 2 ($75): Deployment & verification. Quality Checklist: AWS compliance verified, zero-downtime pipeline test, full documentation.",
+    "proposalOrPrompt": "Hi Mind Computing Team,\n\nI read your VA project requirements for AWS automation and AI-assisted DevOps. I build secure, reliable cloud infrastructure and automated CI/CD pipelines without the bloat.\n\nTo prove capability upfront, I can provide a rapid audit of your current deployment workflow and identify immediate bottlenecks before we start.\n\nCheck out my live portfolio: https://docforge-auto-revenue.vercel.app\n\nI am US-based, available full-time, and ready to get to work.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-804ff81a9e6c",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Mind Computing)",
+    "title": "[Hiring] AWS Developer (Remote Opportunity) — Mind Computing",
+    "url": "https://remoteOK.com/remote-jobs/remote-aws-developer-remote-opportunity-mind-computing-1139381",
+    "publishedAt": "2026-12-21T22:20:07+00:00",
+    "discoveredAt": "2026-12-23T00:54:54.715Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 84
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, API/Backend/Webhook, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] AWS Developer (Remote Opportunity) — Mind Computing\" and can help deliver this cleanly using Python/Automation, API/Backend/Webhook, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
   },
   {
