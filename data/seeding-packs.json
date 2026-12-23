@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261223-21",
+    "createdAt": "2026-12-23T01:56:33.805Z",
+    "toolFocus": "cv-ats",
+    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Nhiều bạn gửi CV rất đẹp, layout sáng tạo nhưng vẫn bị trượt từ vòng gửi xe, lý do đôi khi không phải vì thiếu năng lực mà vì hệ thống lọc tự động (ATS) đọc không hiểu. Hệ thống ATS quét chữ, không đọc được bảng biểu phức tạp hay icon.\n\nĐể vượt qua vòng này, bạn nên nhớ 3 nguyên tắc:\n1. Dùng định dạng 1 cột, tránh bảng biểu rườm rà hay hộp văn bản (text box).\n2. Chèn từ khóa chuẩn từ mô tả công việc (JD) vào phần kinh nghiệm.\n3. Lưu file dưới dạng .docx hoặc .pdf chuẩn text (không phải scan ảnh).\n\nNếu bạn muốn kiểm tra xem CV của mình có đang qua được cửa ATS hay không, mình vừa làm một công cụ check nhanh miễn phí, chỉ cần dán nội dung vào là hệ thống chấm điểm và chỉ rõ lỗi luôn. Mọi người thử xem nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools",
+    "linkedinThreadsEn": "Spent hours designing a beautiful resume, but still getting auto-rejected instantly? You might be losing to ATS (Applicant Tracking Systems) that can't read complex columns, graphics, or tables. \n\nBefore applying, make sure your layout is single-column, rich in keywords from the JD, and saved as a searchable PDF or Word doc. \n\nWant to see how an automated system reads your file? We built a free checker to scan your formatting and score your readiness instantly: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Tại sao CV đẹp long lanh của bạn lại bị loại ngay từ vòng gửi xe của hệ thống lọc tự động ATS?\n[3-23s Demo] (Quay màn hình thao tác) Hầu hết các bạn hay dùng bảng biểu phức tạp hoặc chèn icon khiến máy không đọc được text. Thay vào đó, hãy dùng bố cục 1 cột đơn giản, chuẩn hóa tiêu đề. Bạn có thể truy cập DocForge AI, kéo xuống mục công cụ CV ATS miễn phí, dán CV của mình vào đây. Hệ thống sẽ tự động quét, chỉ ra chính xác từ khóa nào còn thiếu và chấm điểm xem CV của bạn có dễ bị máy loại hay không.\n[23-30s CTA] Link công cụ hoàn toàn miễn phí mình để ở bio hoặc phần mô tả nhé, chúc các bạn sớm pass phỏng vấn!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
+  },
+  {
     "packId": "SEED-20261222-20",
     "createdAt": "2026-12-22T13:57:16.285Z",
     "toolFocus": "invoice-qr",
