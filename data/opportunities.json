@@ -245,6 +245,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-7ee30210e6f1",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (TTEC Digital)",
+    "title": "[Hiring] Senior Data Scientist, Marketing Analytics (copy) — TTEC Digital",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-data-scientist-marketing-analytics-copy-ttec-digital-1139439",
+    "publishedAt": "2026-12-23T00:00:22+00:00",
+    "discoveredAt": "2026-12-24T00:52:19.082Z",
+    "estimatedRewardUsd": 15000,
+    "rewardLabel": "$15,000 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 92
+    },
+    "blueprintSummary": "1. Ingest marketing/CRM data and map customer lifecycle variables. 2. Build propensity and agentic AI analytics models. 3. Deploy automated workflows and executive dashboards.\nMilestone 1: 50% upfront for data pipelines and baseline models. Milestone 2: 50% upon final deployment and validation.\nChecklist: Data integrity verified, LLM/Agent outputs tested, documentation delivered.",
+    "proposalOrPrompt": "Hi TTEC Digital Team,\n\nI saw your need for a Senior Data Scientist in Marketing Analytics. I specialize in turning complex CRM, structured, and unstructured marketing data into predictable revenue growth using advanced data science and modern GenAI/Agentic workflows.\n\nTo prove capability upfront, I can audit a sample of your marketing dataset and outline an automated LLM analytics pipeline before any contract starts. You can review my live automation work here: https://docforge-auto-revenue.vercel.app\n\nLet’s build a robust, zero-fluff data architecture that drives measurable enterprise ROI.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-aa56d625ce11",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -735,6 +765,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-03f30083f555",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Awe Inspired)",
+    "title": "[Hiring] Video Editor — Awe Inspired",
+    "url": "https://remoteOK.com/remote-jobs/remote-video-editor-awe-inspired-1139436",
+    "publishedAt": "2026-12-22T22:51:47+00:00",
+    "discoveredAt": "2026-12-24T00:52:20.374Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 16,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 80
+    },
+    "blueprintSummary": "1. Asset Ingestion & Python-based automation setup for batch processing raw archives. 2. Rapid prototyping of PDP, social, and ad variants matching LA brand guidelines. 3. QA verification via structured feedback loops and delivery. Milestone structure: 50% upfront to initiate, 50% upon final creative approval. Quality checklist: format compliance, audio sync, frame-rate consistency, brand alignment.",
+    "proposalOrPrompt": "Hi Awe Inspired team, I saw you are scaling content production globally across PDP, social, and paid ads. While I specialize in Python automation and QA, I also build automated video workflows that accelerate asset delivery for high-volume brands. I can help you streamline batch-editing founder footage and reskinning past archives for TikTok and Meta. Check out my live system implementation here: https://docforge-auto-revenue.vercel.app. Let's start with a quick pilot test to prove speed and creative alignment before scaling. Best, Minh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-1e5222ea713c",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -854,6 +914,38 @@
     "proposalOrPrompt": "Optional (only if user approves >=20 USDC Solana mainnet budget): Design risk-bounded capital agent mandate for Steve Capital (steve.oobeprotocol.ai), log verified Arena XP & execution metrics, and prepare Superteam Earn submission for https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards.",
     "status": "QUALIFIED",
     "aiEngine": "sixsigma-live-verified"
+  },
+  {
+    "id": "opp-fcfbd8010e8b",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Red Hat)",
+    "title": "[Hiring] Senior Data Scientist, Go-To-Market Strategy & Transformation — Red Hat",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-data-scientist-go-to-market-strategy-transformation-red-hat-1139424",
+    "publishedAt": "2026-12-22T19:00:21+00:00",
+    "discoveredAt": "2026-12-24T00:52:21.619Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit existing quota/incentive pipelines and Snowflake data sources. 2. Build automated Python and LLM-driven validation workflows. 3. Deliver executive-ready data story and documentation. Milestone structure: 50% upfront, 50% upon deployment. Quality checklist: automated pipeline unit tests, zero-defect data validation, and clear executive handoff.",
+    "proposalOrPrompt": "Red Hat needs an architect to automate GTM sales capacity and quota pipelines while bridging complex data with executive storytelling. As a Six Sigma technical freelancer, I build bulletproof Python and LLM-driven automation with rigorous data validation. I don't do maintenance; I build robust pipelines from scratch. See my live automation work here: https://docforge-auto-revenue.vercel.app. Let's start with a focused audit of your Snowflake data architecture and incentive lifecycle. Ready when you are.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-d5e0a1d8ef23",
@@ -1547,6 +1639,35 @@
     },
     "blueprintSummary": "1. Audit existing Trust & Safety/data protection workflows. 2. Build custom Python automation scripts to parse, filter, and triage global user/legal requests securely. 3. Deploy, test, and document the pipeline.\n\nMilestones: 50% upfront, 50% upon deployment.\n\nVerification: End-to-end integration test confirming 100% accurate data extraction.",
     "proposalOrPrompt": "Hi Reddit Trust & Safety team,\n\nI specialize in building zero-fluff Python automation pipelines for data-heavy policy and compliance workflows. Handling global user rights and data protection requests requires speed and precision without risking compliance errors.\n\nI can build a custom script to automate your legal request intake and triage workflows, drastically cutting manual processing time.\n\nLet’s start with a quick, no-obligation workflow audit to pinpoint your exact bottleneck. You can review my live production work and technical builds here: https://docforge-auto-revenue.vercel.app\n\nReady to get started when you are.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-4fa06bc28920",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Unisys)",
+    "title": "[Hiring] Monitoring Engineer — Unisys",
+    "url": "https://remoteOK.com/remote-jobs/remote-monitoring-engineer-unisys-1139430",
+    "publishedAt": "2026-12-22T21:00:21+00:00",
+    "discoveredAt": "2026-12-24T00:52:22.587Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 68
+    },
+    "blueprintSummary": "1. Audit existing Nagios XI setup, identify false-positive root causes, and map missing coverage gaps. 2. Develop custom Python automation scripts (NRPE/NCPA/SNMP) for robust Windows/Linux tracking. 3. Tune alerting thresholds and document clean runbooks. Split: 50% upfront, 50% upon deployment. Quality check: Zero-latency check validation, false-positive reduction test, and full documentation handover.",
+    "proposalOrPrompt": "Hi Unisys team, I saw your need for a Monitoring Engineer with strong Nagios XI and Python automation skills. With deep expertise in cross-platform (Windows/Linux) scripting and custom monitoring checks, I can eliminate your false-positive fatigue and close coverage gaps fast. I operate with zero fluff and total autonomy. Check my live automation work here: https://docforge-auto-revenue.vercel.app. Let's start with a quick platform audit to prove value immediately. Ready to dive in?",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
