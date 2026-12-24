@@ -1,5 +1,25 @@
 [
   {
+    "id": "3bd77130bd86",
+    "source": "Dev.to Career",
+    "title": "Your US software resume is probably too long",
+    "url": "https://dev.to/sarah_m/your-us-software-resume-is-probably-too-long-mp1",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Your US software resume is probably too long\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-24T13:56:41.799Z"
+  },
+  {
+    "id": "343ee9cef4d5",
+    "source": "Dev.to Career",
+    "title": "Resume format for freshers in India: the 2027 guide",
+    "url": "https://dev.to/utkarsh212/resume-format-for-freshers-in-india-the-2027-guide-26eo",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Resume format for freshers in India: the 2027 guide\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-24T13:56:41.799Z"
+  },
+  {
     "id": "f24396003ecf",
     "source": "Dev.to Career",
     "title": "A one-hour year-end invoice review for freelancers: 5 numbers to pull before January",
@@ -578,25 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-19T01:50:29.759Z"
-  },
-  {
-    "id": "ed985e5ac12e",
-    "source": "StackOverflow Excel/CSV",
-    "title": "Open csv file with VBA macro [duplicate]",
-    "url": "https://stackoverflow.com/questions/80019653/open-csv-file-with-vba-macro",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-19T01:50:29.759Z"
-  },
-  {
-    "id": "730e79ba43f4",
-    "source": "Dev.to Career",
-    "title": "Prepare for Job Interviews With Free AI Tools: A Simple Practice Workflow",
-    "url": "https://dev.to/muthasif_khan_76c5a316563/prepare-for-job-interviews-with-free-ai-tools-a-simple-practice-workflow-1eaf",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Prepare for Job Interviews With Free AI Tools: A Simple Practice Workflow\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-18T13:49:04.213Z"
   }
 ]
