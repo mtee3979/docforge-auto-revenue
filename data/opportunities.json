@@ -609,6 +609,71 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-90ff6cae9c3f",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (SailPoint)",
+    "title": "[Hiring] Sr. Sales Commission Analyst — SailPoint",
+    "url": "https://remoteOK.com/remote-jobs/remote-sr-sales-commission-analyst-sailpoint-1139473",
+    "publishedAt": "2026-12-23T17:40:21+00:00",
+    "discoveredAt": "2026-12-24T18:41:15.312Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 82
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Excel/CSV/Data, API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Sr. Sales Commission Analyst — SailPoint\" and can help deliver this cleanly using Excel/CSV/Data, API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-a22780642337",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (CDW)",
+    "title": "[Hiring] Sr Payroll Analyst — CDW",
+    "url": "https://remoteOK.com/remote-jobs/remote-sr-payroll-analyst-cdw-1139474",
+    "publishedAt": "2026-12-23T18:00:21+00:00",
+    "discoveredAt": "2026-12-24T18:41:13.853Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 82
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, Excel/CSV/Data, API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Sr Payroll Analyst — CDW\" and can help deliver this cleanly using Python/Automation, Excel/CSV/Data, API/Backend/Webhook, AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-f79d95d71494",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -944,6 +1009,69 @@
     "proposalOrPrompt": "Optional (only if user approves >=20 USDC Solana mainnet budget): Design risk-bounded capital agent mandate for Steve Capital (steve.oobeprotocol.ai), log verified Arena XP & execution metrics, and prepare Superteam Earn submission for https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards.",
     "status": "QUALIFIED",
     "aiEngine": "sixsigma-live-verified"
+  },
+  {
+    "id": "opp-940fa6a03327",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (OpsMill)",
+    "title": "[Hiring] IT & Security Lead — OpsMill",
+    "url": "https://remoteOK.com/remote-jobs/remote-it-security-lead-opsmill-1139466",
+    "publishedAt": "2026-12-23T16:00:22+00:00",
+    "discoveredAt": "2026-12-24T18:41:23.466Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit existing IT/security posture and questionnaires. 2. Implement automated workflows, access controls, and compliance tracking using Python and APIs. 3. Establish continuous testing and documentation. Milestone structure: 50% upfront, 50% upon delivery. Quality verification via automated security checks and zero-defect validation.",
+    "proposalOrPrompt": "Hi OpsMill team, I noticed you need an IT & Security Lead to handle enterprise security questionnaires and scale your automated internal environment without friction. As a Six Sigma technical freelancer, I build secure, API-driven workflows with zero operational waste. I can immediately audit your current security controls and automate your baseline compliance tracking. Check out my live delivery engine here: https://docforge-auto-revenue.vercel.app. Let's lock down enterprise-grade security efficiently. Best, Minh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-0c26427a730a",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (WNS Global Services)",
+    "title": "[Hiring] Market Unit Leader - Insurance — WNS Global Services",
+    "url": "https://remoteOK.com/remote-jobs/remote-market-unit-leader-insurance-wns-global-services-1139472",
+    "publishedAt": "2026-12-23T17:20:23+00:00",
+    "discoveredAt": "2026-12-24T18:41:20.019Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit current insurance workflows to identify manual bottlenecks and data friction points.\n2. Build a Python and AI-driven automation prototype for rapid claims or policy data processing.\n3. Deploy the solution and validate performance metrics against SLA targets.\n\nMilestone Structure: 50% upfront to initiate, 50% upon successful deployment.\nQuality Check: Zero data loss verification, CSV integrity testing, and live execution sign-off.",
+    "proposalOrPrompt": "Hello,\n\nI read your brief for the Market Unit Leader in Insurance. As a Six Sigma technical freelancer, I help operations transition from manual processing to autonomous, AI-driven workflows.\n\nI can audit your current data bottlenecks and build a working Python/AI automation pilot immediately. No buzzwords—just clean code, structured Excel/CSV data pipelines, and measurable throughput gains.\n\nYou can review my live production work here: https://docforge-auto-revenue.vercel.app\n\nIf you want to move forward, my standard consultation and audit fee is $150. Let's optimize your insurance operations.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-2c018d4c4cb0",
@@ -1345,6 +1473,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-f90ec3a6f544",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (CDW)",
+    "title": "[Hiring] Principal Solutions Engineer, Amazon Connect — CDW",
+    "url": "https://remoteOK.com/remote-jobs/remote-principal-solutions-engineer-amazon-connect-cdw-1139476",
+    "publishedAt": "2026-12-23T18:40:21+00:00",
+    "discoveredAt": "2026-12-24T18:41:24.666Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 76
+    },
+    "blueprintSummary": "1. Discovery & Data Ingestion: Map Amazon Connect flows, CSV logs, and AWS Bedrock/Lex telemetry. 2. AI/LLM Agent Optimization: Configure Lambda, DynamoDB, and Nova Sonic integrations for real-time contact center intelligence. 3. Verification & Handoff: Execute Six Sigma root-cause and performance audits. Milestone structure: 50% upfront, 50% upon deployment validation. Verification checklist: latency benchmarks, cost-reduction metrics, and error-rate tracking.",
+    "proposalOrPrompt": "Hi CDW Team, I read your Amazon Connect Principal Solutions Engineer brief. I specialize in high-stakes AWS architectures, AI/LLM agent integrations (Lex, Bedrock, Nova Sonic), and rigorous data optimization. I don't do fluff—I build scalable, measurable contact center solutions. For a concrete audit of your current Amazon Connect architecture and CSV data flows before we start, check my live production proof here: https://docforge-auto-revenue.vercel.app. Let's optimize your Salesforce/ServiceNow workflows and drive measurable cost savings. Ready to map out a zero-waste deployment plan immediately. Best, Minh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-53631972314a",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
@@ -1673,151 +1831,5 @@
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-b9e3cbd74058",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Unisys)",
-    "title": "[Hiring] Senior Teamcenter Application Support Engineer — Unisys",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-teamcenter-application-support-engineer-unisys-1139098",
-    "publishedAt": "2026-12-17T10:40:07+00:00",
-    "discoveredAt": "2026-12-18T12:45:59.482Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "API/Backend/Webhook",
-      "Docs/QA/Testing"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 14,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 72
-    },
-    "blueprintSummary": "1. Audit Teamcenter 13.3+ architecture, BMIDE configs, and Tier 2 support logs. 2. Resolve production bottlenecks, FMS/Dispatcher services, and API/webhook errors. 3. Validate system stability via structured QA test scripts. Milestone 1: Diagnostic audit & root-cause report ($75). Milestone 2: Fix deployment & verification ($75). Quality Check: Zero-defect test pass on workflows and Azure-hosted components.",
-    "proposalOrPrompt": "Unisys Teamating Support Lead,\n\nI provide zero-fluff, senior-level Siemens Teamcenter 13.3+ administration, Tier 2 troubleshooting, and backend API/webhook issue resolution. I will secure your production environment, Pool Manager, and Active Workspace without downtime.\n\nLet’s start with a rapid diagnostic audit of your current workflow and BMIDE configurations to pinpoint root causes.\n\nReview my live engineering portfolio here: https://docforge-auto-revenue.vercel.app\n\nReady to start immediately. \n\nBest,\nMinh Nguyen",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-aea2107d8d67",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Reddit)",
-    "title": "[Hiring] Trust & Safety Policy - Senior User Rights Policy Senior Specialist (IE) — Reddit",
-    "url": "https://remoteOK.com/remote-jobs/remote-trust-safety-policy-senior-user-rights-policy-senior-specialist-ie-reddit-1139395",
-    "publishedAt": "2026-12-22T02:20:07+00:00",
-    "discoveredAt": "2026-12-23T06:57:02.238Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 10,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 10,
-      "total": 70
-    },
-    "blueprintSummary": "1. Audit existing Trust & Safety/data protection workflows. 2. Build custom Python automation scripts to parse, filter, and triage global user/legal requests securely. 3. Deploy, test, and document the pipeline.\n\nMilestones: 50% upfront, 50% upon deployment.\n\nVerification: End-to-end integration test confirming 100% accurate data extraction.",
-    "proposalOrPrompt": "Hi Reddit Trust & Safety team,\n\nI specialize in building zero-fluff Python automation pipelines for data-heavy policy and compliance workflows. Handling global user rights and data protection requests requires speed and precision without risking compliance errors.\n\nI can build a custom script to automate your legal request intake and triage workflows, drastically cutting manual processing time.\n\nLet’s start with a quick, no-obligation workflow audit to pinpoint your exact bottleneck. You can review my live production work and technical builds here: https://docforge-auto-revenue.vercel.app\n\nReady to get started when you are.\n\nBest,\nMinh",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-4fa06bc28920",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Unisys)",
-    "title": "[Hiring] Monitoring Engineer — Unisys",
-    "url": "https://remoteOK.com/remote-jobs/remote-monitoring-engineer-unisys-1139430",
-    "publishedAt": "2026-12-22T21:00:21+00:00",
-    "discoveredAt": "2026-12-24T00:52:22.587Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 10,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 68
-    },
-    "blueprintSummary": "1. Audit existing Nagios XI setup, identify false-positive root causes, and map missing coverage gaps. 2. Develop custom Python automation scripts (NRPE/NCPA/SNMP) for robust Windows/Linux tracking. 3. Tune alerting thresholds and document clean runbooks. Split: 50% upfront, 50% upon deployment. Quality check: Zero-latency check validation, false-positive reduction test, and full documentation handover.",
-    "proposalOrPrompt": "Hi Unisys team, I saw your need for a Monitoring Engineer with strong Nagios XI and Python automation skills. With deep expertise in cross-platform (Windows/Linux) scripting and custom monitoring checks, I can eliminate your false-positive fatigue and close coverage gaps fast. I operate with zero fluff and total autonomy. Check my live automation work here: https://docforge-auto-revenue.vercel.app. Let's start with a quick platform audit to prove value immediately. Ready to dive in?",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-45417c4ab625",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Unisys)",
-    "title": "[Hiring] Nexthink Experience Delivery Lead — Unisys",
-    "url": "https://remoteOK.com/remote-jobs/remote-nexthink-experience-delivery-lead-unisys-1139326",
-    "publishedAt": "2026-12-20T10:40:08+00:00",
-    "discoveredAt": "2026-12-21T12:53:55.202Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 10,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 68
-    },
-    "blueprintSummary": "1. Audit current Nexthink environment and automation bottlenecks. 2. Develop targeted Python remediation scripts to drive XLAs. 3. Final deployment and documentation. Milestone structure: 50% upfront, 50% on delivery. Verification via automated test suite and throughput metrics.",
-    "proposalOrPrompt": "Hi Unisys team, I see you need a hands-on Nexthink Technical Lead to drive automation and XLAs. As a Six Sigma technical freelancer, I don't use fluff—I build high-efficiency pipelines. You can review my live automation engineering work at https://docforge-auto-revenue.vercel.app. I can start with a rapid gap analysis of your experience use cases this week to prove capability before full commitment. Let's optimize your XMO delivery.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-cefe51cba93b",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (LSA HR)",
-    "title": "[Hiring] Temporary Power BI Specialist — LSA HR",
-    "url": "https://remoteok.com/remote-jobs/remote-temporary-power-bi-specialist-lsa-hr-1138888",
-    "publishedAt": "2026-12-12T00:40:13+00:00",
-    "discoveredAt": "2026-12-13T16:57:44.382Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Contract Gig (RemoteOK)",
-    "matchedSkills": [
-      "Excel/CSV/Data"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 10,
-      "scopeClarity": 15,
-      "payerCredibility": 9,
-      "paymentFit": 8,
-      "total": 68
-    },
-    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped Power BI / Excel data model + automated cleaning ETL. Milestone 2 (50% on sign-off): interactive KPI dashboard handoff & verification.",
-    "proposalOrPrompt": "Hi — I read your post \"Temporary Power BI Specialist — LSA HR\" and can help deliver clean Excel/CSV data pipelines and Power BI dashboards quickly. You can view my live data automation work at https://docforge-auto-revenue.vercel.app. Happy to share a concrete 3-step plan or sample dashboard before locking milestones.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "deterministic-sixsigma"
   }
 ]
