@@ -1,5 +1,35 @@
 [
   {
+    "id": "f24396003ecf",
+    "source": "Dev.to Career",
+    "title": "A one-hour year-end invoice review for freelancers: 5 numbers to pull before January",
+    "url": "https://dev.to/yeogreenji/a-one-hour-year-end-invoice-review-for-freelancers-5-numbers-to-pull-before-january-40ce",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-24T01:57:43.626Z"
+  },
+  {
+    "id": "fe0425f3b779",
+    "source": "Dev.to Career",
+    "title": "Who is hiring data engineers in Germany? I checked the job feeds of 1,452 companies",
+    "url": "https://dev.to/jobpulse_data/who-is-hiring-data-engineers-in-germany-i-checked-the-job-feeds-of-1452-companies-1797",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Who is hiring data engineers in Germany? I checked the job feeds of 1,452 compan\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-24T01:57:43.626Z"
+  },
+  {
+    "id": "f09b962e9137",
+    "source": "Dev.to Career",
+    "title": "Should You Take the Offer? A 2027 Career Transition, Offer Comparison & Severance Tracker (8-Sheet Excel, $1.99) — plus 12 Free Calculators",
+    "url": "https://dev.to/pixelnotestudio/should-you-take-the-offer-a-2027-career-transition-offer-comparison-severance-tracker-8-sheet-2pkc",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-24T01:57:43.626Z"
+  },
+  {
     "id": "8fd900db6466",
     "source": "Dev.to Career",
     "title": "Five Mistakes Teams Make When Hiring AI Consulting Companies",
@@ -568,35 +598,5 @@
     "draft_reply": "Quick tip on \"Prepare for Job Interviews With Free AI Tools: A Simple Practice Workflow\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-18T13:49:04.213Z"
-  },
-  {
-    "id": "4469621b322c",
-    "source": "HN Show/New",
-    "title": "E-Invoice Validator – .NET tools for electronic invoices",
-    "url": "https://github.com/debuggerone/e-invoice-validator",
-    "matched_tool": "invoice-qr",
-    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-18T13:49:04.049Z"
-  },
-  {
-    "id": "1320ef514df5",
-    "source": "HN Show/New",
-    "title": "Show HN: Free ATS resume builder for India – 50 templates, no watermark",
-    "url": "https://www.resumemakery.com/",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Show HN: Free ATS resume builder for India – 50 templates, no watermark\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-18T13:49:04.049Z"
-  },
-  {
-    "id": "3e9ff8804c4a",
-    "source": "HN Show/New",
-    "title": "Show HN: Supacsv, the fastest CSV parser for JavaScript/Python",
-    "url": "https://github.com/CyrusNuevoDia/supacsv",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-18T13:49:04.049Z"
   }
 ]
