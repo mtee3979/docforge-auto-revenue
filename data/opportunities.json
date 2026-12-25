@@ -1,5 +1,36 @@
 [
   {
+    "id": "opp-522178644356",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Stardog)",
+    "title": "[Hiring] Solution Architect - US — Stardog",
+    "url": "https://remoteOK.com/remote-jobs/remote-solution-architect-us-stardog-1139488",
+    "publishedAt": "2026-12-24T00:00:28+00:00",
+    "discoveredAt": "2026-12-25T00:52:53.500Z",
+    "estimatedRewardUsd": 15000,
+    "rewardLabel": "$15,000 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 98
+    },
+    "blueprintSummary": "1. Discovery & Data Mapping: Audit current enterprise data structures, knowledge graph schemas, and integration points. 2. Architecture & Agent Integration: Design scalable Stardog solutions integrated with LLM/AI data layers. 3. Testing & QA: Execute rigorous validation protocols for data accuracy and performance.\n\nMilestones: 50% upfront, 50% upon deployment.\n\nVerification: Automated CSV/Excel compliance checks, architectural documentation review, and stress-testing QA.",
+    "proposalOrPrompt": "Hello Stardog Team,\n\nAs a Six Sigma Technical Freelancer specializing in enterprise data architecture, AI/LLM integration, and rigorous QA, I can help you accelerate customer solution delivery without the overhead.\n\nI build clean, scalable data layers and robust documentation. You can review my live production work here: https://docforge-auto-revenue.vercel.app\n\nLet’s start with a focused, no-risk technical audit of your current customer architecture bottlenecks to prove value immediately. If it fits, we map the next steps.\n\nBest regards,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-cc5e54374dbf",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -86,6 +117,37 @@
     },
     "blueprintSummary": "1. Audit current quote workflows, pricing guardrails, and CRM approval bottlenecks. 2. Build Python/Webhook automation scripts to auto-generate and validate complex usage-based proposals. 3. Deploy standardized playbooks and end-to-end Deal Desk tracking. Milestone structure: 50% upfront, 50% upon live deployment. Verification: 100% automated quote-to-approval error-free testing.",
     "proposalOrPrompt": "Hi ClickHouse team, you need a Deal Desk Manager who can accelerate complex usage-based deals while automating the operational drag. I specialize in backend Python automation, webhook integrations, and RevOps workflow optimization. I built DocForge (https://docforge-auto-revenue.vercel.app) to instantly generate accurate, margin-protected commercial proposals and eliminate approval bottlenecks. I can audit your current deal-flow constraints and build your first automated pricing guardrail script this week. Let’s get your sales cycles moving faster with zero friction. Best, Minh Nguyen.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-e2fe58968b91",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Think Ahead)",
+    "title": "[Hiring] Senior Security Engineer — Think Ahead",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-security-engineer-think-ahead-1139489",
+    "publishedAt": "2026-12-24T00:20:20+00:00",
+    "discoveredAt": "2026-12-25T00:52:54.706Z",
+    "estimatedRewardUsd": 13500,
+    "rewardLabel": "$13,500 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 94
+    },
+    "blueprintSummary": "1. Audit current security tool configs and automation scripts via Python to baseline risks. 2. Implement streamlined CSV/data reporting workflows and documentation. 3. Final QA and test verification against compliance requirements. Milestone structure: 50% upfront, 50% upon delivery. Quality checklist: automated error handling, fully documented Python scripts, verified CSV output accuracy.",
+    "proposalOrPrompt": "Hi AHEAD team, I noticed your opening for a Senior Security Engineer to scale automation, assessments, and tooling. As a Six Sigma technical freelancer, I build lean, bulletproof automation and data pipelines without the bloat. I can immediately help audit your current security workflows using Python and ensure clean documentation and reporting. \n\nNo fluff—here is my live proof of concept: https://docforge-auto-revenue.vercel.app\n\nLet’s start with a quick initial assessment to prove value. If it fits, we move forward. Ready when you are.",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
@@ -453,6 +515,37 @@
     "proposalOrPrompt": "Track PR https://github.com/hanzoai/cloud/pull/245 — awaiting @zeekay native ci.hanzo.ai qualification and merge.",
     "status": "SUBMITTED",
     "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-c2a2e76e6536",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Unisys)",
+    "title": "[Hiring] Associate Systems Admin — Unisys",
+    "url": "https://remoteOK.com/remote-jobs/remote-associate-systems-admin-unisys-1139481",
+    "publishedAt": "2026-12-23T20:20:21+00:00",
+    "discoveredAt": "2026-12-25T00:52:58.958Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 84
+    },
+    "blueprintSummary": "1. Audit: Review current ticket queues, hardware compliance checklists, and standard operating procedures. 2. Automate: Build Python scripts to streamline CSV data reporting, incident documentation, and ServiceNow routine tracking. 3. Deploy: Hand off clean documentation and tested monitoring workflows.\n\nMilestones: 50% upfront to initiate audit; 50% upon successful script deployment and documentation handoff.\n\nQuality Checklist: 100% policy compliance check, zero-error CSV parsing test, and clear procedural handover notes.",
+    "proposalOrPrompt": "Hello Unisys Team,\n\nI read your RemoteOK listing for the Associate Systems Admin role. With hands-on skills in Python automation, CSV/data handling, and rigorous technical documentation, I can help you immediately streamline incident management, hardware evaluations, and daily administrative tracking.\n\nNo fluff—I can start with a rapid systems audit and deliver clean, reproducible automation scripts to cut down manual overhead in ServiceNow and SharePoint.\n\nReview my live technical documentation and automation work here: https://docforge-auto-revenue.vercel.app\n\nLet’s connect to discuss how I can support your team.\n\nBest regards,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-40e0ea5f2855",
@@ -1713,79 +1806,18 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
-    "id": "opp-03453a3b7ba3",
+    "id": "opp-44e2ca69dd74",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
-    "source": "RemoteOK (Elation Health)",
-    "title": "[Hiring] Director, Customer Services — Elation Health",
-    "url": "https://remoteOK.com/remote-jobs/remote-director-customer-services-elation-health-1138858",
-    "publishedAt": "2026-12-11T00:20:21+00:00",
-    "discoveredAt": "2026-12-14T13:52:33.446Z",
+    "source": "RemoteOK (NielsenIQ)",
+    "title": "[Hiring] Senior Research Analyst — NielsenIQ",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-research-analyst-nielseniq-1139477",
+    "publishedAt": "2026-12-23T19:00:47+00:00",
+    "discoveredAt": "2026-12-25T00:53:02.096Z",
     "estimatedRewardUsd": null,
     "rewardLabel": "Est. $150 USD",
     "matchedSkills": [
-      "Python/Automation",
-      "API/Backend/Webhook",
-      "AI/LLM/Agent"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 18,
-      "aiSolvability": 20,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 76
-    },
-    "blueprintSummary": "1. Audit current onboarding/professional services workflows and bottlenecks. 2. Architect scalable Python/API/Webhook automation and AI triage agents. 3. Deploy, test against throughput targets, and hand over. Milestone 1: $75 upon discovery & architecture sign-off. Milestone 2: $75 upon live deployment. Verification: Zero manual ticket routing, 100% webhook reliability, and sub-second AI response validation.",
-    "proposalOrPrompt": "Hi Elation Health team, scaling clinical onboarding while maintaining a delightful physician experience requires robust systems engineering, not just headcount. I build durable Python automation, API integrations, and AI agent workflows that eliminate operational friction. I can audit your current stack and prototype an automated triage agent for $150 to prove value upfront. Check my live portfolio proof here: https://docforge-auto-revenue.vercel.app. Let's build a scalable operating model together.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-5fbf8362796d",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (CDW)",
-    "title": "[Hiring] Onboarding Engineer - MEXICO — CDW",
-    "url": "https://remoteOK.com/remote-jobs/remote-onboarding-engineer-mexico-cdw-1139277",
-    "publishedAt": "2026-12-19T10:20:08+00:00",
-    "discoveredAt": "2026-12-20T12:43:55.546Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation",
-      "Docs/QA/Testing"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 16,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 74
-    },
-    "blueprintSummary": "1. Audit current CDW cloud onboarding workflows and documentation bottlenecks.\n2. Implement Python scripts and automated QA tests to streamline AWS deployments.\n3. Validate deployment accuracy and hand over documented standard operating procedures.\nMilestones: 50% upfront, 50% upon successful delivery.\nQuality Checklist: Automated test pass rate >99%, documentation compliance review, zero deployment downtime.",
-    "proposalOrPrompt": "Hello CDW Team,\n\nI read your onboarding engineer requirements for Mexico. You need reliable AWS deployments, robust troubleshooting, and continuous improvement without the fluff.\n\nI bring hands-on Python automation, rigorous QA/testing, and clear documentation skills. My live portfolio showcases my automated delivery capabilities: https://docforge-auto-revenue.vercel.app\n\nLet’s start with a quick, zero-risk audit of your current onboarding pipeline to prove value immediately. No buzzwords—just clean engineering.\n\nBest regards,\nMinh Nguyen",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-b61f4be40b2e",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (VetsEZ)",
-    "title": "[Hiring] HealthShare Engineer (Remote Opportunity) — VetsEZ",
-    "url": "https://remoteOK.com/remote-jobs/remote-healthshare-engineer-remote-opportunity-vetsez-1139034",
-    "publishedAt": "2026-12-16T05:40:06+00:00",
-    "discoveredAt": "2026-12-17T06:52:07.416Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation"
+      "Excel/CSV/Data"
     ],
     "ctq": {
       "rewardClarity": 6,
@@ -1796,38 +1828,8 @@
       "paymentFit": 10,
       "total": 74
     },
-    "blueprintSummary": "1. Audit existing CI/CD pipelines and HealthShare infrastructure bottlenecks. 2. Implement automated patching, certificate tracking, and Tier 3 recovery scripts. 3. Validate deployment stability under federal DevSecOps compliance. Milestones: 50% upfront, 50% upon successful pipeline execution. Verification: Zero-downtime integration test run.",
-    "proposalOrPrompt": "Hello VetsEZ Team, I read your RemoteOK listing for the HealthShare Engineer role supporting federal healthcare modernization. With heavy expertise in Python, automation, and CI/CD pipelines, I can stabilize your production environments and streamline release cycles with zero fluff. I am US-based and ready to tackle your Tier 3 support, certificate administration, and infrastructure reliability needs. You can review my live automation engineering work here: https://docforge-auto-revenue.vercel.app. Let's start with a focused infrastructure audit to map out your exact integration bottlenecks. Best regards, Minh Nguyen",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-369881dbca09",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Thomson Reuters)",
-    "title": "[Hiring] Product Specialist — Thomson Reuters",
-    "url": "https://remoteOK.com/remote-jobs/remote-product-specialist-thomson-reuters-1139351",
-    "publishedAt": "2026-12-21T02:40:08+00:00",
-    "discoveredAt": "2026-12-22T06:57:03.430Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "AI/LLM/Agent",
-      "Docs/QA/Testing"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 14,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 72
-    },
-    "blueprintSummary": "1. Audit current CoCounsel and Westlaw prompt engineering workflows and customer drop-off points. 2. Build scalable enablement guides, QA test cases, and high-impact training decks. 3. Deploy live workshops and analyze usage telemetry. \n\nMilestones: 50% upfront, 50% upon final delivery of QA resources.\n\nQuality Checklist: Zero-error technical documentation, verified prompt accuracy, standardized deployment templates.",
-    "proposalOrPrompt": "Hi Thomson Reuters team,\n\nYour CoCounsel and Westlaw enablement relies heavily on bridging complex AI prompt engineering with practical legal workflows. As a Six Sigma technical specialist focused on documentation, QA, and AI tooling, I help legal-tech teams turn adoption bottlenecks into measurable user success.\n\nI can start immediately by auditing your current training collateral and drafting a high-accuracy prompt QA framework.\n\nExplore my live technical documentation and automation portfolio here: https://docforge-auto-revenue.vercel.app\n\nLet’s cut the fluff and optimize your customer onboarding pipeline this week.\n\nBest,\nMinh Nguyen",
+    "blueprintSummary": "1. Ingest raw CSV/survey datasets and structure via advanced Excel/Python models. 2. Synthesize key performance drivers into a clear, client-ready diagnostic report. 3. Finalize presentation-ready deliverables aligned with BASES standards. Milestones: 50% upfront, 50% upon final delivery. Quality verification checklist includes data integrity audit, outlier cross-check, formatting validation, and insight clarity review.",
+    "proposalOrPrompt": "Hi NielsenIQ BASES Team, I build clean, high-precision data reports and diagnostic client presentations without the corporate fluff. I handle complex CSV/Excel research data and turn it into clear, actionable insights that drive repeat business. Check out my live data automation portfolio here: https://docforge-auto-revenue.vercel.app. I can run a quick sample audit on a small dataset first so you can verify my work before we kick off. Let's make this launch study seamless. Best, Minh Nguyen",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
