@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261225-26",
+    "createdAt": "2026-12-25T13:50:39.133Z",
+    "toolFocus": "csv-cleaner",
+    "theme": "Cứu nguy file CSV khách hàng lỗi font tiếng Việt, sai tên miền email (gmial.com) và mất số 0 đầu SĐT trong 10 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Chia sẻ nhanh với các anh em hay chạy sales/marketing hoặc quản trị data: Ai hay xử lý file CSV từ hệ thống cũ chắc chắn từng khóc thét vì 3 lỗi kinh điển này:\n\n1. Lỗi font tiếng Việt (UTF-8 vs ANSI): Mở lên toàn thành ký tự lạ ghẹ, sửa thủ công bằng tay thì mất cả buổi.\n2. Lỗi tên miền email phổ biến: Khách gõ nhầm 'gmial.com', 'yaho.com', làm chiến dịch email bounce rate tăng vọt.\n3. Mất số 0 đầu SĐT: Excel tự động cắt mất số 0 ở đầu (ví dụ: thành 901234567 thay vì 0901234567), gọi điện toàn báo không tồn tại.\n\nThay vì viết hàm Excel phức tạp hay code Python, mọi người có thể dùng thử tool miễn phí này để làm sạch toàn bộ chỉ trong 10 giây. Nó chạy trực tiếp trên trình duyệt, không lưu data lên server nên cực kỳ bảo mật:\n\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_csv-cleaner#tools",
+    "linkedinThreadsEn": "Processing messy customer CSV files usually wastes hours: Vietnamese character encoding breaks, emails get typed as 'gmial.com', and Excel strips leading zeros from phone numbers.\n\nStop fixing them manually with complex Excel formulas. Here is a quick browser-based utility that standardizes formatting, auto-corrects typos in domains, and restores phone number prefixes instantly without uploading your data anywhere.\n\nTry it free here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Nhìn cái file CSV này xem: Lỗi font tiếng Việt tè lum, email 'gmial.com', và số điện thoại mất toi số 0 ở đầu! Sửa tay chắc chết.\n[3-23s Demo] Đừng khổ dâm nữa, kéo thả ngay file vào đây. Bấm một phát: Font tiếng Việt chuẩn UTF-8 quay lại, tên miền email tự động fix sạch sẽ, và các số 0 đầu số điện thoại được khôi phục nguyên vẹn ngay lập tức. Mọi thứ xử lý trong chưa đầy 10 giây, chạy ngay trên trình duyệt nên cực kỳ an toàn bảo mật.\n[23-30s CTA] Anh em làm sales, marketing hay vận hành lưu lại ngay link tool miễn phí này ở phần bio hoặc comment bên dưới để cứu dữ liệu nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_tiktok_csv-cleaner#tools",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
+  },
+  {
     "packId": "SEED-20261225-25",
     "createdAt": "2026-12-25T01:56:55.048Z",
     "toolFocus": "cv-ats",
