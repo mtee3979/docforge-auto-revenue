@@ -92,6 +92,36 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-1bd063f2af74",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Juniper Square)",
+    "title": "[Hiring] Order Operations Analyst — Juniper Square",
+    "url": "https://remoteOK.com/remote-jobs/remote-order-operations-analyst-juniper-square-1139501",
+    "publishedAt": "2026-12-24T04:20:21+00:00",
+    "discoveredAt": "2026-12-25T06:58:58.420Z",
+    "estimatedRewardUsd": 300,
+    "rewardLabel": "$300 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 96
+    },
+    "blueprintSummary": "1. Audit order operations bottlenecks and data flows.\n2. Build lightweight Python & LLM automation scripts for transaction pipelines.\n3. Validate execution accuracy and hand off.\n\nMilestones: 50% upfront, 50% upon delivery.\nChecklist: Code review, error-handling stress test, execution logging.",
+    "proposalOrPrompt": "Hi Juniper Square team,\n\nPrivate markets scale requires ruthless operations discipline. With $300B+ under administration and JunieAI scaling up, your order operations need bulletproof pipelines.\n\nI build Python and LLM-driven operational workflows that cut manual handling times to zero. No fluff—just clean, reliable automation.\n\nTake a look at a live system I built here: https://docforge-auto-revenue.vercel.app\n\nLet’s start with a quick audit of your current order bottleneck, completely risk-free.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-3f2cad4a57ca",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -923,6 +953,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-e56aae20a46c",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (AllTrails)",
+    "title": "[Hiring] Outdoor Data Operations Contractor — AllTrails",
+    "url": "https://remoteOK.com/remote-jobs/remote-outdoor-data-operations-contractor-alltrails-1139499",
+    "publishedAt": "2026-12-24T03:40:21+00:00",
+    "discoveredAt": "2026-12-25T06:59:00.114Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "Excel/CSV/Data"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 80
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, Excel/CSV/Data. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Outdoor Data Operations Contractor — AllTrails\" and can help deliver this cleanly using Python/Automation, Excel/CSV/Data. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-b2750d499cef",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -1102,6 +1162,36 @@
     "proposalOrPrompt": "Optional (only if user approves >=20 USDC Solana mainnet budget): Design risk-bounded capital agent mandate for Steve Capital (steve.oobeprotocol.ai), log verified Arena XP & execution metrics, and prepare Superteam Earn submission for https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards.",
     "status": "QUALIFIED",
     "aiEngine": "sixsigma-live-verified"
+  },
+  {
+    "id": "opp-c1fecbaa6970",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (CrowdStrike)",
+    "title": "[Hiring] Security Advisor II, Falcon Complete (Remote) — CrowdStrike",
+    "url": "https://remoteOK.com/remote-jobs/remote-security-advisor-ii-falcon-complete-remote-crowdstrike-1139504",
+    "publishedAt": "2026-12-24T05:20:21+00:00",
+    "discoveredAt": "2026-12-25T06:59:02.058Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 78
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Security Advisor II, Falcon Complete (Remote) — CrowdStrike\" and can help deliver this cleanly using AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
   },
   {
     "id": "opp-940fa6a03327",
@@ -1741,95 +1831,6 @@
     },
     "blueprintSummary": "1. Audit existing account planning framework and bottlenecks. 2. Build automated Python/LLM workflow to map C-level targets and whitespace opportunities. 3. Deploy orchestration dashboard and validate accuracy against historical data. Milestone 1: Discovery & Pipeline Automation ($75). Milestone 2: Executive Dashboard Deployment & Handover ($75). Verification: Zero-error data sync and tested agent response times under 2 seconds.",
     "proposalOrPrompt": "Hi Red Hat hiring team, managing strategic accounts at scale requires orchestrating complex data without drowning in manual account planning cycles. I build Python and LLM-powered automation pipelines that streamline whitespace identification and cross-functional team alignment. I will audit your current account planning framework and deliver a functional prototype using your parameters before any commitment. Check my live automation work here: https://docforge-auto-revenue.vercel.app. Let's optimize your strategic revenue engine cleanly and efficiently.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-407e4ce703d1",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (CDW)",
-    "title": "[Hiring] Lead Sales Operations Specialist — CDW",
-    "url": "https://remoteOK.com/remote-jobs/remote-lead-sales-operations-specialist-cdw-1139058",
-    "publishedAt": "2026-12-16T13:40:08+00:00",
-    "discoveredAt": "2026-12-17T18:39:21.314Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "API/Backend/Webhook",
-      "Docs/QA/Testing"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 14,
-      "scopeClarity": 15,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 76
-    },
-    "blueprintSummary": "1. Audit existing Salesforce opportunity pipelines and multi-manufacturer quoting workflows. 2. Configure robust API/webhook integrations to automate data sync between vendors and internal systems. 3. Execute end-to-end QA testing on order execution paths. Milestone split: 50% upfront, 50% upon deployment. Verification checklist: webhook uptime log, automated quote accuracy report, Salesforce data hygiene audit.",
-    "proposalOrPrompt": "Hi CDW Team, I read your RemoteOK listing for the Lead Sales Operations Specialist. You need someone to handle complex, multi-manufacturer account work, streamline Salesforce opportunity management, and enforce strict order execution without friction. As a Six Sigma technical freelancer, I eliminate process bottlenecks using rigorous data validation and backend integrations. I built DocForge (https://docforge-auto-revenue.vercel.app) to automate complex document workflows and revenue operations cleanly. I can run an immediate audit on your quoting bottlenecks this week. Let’s connect to lock down your order progression pipeline.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-5fb03df86984",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (NVIDIA)",
-    "title": "[Hiring] Senior Reliability Engineer, DGX Cloud — NVIDIA",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-reliability-engineer-dgx-cloud-nvidia-1138991",
-    "publishedAt": "2026-12-15T08:40:21+00:00",
-    "discoveredAt": "2026-12-16T12:49:20.226Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation",
-      "AI/LLM/Agent"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 18,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 76
-    },
-    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation, AI/LLM/Agent. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
-    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Senior Reliability Engineer, DGX Cloud — NVIDIA\" and can help deliver this cleanly using Python/Automation, AI/LLM/Agent. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "deterministic-sixsigma"
-  },
-  {
-    "id": "opp-44e2ca69dd74",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (NielsenIQ)",
-    "title": "[Hiring] Senior Research Analyst — NielsenIQ",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-research-analyst-nielseniq-1139477",
-    "publishedAt": "2026-12-23T19:00:47+00:00",
-    "discoveredAt": "2026-12-25T00:53:02.096Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Excel/CSV/Data"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 10,
-      "scopeClarity": 15,
-      "payerCredibility": 13,
-      "paymentFit": 10,
-      "total": 74
-    },
-    "blueprintSummary": "1. Ingest raw CSV/survey datasets and structure via advanced Excel/Python models. 2. Synthesize key performance drivers into a clear, client-ready diagnostic report. 3. Finalize presentation-ready deliverables aligned with BASES standards. Milestones: 50% upfront, 50% upon final delivery. Quality verification checklist includes data integrity audit, outlier cross-check, formatting validation, and insight clarity review.",
-    "proposalOrPrompt": "Hi NielsenIQ BASES Team, I build clean, high-precision data reports and diagnostic client presentations without the corporate fluff. I handle complex CSV/Excel research data and turn it into clear, actionable insights that drive repeat business. Check out my live data automation portfolio here: https://docforge-auto-revenue.vercel.app. I can run a quick sample audit on a small dataset first so you can verify my work before we kick off. Let's make this launch study seamless. Best, Minh Nguyen",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
