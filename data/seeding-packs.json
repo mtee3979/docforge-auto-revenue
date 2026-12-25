@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261225-25",
+    "createdAt": "2026-12-25T01:56:55.048Z",
+    "toolFocus": "cv-ats",
+    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Nhiều bạn gửi CV rất đẹp, layout sáng tạo nhưng vẫn trượt từ vòng gửi xe của HR. Lý do đơn giản: Hệ thống lọc hồ sơ tự động (ATS) không đọc được các thiết kế phức tạp, bảng biểu lồng nhau hay font chữ lạ.\n\nĐể vượt qua ATS, bạn cần lưu ý 3 điểm cốt lõi:\n1. Dùng định dạng 1 cột đơn giản, tránh chèn bảng (table) hay text box.\n2. Tiêu đề mục chuẩn hóa (vd: Work Experience, Education) để máy quét nhận diện đúng.\n3. Đưa từ khóa (keywords) từ mô tả công việc (JD) vào CV một cách tự nhiên.\n\nTrước khi nộp đơn, bạn có thể tự kiểm tra xem CV của mình có 'qua mặt' được máy quét không bằng cách quét thử tại đây: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools",
+    "linkedinThreadsEn": "Spent hours designing a stunning CV, but got rejected instantly? You might be losing to the ATS (Applicant Tracking System).\n\nRobots don't care about aesthetics—they care about parsability. Avoid complex multi-column layouts, custom text boxes, and graphic elements that hide your text from parsers.\n\nTest how readable your CV actually is to recruitment software before you apply: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Tại sao CV thiết kế cực đẹp mà cứ nộp là trượt từ vòng gửi xe? Đây là lý do.\n[3-23s Demo] (Quay màn hình thao tác) Hệ thống ATS của công ty quét CV bằng máy chứ không đọc bằng mắt. Các bảng biểu phức tạp, cột ngang hay font lạ sẽ khiến máy quét đọc lỗi toàn bộ thông tin của bạn. Thay vào đó, hãy dùng bố cục 1 cột tối giản và tối ưu từ khóa theo JD. Bạn có thể truy cập DocForge AI, dùng thử công cụ quét điểm ATS miễn phí để xem CV của mình đang bị lỗi ở phần nào và sửa ngay.\n[23-30s CTA] Link công cụ hoàn toàn miễn phí mình để ở bio nhé, chúc các bạn sớm nhận offer mơ ước!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
+  },
+  {
     "packId": "SEED-20261224-24",
     "createdAt": "2026-12-24T13:56:40.985Z",
     "toolFocus": "invoice-qr",
