@@ -547,6 +547,37 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-f1c46688f43e",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (CrowdStrike)",
+    "title": "[Hiring] Platform Professional Services Architect (Remote, MEX) — CrowdStrike",
+    "url": "https://remoteOK.com/remote-jobs/remote-platform-professional-services-architect-remote-mex-crowdstrike-1139527",
+    "publishedAt": "2026-12-25T02:40:23+00:00",
+    "discoveredAt": "2026-12-26T06:48:56.946Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 84
+    },
+    "blueprintSummary": "1. Audit your current platform professional services automation and documentation workflows.\n2. Build Python-driven AI agent scripts to optimize service delivery QA and artifact testing.\n3. Deploy, validate, and hand over clean operational runbooks.\nMilestones: 50% upfront, 50% upon successful deployment. Quality verified via automated test suites and compliance checks.",
+    "proposalOrPrompt": "Hello CrowdStrike Team,\n\nAt 3 trillion events daily, manual Professional Services bottlenecks drag down enterprise security deployment. I specialize in Python automation, LLM agent workflows, and rigorous QA testing to build scalable, AI-driven documentation engines.\n\nI will audit your current services architecture and deliver a working automation pipeline. See my live production implementation here: https://docforge-auto-revenue.vercel.app\n\nLet’s skip the fluff and review your integration bottlenecks this week. Ready to start immediately.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-c2a2e76e6536",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -1164,6 +1195,36 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-f650b02729ce",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (CrowdStrike)",
+    "title": "[Hiring] Subcontractor Manager - Incident Response Services (Remote) — CrowdStrike",
+    "url": "https://remoteOK.com/remote-jobs/remote-subcontractor-manager-incident-response-services-remote-crowdstrike-1139525",
+    "publishedAt": "2026-12-25T02:00:23+00:00",
+    "discoveredAt": "2026-12-26T06:48:58.201Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit current incident response subcontractor workflows and documentation gaps.\n2. Implement AI-assisted tracking agents and automated QA validation.\n3. Deploy centralized compliance reporting dashboards.\n\nMilestones: 50% upfront, 50% upon delivery. QA Check: Zero-defect validation on all automated workflows.",
+    "proposalOrPrompt": "Hi CrowdStrike team,\n\nManaging 3 trillion daily events requires absolute precision in incident response subcontractor coordination. I build AI/LLM-driven workflow agents and automated QA systems that eliminate operational bottlenecks.\n\nI can audit your current documentation and subcontractor tracking pipeline within 24 hours to identify friction points before scaling.\n\nReview my live production quality system here: https://docforge-auto-revenue.vercel.app\n\nLet’s cut the noise and optimize your IR management.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-c1fecbaa6970",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
@@ -1771,66 +1832,6 @@
     },
     "blueprintSummary": "1. Audit current Airtable deal routing and bottleneck points. 2. Build Python/AI automated approval triggers and validation logic. 3. Deploy, test error handling, and hand over. Milestone 1 ($75): Audit & Prototype logic. Milestone 2 ($75): Final deployment & docs. Verification: Zero-error test runs on sample complex quotes.",
     "proposalOrPrompt": "Hi Airtable Team, As a Six Sigma technical freelancer, I automate complex deal desk operations using Python and intelligent workflows, balancing sales velocity with rigorous deal governance. I saw your need to scale your sales motion without losing control. I can audit your current bottleneck in 24 hours. Check out my live revenue automation proof here: https://docforge-auto-revenue.vercel.app. Let's optimize your deal approvals cleanly and fast, with zero fluff. Regards, Minh",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-03a89690a8b2",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (HighLevel)",
-    "title": "[Hiring] People Operations Lead — HighLevel",
-    "url": "https://remoteOK.com/remote-jobs/remote-people-operations-lead-highlevel-1139271",
-    "publishedAt": "2026-12-19T08:20:07+00:00",
-    "discoveredAt": "2026-12-20T12:43:54.613Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "API/Backend/Webhook",
-      "AI/LLM/Agent"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 16,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 10,
-      "total": 76
-    },
-    "blueprintSummary": "1. Map current People Ops workflows, identifying webhook/API automation bottlenecks. 2. Build and deploy backend-integrated AI agents to handle routine operational tasks. 3. Validate system throughput and hand off fully documented code. Milestone structure: 50% upfront, 50% upon deployment. Quality checklist: API rate limits verified, webhook failure-handling tested, latency benchmarks met, error logs clean.",
-    "proposalOrPrompt": "Hi HighLevel Team,\n\nRunning 4 billion API hits daily means your internal People Ops can't afford clunky, manual processes slowing you down. As a Six Sigma technical freelancer, I don't do fluff—I eliminate waste using robust APIs, webhooks, and custom AI agents.\n\nI can audit your current operational workflows and prototype a high-throughput backend automation for $150.\n\nCheck out my live production work here: https://docforge-auto-revenue.vercel.app\n\nLet’s optimize your internal operations with the same rigor you apply to your platform.\n\nBest,\nMinh",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-3d7fc4a6d4f2",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Red Hat)",
-    "title": "[Hiring] Strategic Accounts Manager 3 — Red Hat",
-    "url": "https://remoteOK.com/remote-jobs/remote-strategic-accounts-manager-3-red-hat-1139102",
-    "publishedAt": "2026-12-17T12:00:09+00:00",
-    "discoveredAt": "2026-12-18T12:45:53.165Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation",
-      "AI/LLM/Agent"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 18,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 76
-    },
-    "blueprintSummary": "1. Audit existing account planning framework and bottlenecks. 2. Build automated Python/LLM workflow to map C-level targets and whitespace opportunities. 3. Deploy orchestration dashboard and validate accuracy against historical data. Milestone 1: Discovery & Pipeline Automation ($75). Milestone 2: Executive Dashboard Deployment & Handover ($75). Verification: Zero-error data sync and tested agent response times under 2 seconds.",
-    "proposalOrPrompt": "Hi Red Hat hiring team, managing strategic accounts at scale requires orchestrating complex data without drowning in manual account planning cycles. I build Python and LLM-powered automation pipelines that streamline whitespace identification and cross-functional team alignment. I will audit your current account planning framework and deliver a functional prototype using your parameters before any commitment. Check my live automation work here: https://docforge-auto-revenue.vercel.app. Let's optimize your strategic revenue engine cleanly and efficiently.",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
