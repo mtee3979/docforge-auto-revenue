@@ -1,5 +1,65 @@
 [
   {
+    "id": "b7bf039fc427",
+    "source": "Dev.to Career",
+    "title": "ATS Resume Keywords for Engineering Roles: 12 Core Screening Terms + 8 Bonus Signals",
+    "url": "https://dev.to/aieras2026/ats-resume-keywords-for-engineering-roles-12-core-screening-terms-8-bonus-signals-27aj",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"ATS Resume Keywords for Engineering Roles: 12 Core Screening Terms + 8 Bonus Sig\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T01:53:13.173Z"
+  },
+  {
+    "id": "25b1fcb972d7",
+    "source": "StackOverflow Excel/CSV",
+    "title": "Numbers format on Excel",
+    "url": "https://stackoverflow.com/questions/79685139/numbers-format-on-excel",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T01:53:13.051Z"
+  },
+  {
+    "id": "e2e37218b0f0",
+    "source": "StackOverflow Excel/CSV",
+    "title": "Issue with Number Formatting When Converting CSV to Excel Using Pandas",
+    "url": "https://stackoverflow.com/questions/79714666/issue-with-number-formatting-when-converting-csv-to-excel-using-pandas",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T01:53:13.050Z"
+  },
+  {
+    "id": "87de0506e27f",
+    "source": "StackOverflow Excel/CSV",
+    "title": "C# ExcelDataReader reading foreign characters incorrectly from CSV",
+    "url": "https://stackoverflow.com/questions/79753198/c-sharp-exceldatareader-reading-foreign-characters-incorrectly-from-csv",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T01:53:13.050Z"
+  },
+  {
+    "id": "1cec542d419b",
+    "source": "StackOverflow Excel/CSV",
+    "title": "How to make Microsoft Excel load Unicode characters correctly when open double clicking CSV file",
+    "url": "https://stackoverflow.com/questions/79754481/how-to-make-microsoft-excel-load-unicode-characters-correctly-when-open-double-c",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T01:53:13.050Z"
+  },
+  {
+    "id": "68b345ab60e0",
+    "source": "StackOverflow Excel/CSV",
+    "title": "Return urls to Excel range",
+    "url": "https://stackoverflow.com/questions/79870498/return-urls-to-excel-range",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T01:53:13.050Z"
+  },
+  {
     "id": "6b0dae6bde0a",
     "source": "Dev.to Career",
     "title": "A CV that sounds generated gets skipped in 7.4 seconds",
@@ -538,65 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-20T13:49:59.356Z"
-  },
-  {
-    "id": "e6f33f3138f5",
-    "source": "HN Ask",
-    "title": "New programming language that beats Python and C",
-    "url": "https://news.ycombinator.com/item?id=50972402",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"New programming language that beats Python and C\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T13:49:58.911Z"
-  },
-  {
-    "id": "1286a8b96def",
-    "source": "HN Ask",
-    "title": "Ask HN: Whats the best image model, based on your experience, not leaderboards?",
-    "url": "https://news.ycombinator.com/item?id=50976597",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Ask HN: Whats the best image model, based on your experience, not leaderboards?\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T13:49:58.911Z"
-  },
-  {
-    "id": "0b591ba412ef",
-    "source": "Dev.to Career",
-    "title": "A 30-minute coding interview practice session that tests your explanation, not just your answer",
-    "url": "https://dev.to/undiai/a-30-minute-coding-interview-practice-session-that-tests-your-explanation-not-just-your-answer-3ad3",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"A 30-minute coding interview practice session that tests your explanation, not j\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T01:44:16.156Z"
-  },
-  {
-    "id": "7d67de0f99d9",
-    "source": "Dev.to Career",
-    "title": "A resume builder that starts from the job post",
-    "url": "https://dev.to/annafu_video/a-resume-builder-that-starts-from-the-job-post-22ad",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"A resume builder that starts from the job post\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T01:44:16.156Z"
-  },
-  {
-    "id": "bc31b4a170be",
-    "source": "Dev.to Career",
-    "title": "Which hiring system do YC startups use? We checked 1,459 of them (Dec 2026)",
-    "url": "https://dev.to/cleansheet/which-hiring-system-do-yc-startups-use-we-checked-1459-of-them-dec-2026-2pif",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Which hiring system do YC startups use? We checked 1,459 of them (Dec 2026)\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T01:44:16.156Z"
-  },
-  {
-    "id": "0d53b9365c6b",
-    "source": "StackOverflow Excel/CSV",
-    "title": "How can I prevent Excel from doubling quotes when exporting to CSV using xlCSV in VBA",
-    "url": "https://stackoverflow.com/questions/79684696/how-can-i-prevent-excel-from-doubling-quotes-when-exporting-to-csv-using-xlcsv-i",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T01:44:16.086Z"
   }
 ]
