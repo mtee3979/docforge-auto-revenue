@@ -1,5 +1,65 @@
 [
   {
+    "id": "23d8d68e9a6a",
+    "source": "Dev.to Career",
+    "title": "2027 Global Remote B2B Sales Hiring: US, UK, LATAM & Europe OTE Benchmarks and Open Data API",
+    "url": "https://dev.to/salesjobsnow/2027-global-remote-b2b-sales-hiring-us-uk-latam-europe-ote-benchmarks-and-open-data-api-4ga",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"2027 Global Remote B2B Sales Hiring: US, UK, LATAM & Europe OTE Benchmarks and O\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T13:41:31.863Z"
+  },
+  {
+    "id": "a4c82c1f8f42",
+    "source": "Dev.to Career",
+    "title": "FDE interviews test more than coding. They test how you solve real-world engineering problems.",
+    "url": "https://dev.to/code_begun/fde-interviews-test-more-than-coding-they-test-how-you-solve-real-world-engineering-problems-1bh9",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"FDE interviews test more than coding. They test how you solve real-world enginee\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T13:41:31.863Z"
+  },
+  {
+    "id": "977b84fab33f",
+    "source": "Dev.to Career",
+    "title": "How to Calculate Your Real 2027 Freelance Hourly Rate (With the Updated 2027 IRS Brackets & $192,300 Social Security Cap)",
+    "url": "https://dev.to/hyphie97/how-to-calculate-your-real-2027-freelance-hourly-rate-with-the-updated-2027-irs-brackets--4308",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T13:41:31.863Z"
+  },
+  {
+    "id": "2d773a34ac5b",
+    "source": "Dev.to Career",
+    "title": "2027 Quarterly Estimated Tax Due Dates for US Freelancers (and Why Q4 Is Jan 18, 2028)",
+    "url": "https://dev.to/hyphie97/2027-quarterly-estimated-tax-due-dates-for-us-freelancers-and-why-q4-is-jan-18-2028-42k9",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T13:41:31.863Z"
+  },
+  {
+    "id": "3e854ad8666b",
+    "source": "Dev.to Career",
+    "title": "Two short PDFs I put on Lulu: 60 AI-service prompts and a 2027 interview & salary kit",
+    "url": "https://dev.to/backpronote/two-short-pdfs-i-put-on-lulu-60-ai-service-prompts-and-a-2027-interview-salary-kit-552h",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Two short PDFs I put on Lulu: 60 AI-service prompts and a 2027 interview & salar\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T13:41:31.863Z"
+  },
+  {
+    "id": "0d53b9365c6b",
+    "source": "StackOverflow Excel/CSV",
+    "title": "How can I prevent Excel from doubling quotes when exporting to CSV using xlCSV in VBA",
+    "url": "https://stackoverflow.com/questions/79684696/how-can-i-prevent-excel-from-doubling-quotes-when-exporting-to-csv-using-xlcsv-i",
+    "matched_tool": "csv-cleaner",
+    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-26T13:41:31.804Z"
+  },
+  {
     "id": "b7bf039fc427",
     "source": "Dev.to Career",
     "title": "ATS Resume Keywords for Engineering Roles: 12 Core Screening Terms + 8 Bonus Signals",
@@ -538,65 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-21T02:13:11.698Z"
-  },
-  {
-    "id": "dc459f86ed75",
-    "source": "StackOverflow Excel/CSV",
-    "title": "PowerShell Script - List Certain ADGroups as Column Headings & their Users in corresponding Rows",
-    "url": "https://stackoverflow.com/questions/79567566/powershell-script-list-certain-adgroups-as-column-headings-their-users-in-co",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-21T02:13:11.698Z"
-  },
-  {
-    "id": "f72871e6765f",
-    "source": "Dev.to Career",
-    "title": "SQL JOINs Explained Simply: A Fresher-Friendly Guide for Placement Interviews",
-    "url": "https://dev.to/rishabh_sharma_42/sql-joins-explained-simply-a-fresher-friendly-guide-for-placement-interviews-39j0",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"SQL JOINs Explained Simply: A Fresher-Friendly Guide for Placement Interviews\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T13:49:59.401Z"
-  },
-  {
-    "id": "e33f6a40e8b5",
-    "source": "StackOverflow Excel/CSV",
-    "title": "Using Excel VBA (Name statement) to change file extension from .txt to .csv, getting Run-time error &#x27;75&#x27;: Path/File access error",
-    "url": "https://stackoverflow.com/questions/79620494/using-excel-vba-name-statement-to-change-file-extension-from-txt-to-csv-get",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T13:49:59.356Z"
-  },
-  {
-    "id": "a2db40ddf6ea",
-    "source": "StackOverflow Excel/CSV",
-    "title": "REST API Endpoint for Downloading Superset Charts in CSV/Excel Format",
-    "url": "https://stackoverflow.com/questions/79635322/rest-api-endpoint-for-downloading-superset-charts-in-csv-excel-format",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T13:49:59.356Z"
-  },
-  {
-    "id": "5d898c26f3e6",
-    "source": "StackOverflow Excel/CSV",
-    "title": "Problem with umlauts when writing with Python and opening with Excel?",
-    "url": "https://stackoverflow.com/questions/79648388/problem-with-umlauts-when-writing-with-python-and-opening-with-excel",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T13:49:59.356Z"
-  },
-  {
-    "id": "f90c6a343de5",
-    "source": "StackOverflow Excel/CSV",
-    "title": "Can I prevent my csv file from creating quotation marks?",
-    "url": "https://stackoverflow.com/questions/79680351/can-i-prevent-my-csv-file-from-creating-quotation-marks",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-20T13:49:59.356Z"
   }
 ]
