@@ -1717,6 +1717,36 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-305898d1bdd8",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (SkyCell AG)",
+    "title": "[Hiring] Full Stack Software Engineer — SkyCell AG",
+    "url": "https://remoteOK.com/remote-jobs/remote-full-stack-software-engineer-skycell-ag-1139530",
+    "publishedAt": "2026-12-26T00:00:04+00:00",
+    "discoveredAt": "2026-12-27T00:49:30.969Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "TypeScript/JS",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 16,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 76
+    },
+    "blueprintSummary": "1. Architecture & requirements audit for the cold-chain platform.\n2. TypeScript/Java feature implementation with rigorous test coverage.\n3. Production deployment & compliance validation.\n\nMilestones: 50% upfront, 50% on UAT sign-off.\n\nQuality Checklist: Automated unit/integration tests, zero regression errors, stringent doc verification.",
+    "proposalOrPrompt": "Hello SkyCell AG team,\n\nI build reliable, production-grade systems where quality and compliance matter. For your pharma cold-chain and ULD tracking software, I deliver clean TypeScript/Java features backed by rigorous testing.\n\nTo prove capability before any commitment, I will audit a small component or documentation flow of yours for free.\n\nLive production proof of my documentation and automation work: https://docforge-auto-revenue.vercel.app\n\nLet’s ensure your life-saving medicine tracking remains bulletproof.\n\nBest regards,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-f90ec3a6f544",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
@@ -1805,35 +1835,5 @@
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
-  },
-  {
-    "id": "opp-a464ea1418d6",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Airtable)",
-    "title": "[Hiring] Deal Desk Senior Manager — Airtable",
-    "url": "https://remoteOK.com/remote-jobs/remote-deal-desk-senior-manager-airtable-1139296",
-    "publishedAt": "2026-12-20T00:40:07+00:00",
-    "discoveredAt": "2026-12-21T01:16:10.004Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation",
-      "AI/LLM/Agent"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 18,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 76
-    },
-    "blueprintSummary": "1. Audit current Airtable deal routing and bottleneck points. 2. Build Python/AI automated approval triggers and validation logic. 3. Deploy, test error handling, and hand over. Milestone 1 ($75): Audit & Prototype logic. Milestone 2 ($75): Final deployment & docs. Verification: Zero-error test runs on sample complex quotes.",
-    "proposalOrPrompt": "Hi Airtable Team, As a Six Sigma technical freelancer, I automate complex deal desk operations using Python and intelligent workflows, balancing sales velocity with rigorous deal governance. I saw your need to scale your sales motion without losing control. I can audit your current bottleneck in 24 hours. Check out my live revenue automation proof here: https://docforge-auto-revenue.vercel.app. Let's optimize your deal approvals cleanly and fast, with zero fluff. Regards, Minh",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
   }
 ]
