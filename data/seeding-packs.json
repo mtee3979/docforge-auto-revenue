@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261227-30",
+    "createdAt": "2026-12-27T13:43:23.590Z",
+    "toolFocus": "csv-cleaner",
+    "theme": "Cứu nguy file CSV khách hàng lỗi font tiếng Việt, sai tên miền email (gmial.com) và mất số 0 đầu SĐT trong 10 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Hôm nay mình vừa cứu được quả database 5.000 khách hàng chuẩn bị gửi email marketing thì phát hiện lỗi font tiếng Việt tung tóe, tên miền gmail toàn gõ thành gmial.com, với bay sạch số 0 đầu của cả nghìn số điện thoại. Chia sẻ nhanh 3 cách anh em xử lý thủ công hoặc tự động:\n\n1. Lỗi font: Mở file bằng Google Sheets, đổi encoding sang UTF-8 thay vì để mặc định.\n2. Sai đuôi email: Dùng hàm Find & Replace (Ctrl+H) sửa nhanh 'gmial.com' thành 'gmail.com'.\n3. Mất số 0 SĐT: Format cột SĐT về dạng Text trước khi paste dữ liệu để Excel/Sheets không tự cắt số 0.\n\nNhưng thú thật, ngồi fix tay đống này cũng mất toi buổi sáng. Hqua mình vừa dựng nhanh 1 tool web mini miễn phí trên DocForge AI để tự động detect và vá mấy lỗi này trong 10 giây, anh em nào hay làm dữ liệu sales/marketing thử xem nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_csv-cleaner#tools",
+    "linkedinThreadsEn": "Ever imported a client CSV and watched Excel delete leading zeros from phone numbers, mangle Vietnamese diacritics, and turn 'gmail.com' into 'gmial.com'? It's a silent conversion killer.\n\nInstead of wasting 20 minutes writing regex or manual find-and-replace scripts, I built a quick zero-auth browser utility that sanitizes messy CSV exports instantly.\n\nDrop your CSV, auto-fix formatting bugs, and download a clean file in 10 seconds. Try it here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Cứu tôi! Tại sao file CSV khách hàng cứ mất số 0 ở đầu SĐT và lỗi font tiếng Việt tè le thế này?\n[3-23s Demo] Thay vì ngồi sửa tay từng dòng muốn lòi mắt, anh em chỉ cần kéo thả file vào công cụ này. Nó tự động quét sạch lỗi font, sửa nhanh đuôi 'gmial.com' thành 'gmail.com' và khôi phục lại toàn bộ số 0 đầu SĐT chỉ trong đúng 10 giây. File sạch tinh tươm, sẵn sàng upload lên hệ thống gửi mail hay CRM luôn.\n[23-30s CTA] Tool hoàn toàn miễn phí, mình để link ngay dưới bio hoặc góc màn hình cho anh em làm data đỡ cực nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
+  },
+  {
     "packId": "SEED-20261227-29",
     "createdAt": "2026-12-27T01:52:36.954Z",
     "toolFocus": "cv-ats",
