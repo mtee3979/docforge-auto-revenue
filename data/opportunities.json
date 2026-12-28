@@ -457,35 +457,6 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
-    "id": "opp-f0d992b52947",
-    "track": "FREELANCE_GIG",
-    "tier": "GOLD",
-    "source": "RemoteOK (ONE)",
-    "title": "[Hiring] Marketing QA Specialist — ONE",
-    "url": "https://remoteOK.com/remote-jobs/remote-marketing-qa-specialist-one-1138946",
-    "publishedAt": "2026-12-14T17:40:23+00:00",
-    "discoveredAt": "2026-12-15T19:18:46.284Z",
-    "estimatedRewardUsd": 13000,
-    "rewardLabel": "$13,000 USD",
-    "matchedSkills": [
-      "Python/Automation"
-    ],
-    "ctq": {
-      "rewardClarity": 20,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 10,
-      "scopeClarity": 15,
-      "payerCredibility": 13,
-      "paymentFit": 10,
-      "total": 88
-    },
-    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for Python/Automation. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
-    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Marketing QA Specialist — ONE\" and can help deliver this cleanly using Python/Automation. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
-    "recommendedQuoteUsd": 13000,
-    "status": "QUALIFIED",
-    "aiEngine": "deterministic-sixsigma"
-  },
-  {
     "id": "opp-59a310105ff1",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -1830,6 +1801,35 @@
     },
     "blueprintSummary": "1. Audit current CRM retention workflows and data flows. 2. Build automated Python scripts to segment user behavior and trigger personalized campaigns. 3. Deploy and validate campaign delivery pipelines. 50/50 milestone structure. Quality Checklist: Data integrity verified, execution speed tested, zero-downtime integration confirmed.",
     "proposalOrPrompt": "Hi Hard Rock Digital Team,\n\nScaling sportsbook CRM operations requires bulletproof data pipelines and zero-latency campaign triggers. As a Six Sigma technical freelancer, I specialize in building custom Python automation engines that eliminate manual CRM bottlenecks and optimize user retention at scale.\n\nI can audit your current segmentation data flow and deploy a lightweight automation prototype within 48 hours. No fluff, just clean execution.\n\nReview my live technical portfolio and automation samples here: https://docforge-auto-revenue.vercel.app\n\nLet’s optimize your player lifecycle management.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-7d83cbc4def0",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Ping Identity)",
+    "title": "[Hiring] Senior Marketing Orchestration Manager — Ping Identity",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-marketing-orchestration-manager-ping-identity-1139533",
+    "publishedAt": "2026-12-26T00:40:20+00:00",
+    "discoveredAt": "2026-12-28T18:45:03.207Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Excel/CSV/Data"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 18,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 66
+    },
+    "blueprintSummary": "1. Audit existing marketing orchestration CSV/Excel data flows for bottlenecks. 2. Build clean, automated tracking frameworks. 3. Hand off tested pipelines.\n\nMilestones: 50% upfront, 50% upon successful data validation.\n\nChecklist: Data integrity checks, error-rate minimization, zero-downtime execution.",
+    "proposalOrPrompt": "Hi Ping Identity Team,\n\nYour Senior Marketing Orchestration role requires robust data handling and clean operational pipelines. As a Six Sigma technical freelancer, I specialize in eliminating data friction using advanced Excel, CSV, and automation workflows.\n\nI can audit your current orchestration data structures and provide a sample optimization report upfront—no fluff.\n\nCheck out my live portfolio here: https://docforge-auto-revenue.vercel.app\n\nLet’s ensure your marketing data flows securely and seamlessly. Ready to start when you are.\n\nBest,\nMinh",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
