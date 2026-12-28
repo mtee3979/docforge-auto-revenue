@@ -1686,37 +1686,6 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
-    "id": "opp-6010c9e547ab",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Ensono)",
-    "title": "[Hiring] AI Software Engineer — Ensono",
-    "url": "https://remoteOK.com/remote-jobs/remote-ai-software-engineer-ensono-1138911",
-    "publishedAt": "2026-12-14T00:20:08+00:00",
-    "discoveredAt": "2026-12-15T01:30:45.523Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "TypeScript/JS",
-      "Python/Automation",
-      "AI/LLM/Agent"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 20,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 78
-    },
-    "blueprintSummary": "1. Audit Ensono's current Delivery Efficiency bottlenecks. 2. Build production-grade TypeScript/Python LLM automation scripts. 3. Deploy and validate throughput gains. Milestone 1 (50%): Architecture & prototype approval. Milestone 2 (50%): Final deployment & handoff. Verification: Automated test suite pass rate, zero-downtime execution logs, and benchmarked processing speed.",
-    "proposalOrPrompt": "Hi Ensono Team, I see your Delivery Efficiency and Improvements team needs a pragmatic AI Software Engineer to cut friction using TypeScript, Python, and LLM automation—without the corporate fluff. I build high-ROI document and workflow engines. For proof of execution, test my live production app at https://docforge-auto-revenue.vercel.app. I am ready to run a rapid 48-hour diagnostic audit on your current workflow bottlenecks before writing a single line of production code. Let's optimize throughput immediately. Best, Minh Nguyen.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
     "id": "opp-305898d1bdd8",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
@@ -1835,5 +1804,34 @@
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-fd7b61f25c9a",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Hard Rock Digital)",
+    "title": "[Hiring] Director - Sportsbook CRM — Hard Rock Digital",
+    "url": "https://remoteOK.com/remote-jobs/remote-director-sportsbook-crm-hard-rock-digital-1139512",
+    "publishedAt": "2026-12-24T13:20:21+00:00",
+    "discoveredAt": "2026-12-28T00:54:34.441Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 18,
+      "aiSolvability": 10,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 70
+    },
+    "blueprintSummary": "1. Audit current CRM retention workflows and data flows. 2. Build automated Python scripts to segment user behavior and trigger personalized campaigns. 3. Deploy and validate campaign delivery pipelines. 50/50 milestone structure. Quality Checklist: Data integrity verified, execution speed tested, zero-downtime integration confirmed.",
+    "proposalOrPrompt": "Hi Hard Rock Digital Team,\n\nScaling sportsbook CRM operations requires bulletproof data pipelines and zero-latency campaign triggers. As a Six Sigma technical freelancer, I specialize in building custom Python automation engines that eliminate manual CRM bottlenecks and optimize user retention at scale.\n\nI can audit your current segmentation data flow and deploy a lightweight automation prototype within 48 hours. No fluff, just clean execution.\n\nReview my live technical portfolio and automation samples here: https://docforge-auto-revenue.vercel.app\n\nLet’s optimize your player lifecycle management.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   }
 ]
