@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261228-31",
+    "createdAt": "2026-12-28T02:01:52.790Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn hàng đống tài liệu thực sự mệt mỏi. Thay vì đọc chay dễ buồn ngủ, mình hay áp dụng 3 bước tự học này để nhớ lâu hơn: 1. Tóm tắt nhanh các ý chính bằng mindmap hoặc gạch đầu dòng ngắn gọn. 2. Biến các khái niệm khó thành câu hỏi trắc nghiệm để tự kiểm tra phản xạ. 3. Đưa các từ khóa quan trọng vào thẻ flashcard dạng điền khuyết (Cloze) để ôn theo chu kỳ ngắt quãng.\n\nTrước đây mình mất cả tiếng để soạn thủ công đống này trên Anki, nhưng giờ mình dùng tính năng Quiz Maker của DocForge AI để tự động hóa khâu tạo đề và thẻ Anki trực tiếp từ ghi chú bài giảng chỉ trong 30 giây. Tiết kiệm khối thời gian để tập trung ôn phần cốt lõi. Mọi người thử xem nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools",
+    "linkedinThreadsEn": "Final exams approaching? Stop wasting hours manually making flashcards and practice quizzes from long lecture notes. \n\nHere is a simple 3-step study workflow: 1. Paste raw lecture notes. 2. Auto-generate active recall questions and Cloze-deletion flashcards instantly. 3. Export directly to Anki 2.1.54+ for spaced repetition.\n\nI built a quick free tool inside DocForge AI to automate this exact workflow in under 30 seconds so you can focus on actual learning rather than prep work: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Cứ mỗi mùa thi là lại ngập ngụa trong đống slide và ghi chú dài dằng dặc, làm sao để ôn nhanh mà nhớ lâu?\n[3-23s Demo] Đừng soạn flashcard thủ công nữa. Chỉ cần copy toàn bộ ghi chú bài giảng, dán vào phần Quiz Maker của DocForge AI. Hệ thống sẽ tự động phân tích và tạo ra bộ câu hỏi trắc nghiệm cùng thẻ Anki Cloze chuẩn xác chỉ trong chưa đầy 30 giây. Bạn chỉ việc tải về và bắt đầu ôn tập.\n[23-30s CTA] Tiết kiệm được cả đống thời gian soạn bài luôn. Link công cụ mình để ở phần mô tả nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
     "packId": "SEED-20261227-30",
     "createdAt": "2026-12-27T13:43:23.590Z",
     "toolFocus": "csv-cleaner",
@@ -317,16 +328,5 @@
     "linkedinThreadsEn": "Most people still lose 30–60 minutes every week fixing formatting manually (csv-cleaner).\n\nI built a zero-signup browser toolkit that handles ATS resume keyword gaps, OWASP-safe UTF-8 CSV cleanup (including gmial.com typo auto-fixes), Anki 2.1.54+ Cloze flashcards, and VietQR invoices — updated daily.\n\nTry it free right in your browser: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
     "tiktok30sScriptVi": "[0-3s Hook] Đừng ngồi sửa tay 30 phút nữa — thử cách tự động này trong 10 giây!\n[3-23s Demo] Quay màn hình dán dữ liệu thật vào tab csv-cleaner trên DocForge AI -> chỉ rõ số lỗi được tự động sửa ngay lập tức -> bấm tải file sạch.\n[23-30s CTA] Dùng thử miễn phí trực tiếp trên trình duyệt tại docforge-auto-revenue.vercel.app (cập nhật tính năng mới mỗi ngày!).",
     "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
-  },
-  {
-    "packId": "SEED-20261213-01",
-    "createdAt": "2026-12-13T12:38:45.417Z",
-    "toolFocus": "cv-ats",
-    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
-    "engine": "gemini:gemini-3.5-flash-lite",
-    "fbGroupVi": "Nhiều bạn thắc mắc tại sao portfolio thiết kế cực kỳ bắt mắt, layout sáng tạo nhưng vẫn rớt vòng gửi xe công ty công nghệ. Lý do đơn giản: hệ thống ATS (Applicant Tracking System) không đọc được các định dạng phức tạp như text box, bảng biểu nhiều cột hay đồ họa chìm.\n\n3 mẹo tối ưu CV để qua cửa ATS:\n1. Dùng định dạng 1 cột đơn giản, tránh xa đồ họa rườm rà.\n2. Chèn keyword chính xác từ JD vào phần kinh nghiệm.\n3. Lưu file dạng PDF chuẩn text-selectable (không phải scan ảnh).\n\nĐể biết CV của mình đang bị lỗi format nào mà ATS dễ bỏ sót, mình hay tự test nhanh bằng bộ công cụ check ATS của DocForge AI hoàn toàn miễn phí tại đây: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools",
-    "linkedinThreadsEn": "Spent hours designing a gorgeous two-column resume only to get auto-rejected in seconds? Your layout might be killing your chances with ATS (Applicant Tracking System) parsers. Keep it single-column, ditch text boxes, and match the job description keywords. Test how readable your CV actually is before hitting apply using our free checker at https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
-    "tiktok30sScriptVi": "[0-3s Hook] Tại sao CV màu mè, thiết kế Canva cực đẹp của bạn lại bị AI của công ty từ chối ngay lập tức? Xem ngay clip này.\n[3-23s Demo] Đây là giao diện CV 2 cột nhiều hình ảnh khi máy quét ATS đọc: toàn bộ chữ bị đảo lộn vị trí, mất sạch kinh nghiệm. Thay vì đoán mò, bạn chỉ cần truy cập DocForge AI, kéo thả CV vào mục quét ATS để hệ thống tự động chỉ ra lỗi format và chấm điểm tỉ lệ vượt qua vòng lọc hồ sơ ngay lập tức.\n[23-30s CTA] Link công cụ hoàn toàn miễn phí mình để ngay ở phần bio/mô tả bên dưới nhé!",
-    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
   }
 ]
