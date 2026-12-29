@@ -1046,6 +1046,67 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-aca61edf7c9e",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Zscaler)",
+    "title": "[Hiring] Principal Specialist Sales Engineer, Zero Trust Branch - South/East Majors — Zscaler",
+    "url": "https://remoteOK.com/remote-jobs/remote-principal-specialist-sales-engineer-zero-trust-branch-south-east-majors-zscaler-1139548",
+    "publishedAt": "2026-12-28T15:30:56+00:00",
+    "discoveredAt": "2026-12-29T18:46:08.389Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 78
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for AI/LLM/Agent, Docs/QA/Testing. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Principal Specialist Sales Engineer, Zero Trust Branch - South/East Majors — Zscaler\" and can help deliver this cleanly using AI/LLM/Agent, Docs/QA/Testing. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-2feecb59599c",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Mirantis)",
+    "title": "[Hiring] Senior HPC Networking Engineer — Mirantis",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-hpc-networking-engineer-mirantis-1139549",
+    "publishedAt": "2026-12-28T15:40:17+00:00",
+    "discoveredAt": "2026-12-29T18:46:07.960Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit existing HPC network topology and automation scripts.\n2. Develop Python-driven validation tests for InfiniBand/Kubernetes interconnects.\n3. Deliver fully documented test suites and QA runbooks.\nMilestone 1 (50%): Architecture audit & test framework draft. Milestone 2 (50%): Final validation & documentation delivery.\nVerification: Automated test execution report, latency benchmark validation, and zero-defect QA sign-off.",
+    "proposalOrPrompt": "Hi Mirantis team,\n\nI noticed you need robust networking validation for high-performance AI and Kubernetes infrastructure. As a Six Sigma technical freelancer, I bring rigorous QA and automation engineering to complex environments without the fluff.\n\nI can start with a rapid, targeted audit of your networking automation scripts to benchmark current bottlenecks. You can review my automated documentation and testing execution work here: https://docforge-auto-revenue.vercel.app\n\nLet's connect to review a concrete testing sample for your HPC pipelines.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-f650b02729ce",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
