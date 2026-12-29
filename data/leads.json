@@ -1,5 +1,35 @@
 [
   {
+    "id": "7b121b017e7e",
+    "source": "Dev.to Career",
+    "title": "How to Solve LRU Cache in a Technical Interview Without Memorizing It (10-Part Breakdown)",
+    "url": "https://dev.to/interviewclozo/how-to-solve-lru-cache-in-a-technical-interview-without-memorizing-it-10-part-breakdown-1hk2",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"How to Solve LRU Cache in a Technical Interview Without Memorizing It (10-Part B\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-29T13:56:30.517Z"
+  },
+  {
+    "id": "a0f72e8dff77",
+    "source": "Dev.to Career",
+    "title": "“ATS-friendly resume”: what applicant tracking systems really do",
+    "url": "https://dev.to/utkarsh212/ats-friendly-resume-what-applicant-tracking-systems-really-do-22a2",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"“ATS-friendly resume”: what applicant tracking systems really do\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-29T13:56:30.517Z"
+  },
+  {
+    "id": "11780c5659db",
+    "source": "Dev.to Career",
+    "title": "US devops hiring this week is spread across 25 companies",
+    "url": "https://dev.to/sarah_m/us-devops-hiring-this-week-is-spread-across-25-companies-118h",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"US devops hiring this week is spread across 25 companies\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-29T13:56:30.517Z"
+  },
+  {
     "id": "7e8377907fae",
     "source": "Dev.to Career",
     "title": "An ATS Linter in 40 Lines of Python: 12 Checks on Your Resume .docx Before You Apply",
@@ -568,35 +598,5 @@
     "draft_reply": "Quick tip on \"Your US software resume is probably too long\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-24T13:56:41.799Z"
-  },
-  {
-    "id": "343ee9cef4d5",
-    "source": "Dev.to Career",
-    "title": "Resume format for freshers in India: the 2027 guide",
-    "url": "https://dev.to/utkarsh212/resume-format-for-freshers-in-india-the-2027-guide-26eo",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Resume format for freshers in India: the 2027 guide\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-24T13:56:41.799Z"
-  },
-  {
-    "id": "f24396003ecf",
-    "source": "Dev.to Career",
-    "title": "A one-hour year-end invoice review for freelancers: 5 numbers to pull before January",
-    "url": "https://dev.to/yeogreenji/a-one-hour-year-end-invoice-review-for-freelancers-5-numbers-to-pull-before-january-40ce",
-    "matched_tool": "invoice-qr",
-    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-24T01:57:43.626Z"
-  },
-  {
-    "id": "fe0425f3b779",
-    "source": "Dev.to Career",
-    "title": "Who is hiring data engineers in Germany? I checked the job feeds of 1,452 companies",
-    "url": "https://dev.to/jobpulse_data/who-is-hiring-data-engineers-in-germany-i-checked-the-job-feeds-of-1452-companies-1797",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Who is hiring data engineers in Germany? I checked the job feeds of 1,452 compan\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-24T01:57:43.626Z"
   }
 ]

@@ -1,6 +1,17 @@
 [
   {
     "packId": "SEED-20261229-31",
+    "createdAt": "2026-12-29T13:56:29.516Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn hàng đống slide và giáo trình dày cộp đúng là \"cực hình\". Để tớ chia sẻ 3 bước tự ôn thi thông minh hơn, tiết kiệm 70% thời gian chép tay thẻ ghi nhớ nhé:\n\n1. Thay vì đọc thụ động, hãy tách các ý chính trong slide/note thành dạng câu hỏi. \n2. Biến các thuật ngữ khó nhớ thành dạng điền vào chỗ trống (Cloze deletion) để kích thích trí nhớ hoạt động.\n3. Tự làm vài đề trắc nghiệm nhỏ sau mỗi chương để test độ hiểu.\n\nThời gian trước tớ toàn mất cả buổi tối để soạn Anki card với đề thi thử. Giờ thì lười hơn nên tớ hay copy thẳng nội dung bài giảng dán vào công cụ quiz-maker của DocForge AI. Nó tự động bóc tách kiến thức thành câu hỏi trắc nghiệm và thẻ Anki (bản 2.1.54+) chỉ trong 30 giây cực kỳ mượt.\n\nAnh em sinh viên nào đang ngập lụt tài liệu thử xem sao nha: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools",
+    "linkedinThreadsEn": "Drowning in heavy lecture notes before finals? Here is a simple 3-step workflow to study smarter, not harder:\n\n1. Stop passive reading; actively convert core concepts into Q&A.\n2. Use Cloze deletion for definitions to boost active recall.\n3. Test yourself with mini-quizzes right after each chapter.\n\nInstead of spending hours manually formatting Anki decks or quiz sheets, I drop my study notes into DocForge AI's quiz-maker. It automatically generates ready-to-import Anki cards (v2.1.54+) and multiple-choice tests in 30 seconds.\n\nTry it out here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Ôn thi cuối kỳ mà lười làm thẻ Anki với đề trắc nghiệm thì xem ngay cách này, chỉ tốn 30 giây!\n[3-23s Demo] Đầu tiên, mở file ghi chú bài giảng hoặc slide ra, copy phần kiến thức cần ôn. Sau đó dán thẳng vào mục quiz-maker trên DocForge AI. Bấm chạy một phát là hệ thống tự động sinh ra hàng loạt câu hỏi trắc nghiệm và bộ thẻ Anki Cloze chuẩn bản 2.1.54+ để tải về import thẳng vào app luôn. Khỏi phải ngồi gõ từng câu cực khổ.\n[23-30s CTA] Link công cụ miễn phí tớ để ở bio/comment nhé, chúc các nàng các chàng qua môn điểm cao!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
+    "packId": "SEED-20261229-31",
     "createdAt": "2026-12-29T03:04:31.921Z",
     "toolFocus": "quiz-maker",
     "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
@@ -317,16 +328,5 @@
     "linkedinThreadsEn": "Did you know up to 75% of resumes are rejected by ATS bots before a human ever reads them? Beautiful Canva designs often break ATS parsers.\n\nQuick fix checklist:\n- Stick to single-column layouts.\n- Avoid graphics, icons, and text boxes.\n- Mirror exact keywords from the job description.\n\nWant to see if your CV passes the automated scan? We built a free, privacy-first ATS checker tool that scores your resume instantly without storing your data:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
     "tiktok30sScriptVi": "[0-3s Hook] Mọi người hay hỏi sao CV thiết kế đẹp long lanh mà gửi đi 10 công ty biệt vô âm tín. Lý do là đây!\n[3-23s Demo] (Quay màn hình thao tác) Máy quét ATS của nhân sự chỉ đọc được dạng text thuần túy. Nếu bạn dùng bảng biểu phức tạp, icon hay text box, hệ thống sẽ quét ra một đống chữ lỗi hoặc bỏ sót thông tin. Đây là công cụ DocForge AI mà mình hay dùng để test miễn phí: chỉ cần tải CV lên, hệ thống sẽ chấm điểm ATS, chỉ ra chính xác từ khóa nào còn thiếu và phần nào cấu trúc đang bị lỗi để sửa lại ngay lập tức.\n[23-30s CTA] Link công cụ miễn phí mình để ngay dưới phần bình luận và bio nhé, chúc các bạn sớm pass vòng hồ sơ!",
     "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
-  },
-  {
-    "packId": "SEED-20261214-04",
-    "createdAt": "2026-12-14T14:53:48.647Z",
-    "toolFocus": "invoice-qr",
-    "theme": "Freelancer gửi báo giá PDF gắn sẵn mã VietQR động giúp khách quét thanh toán nhanh gấp 3 lần",
-    "engine": "gemini:gemini-3.5-flash-lite",
-    "fbGroupVi": "Anh em làm freelancer hay nhận project ngoài chắc hay gặp cảnh gửi báo giá/invoice xong khách hẹn qua tuần mới thanh toán vì ngại gõ số tài khoản hoặc sợ chuyển nhầm. Để đẩy nhanh tiến độ nhận tiền, mình hay áp dụng 3 mẹo nhỏ này:\n\n1. Chuẩn hóa file PDF báo giá/hóa đơn với bố cục rõ ràng: Điều khoản thanh toán luôn để ở ngay trang đầu hoặc dưới tổng tiền to rõ.\n2. Cài sẵn hạn chót thanh toán (due date) cụ thể thay vì nói chung chung.\n3. Đính kèm mã QR động (chứa sẵn số tiền và nội dung chuyển khoản) ngay trên góc phải trang PDF để khách chỉ cần mở app ngân hàng quét là xong trong 3 giây.\n\nNếu anh em ngại mất công ngồi design QR thủ công cho từng hóa đơn, mình có làm một tool nhỏ tên là invoice-qr bên trong DocForge AI để tự động hóa việc này. Cứ điền số tiền, nội dung là ra file PDF gắn QR xịn xò ngay:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_invoice-qr#tools\n\nChúc anh em tháng này project nào cũng về tiền nhanh gọn!",
-    "linkedinThreadsEn": "Chasing late invoices from freelance clients kills cash flow. Here are 3 habits that helped me get paid 3x faster:\n1. Send clean, un-editable PDF invoices with upfront terms.\n2. Avoid vague deadlines—use exact dates (e.g., 'Due by Oct 24').\n3. Embed a dynamic VietQR code directly onto the PDF so clients can scan and pay instantly without mistyping account numbers.\n\nIf you want to automate generating these quick QR invoices without manual hassle, check out the free invoice-qr tool on DocForge AI:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_invoice-qr#tools",
-    "tiktok30sScriptVi": "[0-3s Hook] Khách hàng cứ khất lần chuyện thanh toán hóa đơn freelance vì ngại gõ số tài khoản chuyển khoản? Xem ngay cách này để tiền về nhanh gấp 3 lần.\n[3-23s Demo] Thay vì gửi một file PDF văn bản khô khan, bạn hãy dùng tool invoice-qr miễn phí trên DocForge AI. Chỉ cần nhập tên khách, số tiền và nội dung, tool sẽ tự động sinh ra một file PDF tích hợp sẵn mã QR động. Khách chỉ cần mở app ngân hàng lên quét là số tiền và nội dung tự động điền sẵn, không sợ bấm nhầm số tài khoản hay sai cú pháp.\n[23-30s CTA] Anh em làm freelancer thử ngay tool này tại https://docforge-auto-revenue.vercel.app/?utm_source=seeding_tiktok_invoice-qr#tools để dòng tiền mượt mà hơn nhé!",
-    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_invoice-qr#tools"
   }
 ]
