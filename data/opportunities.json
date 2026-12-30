@@ -152,6 +152,37 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
+    "id": "opp-3a2d7a73d6ef",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Neuroscale AI)",
+    "title": "[Hiring] Founding Software Engineer — Neuroscale AI",
+    "url": "https://remoteOK.com/remote-jobs/remote-founding-software-engineer-neuroscale-ai-1139578",
+    "publishedAt": "2026-12-29T16:01:06+00:00",
+    "discoveredAt": "2026-12-30T18:45:05.110Z",
+    "estimatedRewardUsd": 15000,
+    "rewardLabel": "$15,000 USD",
+    "matchedSkills": [
+      "TypeScript/JS",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 94
+    },
+    "blueprintSummary": "Milestone 1 (50% deposit): deliver scoped prototype + test cases for TypeScript/JS, API/Backend/Webhook, AI/LLM/Agent. Milestone 2 (50% on sign-off): full production handoff, documentation & regression verification.",
+    "proposalOrPrompt": "Hi — I read your post \"[Hiring] Founding Software Engineer — Neuroscale AI\" and can help deliver this cleanly using TypeScript/JS, API/Backend/Webhook, AI/LLM/Agent. You can check my live production web & automation work at https://docforge-auto-revenue.vercel.app. Happy to outline a concrete 3-step technical plan or quick sample first before we lock milestones (50/50 via PayPal/invoice).",
+    "recommendedQuoteUsd": 15000,
+    "status": "QUALIFIED",
+    "aiEngine": "deterministic-sixsigma"
+  },
+  {
     "id": "opp-e2fe58968b91",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -1017,36 +1048,6 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
-    "id": "opp-77e2b8b8c72b",
-    "track": "FREELANCE_GIG",
-    "tier": "GOLD",
-    "source": "RemoteOK (Red Hat)",
-    "title": "[Hiring] Principal Technical Support Engineer — Red Hat",
-    "url": "https://remoteOK.com/remote-jobs/remote-principal-technical-support-engineer-red-hat-1139062",
-    "publishedAt": "2026-12-16T14:40:08+00:00",
-    "discoveredAt": "2026-12-17T18:39:19.593Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation",
-      "AI/LLM/Agent"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 18,
-      "scopeClarity": 15,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 80
-    },
-    "blueprintSummary": "1. Audit infrastructure logs and current escalation bottlenecks. 2. Implement automated Python/AI diagnostic scripts for rapid L3 triage. 3. Establish robust monitoring and runbooks. Milestone structure: 50% upfront to initiate diagnostic review; 50% upon deployment of automated triage tools. Verification checklist includes code review, error reduction metrics, and live environment test coverage.",
-    "proposalOrPrompt": "Hi Red Hat team, I specialize in L3 infrastructure troubleshooting, Python automation, and AI-driven diagnostic workflows for complex cloud environments. I can help optimize your OpenShift, Kubernetes, and OpenStack reliability by automating repetitive high-severity triage steps. I'd love to start with a quick audit of your current escalation pipelines. You can review my live technical implementation portfolio here: https://docforge-auto-revenue.vercel.app. Let's discuss how I can strengthen your 24/7 support framework. Best, Minh Nguyen.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
     "id": "opp-oobe-capital-agent",
     "track": "BOUNTY",
     "tier": "SILVER",
@@ -1075,6 +1076,38 @@
     "proposalOrPrompt": "Optional (only if user approves >=20 USDC Solana mainnet budget): Design risk-bounded capital agent mandate for Steve Capital (steve.oobeprotocol.ai), log verified Arena XP & execution metrics, and prepare Superteam Earn submission for https://superteam.fun/earn/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards.",
     "status": "QUALIFIED",
     "aiEngine": "sixsigma-live-verified"
+  },
+  {
+    "id": "opp-de78b26e308d",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (CDW)",
+    "title": "[Hiring] Principal Enterprise Strategist - Services Engagement — CDW",
+    "url": "https://remoteOK.com/remote-jobs/remote-principal-enterprise-strategist-services-engagement-cdw-1139579",
+    "publishedAt": "2026-12-29T16:15:03+00:00",
+    "discoveredAt": "2026-12-30T18:45:07.985Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 78
+    },
+    "blueprintSummary": "1. Audit current pre-sales services frameworks and API/AI automation bottlenecks. 2. Build reusable Python/LLM IP templates and financial impact models. 3. Deploy validation checks and executive documentation. Milestone 1: Deliver initial audit & framework (50%). Milestone 2: Final IP templates & handover (50%). QA Checklist: Validated API webhooks, automated document generation tested, zero-defect execution.",
+    "proposalOrPrompt": "Hi CDW Team, I read your Principal Enterprise Strategist brief. You need someone to bridge high-level executive advisory with hard technical execution—specifically in AI/ML, automation, and reusable IP frameworks. As a Six Sigma technical freelancer, I don't use fluff. I build high-impact backend automation, API integrations, and robust documentation. I can audit your current services engagement pipeline and deliver a working Python/LLM prototype first so you can verify my execution capability directly. Check out my live production system here: https://docforge-auto-revenue.vercel.app. Let's connect to review your exact constraints and map out a concrete roadmap today.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-aca61edf7c9e",
@@ -1742,6 +1775,35 @@
     },
     "blueprintSummary": "1. Audit current CRM retention workflows and data flows. 2. Build automated Python scripts to segment user behavior and trigger personalized campaigns. 3. Deploy and validate campaign delivery pipelines. 50/50 milestone structure. Quality Checklist: Data integrity verified, execution speed tested, zero-downtime integration confirmed.",
     "proposalOrPrompt": "Hi Hard Rock Digital Team,\n\nScaling sportsbook CRM operations requires bulletproof data pipelines and zero-latency campaign triggers. As a Six Sigma technical freelancer, I specialize in building custom Python automation engines that eliminate manual CRM bottlenecks and optimize user retention at scale.\n\nI can audit your current segmentation data flow and deploy a lightweight automation prototype within 48 hours. No fluff, just clean execution.\n\nReview my live technical portfolio and automation samples here: https://docforge-auto-revenue.vercel.app\n\nLet’s optimize your player lifecycle management.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-e56d8996c832",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (NVIDIA)",
+    "title": "[Hiring] Senior Software Engineer - Distributed Systems Engineer, EDA Infrastructure — NVIDIA",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-distributed-systems-engineer-eda-infrastructure-nvidia-1139576",
+    "publishedAt": "2026-12-29T16:00:04+00:00",
+    "discoveredAt": "2026-12-30T18:45:09.713Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 68
+    },
+    "blueprintSummary": "1. Audit existing EDA infrastructure and identify automation bottlenecks. 2. Develop modular Python provisioning scripts for compute fleets. 3. Deploy and test cluster lifecycle management.\n\nMilestones: 50% upfront, 50% upon deployment.\n\nChecklist: Code review, automated test pass, error logging verification.",
+    "proposalOrPrompt": "Hi NVIDIA Team,\n\nScaling GPU and CPU compute fleets for EDA workloads requires ruthless automation to eliminate operational drag. I specialize in building reliable, large-scale Python automation and infrastructure platforms that handle complex distributed systems without the bloat.\n\nI can deliver a targeted audit of your provisioning pipelines and an initial automation script to prove capability before full deployment. \n\nReview my live engineering portfolio here: https://docforge-auto-revenue.vercel.app\n\nLet’s cut the fluff and optimize your infrastructure.\n\nBest,\nMinh Nguyen",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
