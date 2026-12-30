@@ -1507,6 +1507,36 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-d0ec3e6aec5b",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (NVIDIA)",
+    "title": "[Hiring] Cloud Services Software Engineer — NVIDIA",
+    "url": "https://remoteOK.com/remote-jobs/remote-cloud-services-software-engineer-nvidia-1139558",
+    "publishedAt": "2026-12-28T19:00:18+00:00",
+    "discoveredAt": "2026-12-30T00:51:08.522Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 76
+    },
+    "blueprintSummary": "1. Audit DGX Cloud backend architecture for latency bottlenecks. 2. Implement resilient Python/AI automation agents for workload optimization. 3. Deploy and stress-test failure-recovery protocols. Split: 50% upfront, 50% upon deployment. Checklist: 99.9% uptime validation, automated failover verification, clean PEP8 Python code, zero-downtime execution.",
+    "proposalOrPrompt": "Hi NVIDIA DGX Cloud Team,\n\nI build high-resiliency cloud infrastructure and Python-based automation for heavy ML workloads. I can help optimize your AI infrastructure services for maximum throughput and zero downtime.\n\nLet’s start with a focused, no-obligation audit of your current scaling bottlenecks. You can review my live production work here: https://docforge-auto-revenue.vercel.app\n\nIf the initial audit proves value, we can structure a clean milestone. Ready to review your architecture specs whenever you are.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-305898d1bdd8",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
