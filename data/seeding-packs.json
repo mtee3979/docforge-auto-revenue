@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20261230-31",
+    "createdAt": "2026-12-30T01:56:13.046Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn hàng đống slide giảng dạy hay giáo trình dày cộp đúng là \"cực hình\". Để học thông minh và nhớ lâu hơn, mình chia sẻ 3 mẹo nhỏ giúp tiết kiệm 80% thời gian soạn tài liệu ôn tập:\n\n1. Cô đọng ý chính: Thay vì đọc lại toàn bộ, hãy tóm tắt các định nghĩa cốt lõi thành các câu ngắn gọn, tập trung vào từ khóa.\n2. Ứng dụng active recall (chủ động gợi nhớ): Tự đặt câu hỏi và trả lời thay vì chỉ đọc thụ động.\n3. Kỹ thuật ngắt quãng (spaced repetition): Ôn lại kiến thức qua thẻ ghi nhớ (flashcard) theo chu kỳ.\n\nĐể làm việc này nhanh gọn, mình hay paste trực tiếp ghi chú bài giảng vào DocForge AI (mục quiz-maker) để hệ thống tự động sinh ra câu hỏi trắc nghiệm và thẻ Anki Cloze tương thích hoàn hảo bản 2.1.54+ chỉ trong 30 giây. Bạn nào cần thử công cụ miễn phí này có thể ghé qua đây nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools",
+    "linkedinThreadsEn": "Drowning in lecture notes before finals? Stop spending hours manually making flashcards and practice quizzes. Here is a faster workflow: 1. Consolidate your core notes, 2. Convert them into active recall prompts, 3. Import them directly into your spaced repetition system.\n\nTo automate the boring prep work, I drop raw lecture text into DocForge AI's quiz-maker. It instantly generates multiple-choice questions and Anki Cloze (2.1.54+) compatible cards in under 30 seconds. Try it out here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Ôn thi cuối kỳ mà ngồi soạn thủ công từng câu hỏi trắc nghiệm với thẻ Anki thì đến bao giờ mới xong? Xem cách mình tạo đề ôn tập trong 30 giây nhé!\n[3-23s Demo] Mở màn hình DocForge AI mục quiz-maker, paste đoạn ghi chú bài giảng dài ngoằn ngoèo vào đây. Bấm tạo một phát là hệ thống tự động xuất ra bộ câu hỏi trắc nghiệm chuẩn chỉnh và thẻ Anki Cloze 2.1.54+ sẵn sàng để import thẳng vào Anki luôn, không cần chỉnh sửa gì thêm.\n[23-30s CTA] Tiết kiệm cả đống thời gian soạn bài để tập trung học. Link công cụ mình để ở phần bio/mô tả bên dưới nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
     "packId": "SEED-20261229-31",
     "createdAt": "2026-12-29T13:56:29.516Z",
     "toolFocus": "quiz-maker",
@@ -317,16 +328,5 @@
     "linkedinThreadsEn": "We've all been there: exporting a CSV from a CRM only to find broken Vietnamese accents, lost leading zeros on phone numbers, and typos like '@gmial.com'. Manual cleanup takes hours. Here is a faster way to sanitize your data instantly:\n\n1. Set phone columns to 'Text' before opening CSVs to preserve leading zeros.\n2. Run regex find-and-replace for top 10 common domain typos.\n3. Or drop your messy file into this quick free utility I built to auto-clean everything in 10 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
     "tiktok30sScriptVi": "[0-3s Hook] Nhìn bảng data khách hàng thế này có phát khóc không anh em? Lỗi font tiếng Việt, mất số 0 đầu SĐT, lại còn dính email gmial.com nữa chứ!\n[3-23s Demo] Thay vì ngồi sửa từng dòng mất cả tiếng, mình vừa kéo thả file CSV vào cái tool này. Bấm một phát: font chữ về chuẩn Unicode, số 0 được khôi phục nguyên bản, và toàn bộ đuôi email sai chính tả được vá lại tự động chỉ trong vòng 10 giây. Quá mượt cho một nốt nhạc!\n[23-30s CTA] Anh em làm marketing hay sales nào hay bị lỗi data giống mình thì cứ thử ngay công cụ miễn phí tại DocForge AI nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_tiktok_csv-cleaner#tools",
     "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
-  },
-  {
-    "packId": "SEED-20261215-05",
-    "createdAt": "2026-12-15T02:42:37.411Z",
-    "toolFocus": "cv-ats",
-    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
-    "engine": "gemini:gemini-3.5-flash-lite",
-    "fbGroupVi": "Nhiều bạn thắc mắc sao profile kỹ năng đầy đủ, layout CV tự thiết kế rất đẹp mắt trên Canva mà vẫn tạch vòng lọc hồ sơ công ty lớn? Lỗi không phải do bạn thiếu năng lực, mà do hệ thống ATS (Applicant Tracking System) không đọc được định dạng của bạn.\n\n3 mẹo nhỏ giúp CV vượt qua máy quét ATS:\n1. Tránh dùng hộp văn bản (text box), bảng biểu phức tạp hay chèn icon đồ họa vì AI của ATS không thể quét trọn vẹn.\n2. Chọn phông chữ tiêu chuẩn như Arial, Calibri, Times New Roman thay vì font nghệ thuật.\n3. Dùng đúng các từ khóa (keywords) xuất hiện trong mô tả công việc (JD).\n\nNếu bạn muốn kiểm tra xem CV hiện tại của mình đang đạt bao nhiêu điểm ATS và lỗi ở đâu, bên mình có làm một công cụ check CV miễn phí không cần đăng nhập tài khoản. Mọi người cứ thử test xem sao nhé:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools",
-    "linkedinThreadsEn": "Did you know up to 75% of resumes are rejected by ATS bots before a human ever reads them? Beautiful Canva designs often break ATS parsers.\n\nQuick fix checklist:\n- Stick to single-column layouts.\n- Avoid graphics, icons, and text boxes.\n- Mirror exact keywords from the job description.\n\nWant to see if your CV passes the automated scan? We built a free, privacy-first ATS checker tool that scores your resume instantly without storing your data:\nhttps://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
-    "tiktok30sScriptVi": "[0-3s Hook] Mọi người hay hỏi sao CV thiết kế đẹp long lanh mà gửi đi 10 công ty biệt vô âm tín. Lý do là đây!\n[3-23s Demo] (Quay màn hình thao tác) Máy quét ATS của nhân sự chỉ đọc được dạng text thuần túy. Nếu bạn dùng bảng biểu phức tạp, icon hay text box, hệ thống sẽ quét ra một đống chữ lỗi hoặc bỏ sót thông tin. Đây là công cụ DocForge AI mà mình hay dùng để test miễn phí: chỉ cần tải CV lên, hệ thống sẽ chấm điểm ATS, chỉ ra chính xác từ khóa nào còn thiếu và phần nào cấu trúc đang bị lỗi để sửa lại ngay lập tức.\n[23-30s CTA] Link công cụ miễn phí mình để ngay dưới phần bình luận và bio nhé, chúc các bạn sớm pass vòng hồ sơ!",
-    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
   }
 ]

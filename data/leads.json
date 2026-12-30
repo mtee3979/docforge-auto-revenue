@@ -1,5 +1,65 @@
 [
   {
+    "id": "58dc32f966e9",
+    "source": "Dev.to Career",
+    "title": "Invoice 45 days late? Escalate in steps, keep the evidence",
+    "url": "https://dev.to/salaheddinee/invoice-45-days-late-escalate-in-steps-keep-the-evidence-22oh",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-30T01:56:14.851Z"
+  },
+  {
+    "id": "8a829b7ec631",
+    "source": "Dev.to Career",
+    "title": "Freelancer tax set-aside: one percent, moved the day you get paid",
+    "url": "https://dev.to/salaheddinee/freelancer-tax-set-aside-one-percent-moved-the-day-you-get-paid-34bf",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-30T01:56:14.851Z"
+  },
+  {
+    "id": "f1e32c009f48",
+    "source": "Dev.to Career",
+    "title": "UK freelancers: your January return is an admissions test for filing 5x a year",
+    "url": "https://dev.to/phuongto/uk-freelancers-your-january-return-is-an-admissions-test-for-filing-5x-a-year-4o8n",
+    "matched_tool": "invoice-qr",
+    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-30T01:56:14.851Z"
+  },
+  {
+    "id": "b045a3ef4b25",
+    "source": "Dev.to Career",
+    "title": "CompTIA Network+ (N10-009 V9) Study Roadmap: OSI Layers, Subnetting & Troubleshooting Guide",
+    "url": "https://dev.to/certatlas/comptia-network-n10-009-v9-study-roadmap-osi-layers-subnetting-troubleshooting-guide-1lbh",
+    "matched_tool": "quiz-maker",
+    "draft_reply": "Active recall works much faster if you convert \"Term: Definition\" lines straight into self-test questions and Anki decks. You can paste your summary notes into this free browser tool to generate practice quizzes & Anki CSV flashcards: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-30T01:56:14.851Z"
+  },
+  {
+    "id": "e78dd984decb",
+    "source": "Dev.to Career",
+    "title": "Embedded C Interview Question: Why Does My UART Ring Buffer Drop Bytes?",
+    "url": "https://dev.to/akashakiee24/embedded-c-interview-question-why-does-my-uart-ring-buffer-drop-bytes-2k2g",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"Embedded C Interview Question: Why Does My UART Ring Buffer Drop Bytes?\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-30T01:56:14.851Z"
+  },
+  {
+    "id": "9916f3b90b0c",
+    "source": "Dev.to Career",
+    "title": "What to Bring to an Interview: A Practical Packing Checklist",
+    "url": "https://dev.to/uhired_321d6302b9ef/what-to-bring-to-an-interview-a-practical-packing-checklist-36oh",
+    "matched_tool": "cv-ats",
+    "draft_reply": "Quick tip on \"What to Bring to an Interview: A Practical Packing Checklist\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
+    "status": "NEW",
+    "discovered_at": "2026-12-30T01:56:14.851Z"
+  },
+  {
     "id": "7b121b017e7e",
     "source": "Dev.to Career",
     "title": "How to Solve LRU Cache in a Technical Interview Without Memorizing It (10-Part Breakdown)",
@@ -538,65 +598,5 @@
     "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
     "status": "NEW",
     "discovered_at": "2026-12-25T13:50:47.958Z"
-  },
-  {
-    "id": "52e400c2ef13",
-    "source": "Dev.to Career",
-    "title": "Scrolling jobs over the holidays? 3 things to fix on Page 1 of a tech CV before 2 January",
-    "url": "https://dev.to/careerforgecvs/scrolling-jobs-over-the-holidays-3-things-to-fix-on-page-1-of-a-tech-cv-before-2-january-10g8",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Scrolling jobs over the holidays? 3 things to fix on Page 1 of a tech CV before \": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-25T01:57:04.574Z"
-  },
-  {
-    "id": "54da99a4f616",
-    "source": "Dev.to Career",
-    "title": "Technical Interview Prep in 2026: 9 Mac Apps for Writing Notes You'll Actually Review (Obsidian, Anki, Excalidraw, Bear)",
-    "url": "https://dev.to/jeff_feldman_7ab3898/technical-interview-prep-in-2026-9-mac-apps-for-writing-notes-youll-actually-review-obsidian-4d4i",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Technical Interview Prep in 2026: 9 Mac Apps for Writing Notes You'll Actually R\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-25T01:57:04.573Z"
-  },
-  {
-    "id": "c20f3e38bc7c",
-    "source": "Dev.to Career",
-    "title": "Why Your Resume Gets Filtered Out Before a Human Reads It: A 5-Dimension ATS Checklist",
-    "url": "https://dev.to/aieras2026/why-your-resume-gets-filtered-out-before-a-human-reads-it-a-5-dimension-ats-checklist-fp8",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Why Your Resume Gets Filtered Out Before a Human Reads It: A 5-Dimension ATS Che\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-25T01:57:04.573Z"
-  },
-  {
-    "id": "2bcc7d52f542",
-    "source": "Dev.to Career",
-    "title": "The 5 clauses that get freelance proposals paid on time",
-    "url": "https://dev.to/proposalforgehq/the-5-clauses-that-get-freelance-proposals-paid-on-time-2e9c",
-    "matched_tool": "invoice-qr",
-    "draft_reply": "Clear scope, milestone terms (50% deposit / 50% final), and a direct QR/payment link on the PDF invoice drastically speed up client payments. Here is a free browser invoice & VietQR PDF generator if you want a clean starting template: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-25T01:57:04.573Z"
-  },
-  {
-    "id": "ed985e5ac12e",
-    "source": "StackOverflow Excel/CSV",
-    "title": "Open csv file with VBA macro [duplicate]",
-    "url": "https://stackoverflow.com/questions/80019653/open-csv-file-with-vba-macro",
-    "matched_tool": "csv-cleaner",
-    "draft_reply": "For cleaning messy CSV/Excel lists, watch out for trailing whitespace, inconsistent phone/email casing, and missing UTF-8 BOM headers (which break accented characters in Excel). I made a free client-side CSV cleaner that deduplicates and exports Excel-safe UTF-8 CSVs right in the browser: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-25T01:57:04.470Z"
-  },
-  {
-    "id": "3bd77130bd86",
-    "source": "Dev.to Career",
-    "title": "Your US software resume is probably too long",
-    "url": "https://dev.to/sarah_m/your-us-software-resume-is-probably-too-long-mp1",
-    "matched_tool": "cv-ats",
-    "draft_reply": "Quick tip on \"Your US software resume is probably too long\": mirror exact hard-skill phrasing from the job description in your Skills and top 3 Experience bullets, and quantify at least 3 results with concrete numbers (% or time saved). If helpful, I built a free no-signup browser ATS keyword scorer you can run locally in 30 seconds: https://docforge-auto-revenue.vercel.app/?utm_source=community_lead#tools",
-    "status": "NEW",
-    "discovered_at": "2026-12-24T13:56:41.799Z"
   }
 ]
