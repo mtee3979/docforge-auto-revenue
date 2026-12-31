@@ -1,6 +1,17 @@
 [
   {
     "packId": "SEED-20261231-31",
+    "createdAt": "2026-12-31T13:56:23.817Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn lại đống slide dài lê thê của thầy cô luôn là cực hình. Thay vì ngồi đọc thụ động rồi tự soạn câu hỏi vừa tốn thời gian vừa sót ý, mình xin chia sẻ 3 mẹo nhỏ giúp tối ưu hóa thời gian ôn tập cực kỳ hiệu quả:\n\n1. Sắp xếp lại ý chính theo sơ đồ tư duy hoặc bullet-point ngắn gọn trước khi học sâu.\n2. Áp dụng phương pháp Active Recall (Chủ động gợi nhớ) thay vì chỉ đọc đi đọc lại.\n3. Chuyển đổi ngay đoạn ghi chú bài giảng thành dạng trắc nghiệm và thẻ nhớ Anki để luyện tập liên tục.\n\nNếu bạn muốn tiết kiệm thời gian khâu soạn đề, mình hay dùng nhanh công cụ tự động biến ghi chú thành bộ câu hỏi và thẻ Anki Cloze chỉ trong 30 giây để ôn bài sát sườn hơn. Anh em tham khảo thử tại đây nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools",
+    "linkedinThreadsEn": "Preparing for final exams shouldn't mean drowning in endless lecture notes. Instead of passive reading, try turning your raw study material into active testing materials instantly.\n\nQuick workflow tip: Paste your messy notes, auto-generate high-yield practice quiz questions, and export Anki Cloze cards in under 30 seconds to lock in long-term memory faster.\n\nTry the quiz maker and study faster here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] \"Cực hình ôn thi cuối kỳ? Dán đống slide dài dằng dặc vào đây, tự động ra đề trắc nghiệm và thẻ Anki trong 30 giây!\"\n\n[3-23s Demo] (Quay màn hình thao tác) Bước 1: Copy ghi chú bài giảng môn học. Bước 2: Dán vào công cụ quiz-maker trên DocForge AI. Bước 3: Nhấn nút tạo, hệ thống tự động sinh ra bộ câu hỏi ôn tập và flashcard định dạng Cloze cực chuẩn.\n\n[23-30s CTA] Ôn tập thông minh hơn chứ không vất vả hơn, link công cụ mình để ở phần bio hoặc truy cập trực tiếp https://docforge-auto-revenue.vercel.app/?utm_source=seeding_tiktok_quiz-maker#tools nhé!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
+    "packId": "SEED-20261231-31",
     "createdAt": "2026-12-31T01:55:25.421Z",
     "toolFocus": "quiz-maker",
     "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
@@ -317,16 +328,5 @@
     "linkedinThreadsEn": "Spent hours on a Canva masterpiece CV, only to get ghosted instantly? The culprit isn't your skills—it's the ATS (Applicant Tracking System) parser.\n\n3 reasons why pretty CVs fail:\n1. Multi-column layouts confuse the text parser.\n2. Skill graphs/icons (e.g., 4/5 stars) translate to blank spaces for AI.\n3. Missing exact-match keywords from the Job Description.\n\nTest your resume against real ATS filters before hitting apply using our free checker tool: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
     "tiktok30sScriptVi": "[0-3s Hook] Dừng thiết kế CV Canva kiểu này lại nếu không muốn bị máy tính loại ngay từ vòng gửi xe!\n[3-23s Demo] (Quay màn hình thao tác) Nhiều bạn cứ thích chèn bảng, cột dọc hay icon kỹ năng hình thanh đo thế này. Trông thì đẹp mắt nhưng hệ thống ATS của doanh nghiệp hoàn toàn không đọc được. Thay vào đó, hãy dùng định dạng text đơn giản, một cột dọc sạch sẽ. Các bạn có thể truy cập DocForge AI, vào mục công cụ CV ATS để tải CV lên, hệ thống sẽ tự động quét, chỉ ra lỗi định dạng và chấm điểm chính xác 100% miễn phí cho bạn.\n[23-30s CTA] Link công cụ mình để ở bio hoặc phần mô tả bên dưới nhé, nhớ check lại CV trước khi nộp đơn nha!",
     "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
-  },
-  {
-    "packId": "SEED-20261216-08",
-    "createdAt": "2026-12-16T13:53:27.672Z",
-    "toolFocus": "invoice-qr",
-    "theme": "Freelancer gửi báo giá PDF gắn sẵn mã VietQR động giúp khách quét thanh toán nhanh gấp 3 lần",
-    "engine": "template-fallback",
-    "fbGroupVi": "Mẹo nhỏ cho anh em hay dính lỗi \"Freelancer gửi báo giá PDF gắn sẵn mã VietQR động giúp khách quét thanh toán nhanh gấp 3 lần\":\n1) Chuẩn hóa định dạng ngay từ đầu (Unicode UTF-8 / bố cục rõ ràng) thay vì sửa tay từng dòng.\n2) Kiểm tra lại các lỗi hay bị bỏ sót (từ khóa thiếu, dòng trùng lặp, sai tên miền email gmial.com, mất số 0 đầu SĐT).\n3) Dùng thử bộ công cụ chạy thẳng trên trình duyệt (không cần cài phần mềm, không cần đăng ký) mình đang phát triển tại đây: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_invoice-qr#tools\nAnh em dùng thử thấy chỗ nào cần nâng cấp cứ bấm nút Góp ý dưới công cụ, hệ thống tự cập nhật cải tiến mỗi ngày nhé!",
-    "linkedinThreadsEn": "Most people still lose 30–60 minutes every week fixing formatting manually (invoice-qr).\n\nI built a zero-signup browser toolkit that handles ATS resume keyword gaps, OWASP-safe UTF-8 CSV cleanup (including gmial.com typo auto-fixes), Anki 2.1.54+ Cloze flashcards, and VietQR invoices — updated daily.\n\nTry it free right in your browser: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_invoice-qr#tools",
-    "tiktok30sScriptVi": "[0-3s Hook] Đừng ngồi sửa tay 30 phút nữa — thử cách tự động này trong 10 giây!\n[3-23s Demo] Quay màn hình dán dữ liệu thật vào tab invoice-qr trên DocForge AI -> chỉ rõ số lỗi được tự động sửa ngay lập tức -> bấm tải file sạch.\n[23-30s CTA] Dùng thử miễn phí trực tiếp trên trình duyệt tại docforge-auto-revenue.vercel.app (cập nhật tính năng mới mỗi ngày!).",
-    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_invoice-qr#tools"
   }
 ]
