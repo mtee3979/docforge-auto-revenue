@@ -152,36 +152,6 @@
     "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
-    "id": "opp-3f2cad4a57ca",
-    "track": "FREELANCE_GIG",
-    "tier": "GOLD",
-    "source": "RemoteOK (ClickHouse)",
-    "title": "[Hiring] Senior Deal Desk Manager — ClickHouse",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-deal-desk-manager-clickhouse-1139074",
-    "publishedAt": "2026-12-17T02:40:07+00:00",
-    "discoveredAt": "2026-12-18T06:51:52.352Z",
-    "estimatedRewardUsd": 15000,
-    "rewardLabel": "$15,000 USD",
-    "matchedSkills": [
-      "Python/Automation",
-      "API/Backend/Webhook"
-    ],
-    "ctq": {
-      "rewardClarity": 20,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 18,
-      "scopeClarity": 15,
-      "payerCredibility": 13,
-      "paymentFit": 10,
-      "total": 96
-    },
-    "blueprintSummary": "1. Audit current quote workflows, pricing guardrails, and CRM approval bottlenecks. 2. Build Python/Webhook automation scripts to auto-generate and validate complex usage-based proposals. 3. Deploy standardized playbooks and end-to-end Deal Desk tracking. Milestone structure: 50% upfront, 50% upon live deployment. Verification: 100% automated quote-to-approval error-free testing.",
-    "proposalOrPrompt": "Hi ClickHouse team, you need a Deal Desk Manager who can accelerate complex usage-based deals while automating the operational drag. I specialize in backend Python automation, webhook integrations, and RevOps workflow optimization. I built DocForge (https://docforge-auto-revenue.vercel.app) to instantly generate accurate, margin-protected commercial proposals and eliminate approval bottlenecks. I can audit your current deal-flow constraints and build your first automated pricing guardrail script this week. Let’s get your sales cycles moving faster with zero friction. Best, Minh Nguyen.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
     "id": "opp-3a2d7a73d6ef",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -890,39 +860,6 @@
     },
     "blueprintSummary": "1. Audit existing GitLab Delivery pipelines, API integrations, and webhook reliability. 2. Implement AI-driven workflow multipliers and automated QA/testing frameworks. 3. Finalize comprehensive system documentation and performance validation. Milestone 1: 50% upfront for audit & architecture sign-off. Milestone 2: 50% upon deployment & test verification. Quality Checklist: Zero regression faults, 100% webhook error handling, verified AI agent latency under 200ms.",
     "proposalOrPrompt": "Hi GitLab Team, I lead high-performance engineering delivery with a focus on robust API backends, automated QA testing, and practical AI workflow integration. I can help scale your delivery infrastructure securely and efficiently with zero fluff. You can review my live production delivery capabilities here: https://docforge-auto-revenue.vercel.app. Let's start with a quick technical audit of your current delivery bottlenecks so you can see my execution speed firsthand before committing. Ready when you are.",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-a765ef861381",
-    "track": "FREELANCE_GIG",
-    "tier": "GOLD",
-    "source": "RemoteOK (Netomi)",
-    "title": "[Hiring] SDE II Frontend (Contract) — Netomi",
-    "url": "https://remoteOK.com/remote-jobs/remote-sde-ii-frontend-contract-netomi-1139086",
-    "publishedAt": "2026-12-17T06:40:06+00:00",
-    "discoveredAt": "2026-12-18T06:51:54.052Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "TypeScript/JS",
-      "Python/Automation",
-      "API/Backend/Webhook",
-      "AI/LLM/Agent",
-      "Docs/QA/Testing"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 20,
-      "scopeClarity": 15,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 82
-    },
-    "blueprintSummary": "1. Audit existing frontend architecture and test build systems for performance bottlenecks. 2. Implement modular, responsive UI components using TypeScript/JS matching Netomi design specs. 3. Finalize integration tests and deployment pipelines.\n\nMilestones: 50% upfront to initiate architectural audit and core UI module setup; 50% upon delivery of fully tested, production-ready components.\n\nChecklist: Code review, automated test coverage, performance benchmarks, and cross-browser responsiveness validation.",
-    "proposalOrPrompt": "Hi Netomi Team,\n\nBuilding agentic AI interfaces for global brands like Delta and MetLife demands rigorous frontend performance, bulletproof build systems, and pixel-perfection. I specialize in scalable TypeScript/JS architectures, automated testing, and turning complex wireframes into high-performance UI components.\n\nTo prove capability upfront, I can run a quick diagnostic audit on your current UI module bottlenecks before any contract starts.\n\nExplore my production-ready work here: https://docforge-auto-revenue.vercel.app\n\nLet’s build reliable CX systems at scale.\n\nBest,\nMinh Nguyen",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
@@ -1783,6 +1720,36 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-5a525ae29446",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (Zscaler)",
+    "title": "[Hiring] Sales Engineering Director - Emerging Markets — Zscaler",
+    "url": "https://remoteOK.com/remote-jobs/remote-sales-engineering-director-emerging-markets-zscaler-1139589",
+    "publishedAt": "2026-12-30T05:22:13+00:00",
+    "discoveredAt": "2026-12-31T07:00:34.329Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 14,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 74
+    },
+    "blueprintSummary": "1. Audit sales engineering docs, QA test cases, and AI/LLM workflows for Zscaler's emerging markets. 2. Optimize and validate technical documentation and testing pipelines for high-accuracy output. 3. Finalize delivery and handover.\n\nMilestones: 50% upfront to initiate audit/sample, 50% upon final sign-off. \n\nChecklist: Zero-defect QA verification, strict adherence to technical accuracy, and full documentation testing pass.",
+    "proposalOrPrompt": "Hi Zscaler Team,\n\nI saw your opening for a Sales Engineering Director in Dubai and noticed your strong push toward an AI-native SASE enterprise. As a technical freelancer specializing in AI/LLM workflows, rigorous documentation, and QA testing, I can help optimize your technical sales enablement assets and pipeline testing for emerging markets.\n\nI don't do fluff—I deliver precise, high-impact results. Check out my live technical proof and systems architecture here: https://docforge-auto-revenue.vercel.app\n\nLet’s start with a quick, zero-risk technical audit of your current sales docs/QA workflows. If it adds immediate value, we can scope out the full engagement.\n\nBest,\nMinh",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-2732e2159966",
     "track": "FREELANCE_GIG",
     "tier": "SILVER",
@@ -1837,6 +1804,35 @@
     },
     "blueprintSummary": "1. Audit current CRM retention workflows and data flows. 2. Build automated Python scripts to segment user behavior and trigger personalized campaigns. 3. Deploy and validate campaign delivery pipelines. 50/50 milestone structure. Quality Checklist: Data integrity verified, execution speed tested, zero-downtime integration confirmed.",
     "proposalOrPrompt": "Hi Hard Rock Digital Team,\n\nScaling sportsbook CRM operations requires bulletproof data pipelines and zero-latency campaign triggers. As a Six Sigma technical freelancer, I specialize in building custom Python automation engines that eliminate manual CRM bottlenecks and optimize user retention at scale.\n\nI can audit your current segmentation data flow and deploy a lightweight automation prototype within 48 hours. No fluff, just clean execution.\n\nReview my live technical portfolio and automation samples here: https://docforge-auto-revenue.vercel.app\n\nLet’s optimize your player lifecycle management.\n\nBest,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
+    "id": "opp-e56d8996c832",
+    "track": "FREELANCE_GIG",
+    "tier": "SILVER",
+    "source": "RemoteOK (NVIDIA)",
+    "title": "[Hiring] Senior Software Engineer - Distributed Systems Engineer, EDA Infrastructure — NVIDIA",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-distributed-systems-engineer-eda-infrastructure-nvidia-1139576",
+    "publishedAt": "2026-12-29T16:00:04+00:00",
+    "discoveredAt": "2026-12-31T07:00:38.123Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 10,
+      "scopeClarity": 11,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 68
+    },
+    "blueprintSummary": "1. Audit existing EDA pipeline scripts and cluster bottlenecks. 2. Develop modular Python automation for fleet provisioning and lifecycle management. 3. Validate deployment under load and hand over clean documentation.\n\nMilestones: 50% upfront, 50% upon successful stress-test validation.\n\nChecklist: Code linting, execution latency benchmarks, error logging verification, zero manual steps.",
+    "proposalOrPrompt": "NVIDIA team, scaling massive GPU/CPU fleets for EDA workloads requires bulletproof automation and zero manual overhead. I specialize in high-reliability Python automation and distributed systems infrastructure. \n\nI can deliver an immediate audit of your current provisioning scripts to eliminate operational friction. No fluff—just clean, pragmatic engineering.\n\nReview my live automation workflows here: https://docforge-auto-revenue.vercel.app\n\nLet’s optimize your cluster infrastructure this week. Ready to start when you are.",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
