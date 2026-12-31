@@ -92,6 +92,36 @@
     "aiEngine": "sixsigma-live-verified"
   },
   {
+    "id": "opp-bcc5bbf44b16",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (Fundingo)",
+    "title": "[Hiring] Lead Salesforce Developer — Fundingo",
+    "url": "https://remoteOK.com/remote-jobs/remote-lead-salesforce-developer-fundingo-1139586",
+    "publishedAt": "2026-12-30T00:00:23+00:00",
+    "discoveredAt": "2026-12-31T00:48:48.804Z",
+    "estimatedRewardUsd": 13000,
+    "rewardLabel": "$13,000 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook"
+    ],
+    "ctq": {
+      "rewardClarity": 20,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 18,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 96
+    },
+    "blueprintSummary": "1. Architecture & API Audit: Review Fundingo data models, webhooks, and current integration bottlenecks. 2. Backend Optimization: Build robust Python/Salesforce API bridges and automate data workflows. 3. Code Review & QA: Enforce strict Git standards and validate endpoints under load. Milestone 1 (50%): Complete audit & integration blueprint. Milestone 2 (50%): Final deployment & testing. Quality checklist: API latency <200ms, zero webhook data loss, complete error logging.",
+    "proposalOrPrompt": "Hi Fundingo team, I read your requirement for a Lead Salesforce Developer. With deep expertise in Python, backend APIs, and webhook automations, I specialize in building reliable, scalable integrations for complex lending platforms.\n\nInstead of making abstract claims, I invite you to test my technical execution firsthand. You can review my live automation and API portfolio here: https://docforge-auto-revenue.vercel.app\n\nI can start immediately with a focused technical audit of your current Salesforce data pipelines to ensure zero downtime during custom client implementations. Let’s connect to map out your delivery milestones.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-1bd063f2af74",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
@@ -673,6 +703,38 @@
     "recommendedQuoteUsd": 25,
     "status": "QUALIFIED",
     "aiEngine": "deterministic-sixsigma"
+  },
+  {
+    "id": "opp-40c2d0abcff3",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (ÅURA)",
+    "title": "[Hiring] Senior Technical Support Lead (6 Month Fixed-Term) — ÅURA",
+    "url": "https://remoteOK.com/remote-jobs/remote-senior-technical-support-lead-6-month-fixed-term-oura-1139585",
+    "publishedAt": "2026-12-30T00:00:03+00:00",
+    "discoveredAt": "2026-12-31T00:48:53.561Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "API/Backend/Webhook",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 8,
+      "total": 82
+    },
+    "blueprintSummary": "1. Audit Oura's current webhook/API escalation pipelines and ticketing bottlenecks.\n2. Deploy Python automation and LLM-assisted diagnostic tools for support triage.\n3. Validate root-cause metrics and deliver documentation handover.\nMilestones: 50% upfront, 50% upon operational sign-off.\nQA: Zero-error webhook logging and sub-second agent routing verification.",
+    "proposalOrPrompt": "Hi Oura Team,\n\nAs a Six Sigma Technical Freelancer specializing in Python automation, API integrations, and backend troubleshooting, I can streamline your Member Experience technical escalation workflows. I will diagnose your current support bottlenecks and implement robust automation to measure and resolve hardware, firmware, and app issues faster.\n\nLet's verify my execution capability first: review my live portfolio at https://docforge-auto-revenue.vercel.app. I am ready to audit your diagnostic pipeline immediately.\n\nBest regards,\nMinh Nguyen",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
   },
   {
     "id": "opp-90ff6cae9c3f",
@@ -1775,64 +1837,6 @@
     },
     "blueprintSummary": "1. Audit current CRM retention workflows and data flows. 2. Build automated Python scripts to segment user behavior and trigger personalized campaigns. 3. Deploy and validate campaign delivery pipelines. 50/50 milestone structure. Quality Checklist: Data integrity verified, execution speed tested, zero-downtime integration confirmed.",
     "proposalOrPrompt": "Hi Hard Rock Digital Team,\n\nScaling sportsbook CRM operations requires bulletproof data pipelines and zero-latency campaign triggers. As a Six Sigma technical freelancer, I specialize in building custom Python automation engines that eliminate manual CRM bottlenecks and optimize user retention at scale.\n\nI can audit your current segmentation data flow and deploy a lightweight automation prototype within 48 hours. No fluff, just clean execution.\n\nReview my live technical portfolio and automation samples here: https://docforge-auto-revenue.vercel.app\n\nLet’s optimize your player lifecycle management.\n\nBest,\nMinh Nguyen",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-e56d8996c832",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (NVIDIA)",
-    "title": "[Hiring] Senior Software Engineer - Distributed Systems Engineer, EDA Infrastructure — NVIDIA",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-software-engineer-distributed-systems-engineer-eda-infrastructure-nvidia-1139576",
-    "publishedAt": "2026-12-29T16:00:04+00:00",
-    "discoveredAt": "2026-12-30T18:45:09.713Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Python/Automation"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 20,
-      "aiSolvability": 10,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 68
-    },
-    "blueprintSummary": "1. Audit existing EDA infrastructure and identify automation bottlenecks. 2. Develop modular Python provisioning scripts for compute fleets. 3. Deploy and test cluster lifecycle management.\n\nMilestones: 50% upfront, 50% upon deployment.\n\nChecklist: Code review, automated test pass, error logging verification.",
-    "proposalOrPrompt": "Hi NVIDIA Team,\n\nScaling GPU and CPU compute fleets for EDA workloads requires ruthless automation to eliminate operational drag. I specialize in building reliable, large-scale Python automation and infrastructure platforms that handle complex distributed systems without the bloat.\n\nI can deliver a targeted audit of your provisioning pipelines and an initial automation script to prove capability before full deployment. \n\nReview my live engineering portfolio here: https://docforge-auto-revenue.vercel.app\n\nLet’s cut the fluff and optimize your infrastructure.\n\nBest,\nMinh Nguyen",
-    "recommendedQuoteUsd": 150,
-    "status": "QUALIFIED",
-    "aiEngine": "gemini:gemini-3.5-flash-lite"
-  },
-  {
-    "id": "opp-7d83cbc4def0",
-    "track": "FREELANCE_GIG",
-    "tier": "SILVER",
-    "source": "RemoteOK (Ping Identity)",
-    "title": "[Hiring] Senior Marketing Orchestration Manager — Ping Identity",
-    "url": "https://remoteOK.com/remote-jobs/remote-senior-marketing-orchestration-manager-ping-identity-1139533",
-    "publishedAt": "2026-12-26T00:40:20+00:00",
-    "discoveredAt": "2026-12-28T18:45:03.207Z",
-    "estimatedRewardUsd": null,
-    "rewardLabel": "Est. $150 USD",
-    "matchedSkills": [
-      "Excel/CSV/Data"
-    ],
-    "ctq": {
-      "rewardClarity": 6,
-      "freshnessLowCompetition": 18,
-      "aiSolvability": 10,
-      "scopeClarity": 11,
-      "payerCredibility": 13,
-      "paymentFit": 8,
-      "total": 66
-    },
-    "blueprintSummary": "1. Audit existing marketing orchestration CSV/Excel data flows for bottlenecks. 2. Build clean, automated tracking frameworks. 3. Hand off tested pipelines.\n\nMilestones: 50% upfront, 50% upon successful data validation.\n\nChecklist: Data integrity checks, error-rate minimization, zero-downtime execution.",
-    "proposalOrPrompt": "Hi Ping Identity Team,\n\nYour Senior Marketing Orchestration role requires robust data handling and clean operational pipelines. As a Six Sigma technical freelancer, I specialize in eliminating data friction using advanced Excel, CSV, and automation workflows.\n\nI can audit your current orchestration data structures and provide a sample optimization report upfront—no fluff.\n\nCheck out my live portfolio here: https://docforge-auto-revenue.vercel.app\n\nLet’s ensure your marketing data flows securely and seamlessly. Ready to start when you are.\n\nBest,\nMinh",
     "recommendedQuoteUsd": 150,
     "status": "QUALIFIED",
     "aiEngine": "gemini:gemini-3.5-flash-lite"
