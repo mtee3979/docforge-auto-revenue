@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20270101-31",
+    "createdAt": "2027-01-01T01:59:49.283Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử đến gần, ôn chồng tài liệu dày cộp cực kỳ nản. Chia sẻ với mọi người 3 mẹo ghi nhớ nhanh mình đang áp dụng:\n1. Tóm tắt nhanh: Cô đọng slide thành các ý cốt lõi, bỏ qua phần lan man.\n2. Chủ động hồi tưởng (Active Recall): Tự đặt câu hỏi thay vì chỉ đọc lại.\n3. Lặp lại ngắt quãng (Spaced Repetition): Dùng thẻ ghi nhớ để ôn lại đúng thời điểm não sắp quên.\n\nThay vì mất hàng giờ tự gõ câu hỏi ôn tập hay làm thẻ Anki thủ công, mình thường paste thẳng nội dung bài giảng vào công cụ quiz-maker của DocForge AI để nó tự sinh đề trắc nghiệm và file Anki Cloze tương thích bản 2.1.54+ chỉ trong 30 giây. Tiết kiệm khối thời gian để ngủ đủ giấc trước hôm thi.\n\nBạn nào đang ôn thi thử xem tại đây nhé: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools",
+    "linkedinThreadsEn": "Final exams are stressful, and making study flashcards manually eats up half your prep time.\nInstead of wasting hours, try this: paste your messy lecture notes directly into a quiz generator, and instantly output multiple-choice practice tests and Anki Cloze cards in 30 seconds.\nCombine active recall with automated generation to study smarter, not harder.\nTry the tool here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Đứa nào đang ngập mặt vì tài liệu ôn thi cuối kỳ mà lười làm flashcard thì dừng lại xem ngay clip này!\n[3-23s Demo] (Quay màn hình) Thay vì ngồi gõ từng câu hỏi trắc nghiệm hay thẻ Anki mất cả tiếng, mình chỉ cần copy nguyên đống ghi chú bài giảng dài thòng lọng, dán vào phần quiz-maker của DocForge AI. Bấm một phát là máy tự động nhả ra bộ đề trắc nghiệm ôn tập và file Anki Cloze chuẩn bản 2.1.54+ luôn, chưa tới 30 giây.\n[23-30s CTA] Đỡ được bao nhiêu thời gian để cày bài, anh em thử ngay link dưới phần bình luận nha!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
     "packId": "SEED-20261231-31",
     "createdAt": "2026-12-31T13:56:23.817Z",
     "toolFocus": "quiz-maker",
@@ -317,16 +328,5 @@
     "linkedinThreadsEn": "Exported a legacy CRM list today and it was a mess: broken Vietnamese diacritics, 50+ emails typed as 'gmial.com', and every phone number missing its leading zero. Instead of spending an hour writing regex in Python or tedious Excel formulas, I put together a quick zero-dependency browser utility that cleans CSV encoding, patches common email typos, and restores phone number formats instantly. Try it free here (no login required): https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_csv-cleaner#tools",
     "tiktok30sScriptVi": "[0-3s Hook] Cứu nguy file CSV khách hàng lỗi font tiếng Việt, sai tên miền email 'gmial.com' và mất số 0 đầu SĐT chỉ trong 10 giây!\n[3-23s Demo] (Quay màn hình thao tác kéo thả file CSV lỗi vào trang web, click một nút và toàn bộ số 0 được khôi phục, font tiếng Việt hiện rõ nét, email typo tự động sửa thành gmail.com). Các bạn thấy không, không cần dùng hàm Excel phức tạp hay code Python gì luôn.\n[23-30s CTA] Tool này hoàn toàn miễn phí và không cần đăng nhập. Link mình để ngay dưới phần bình luận tại DocForge AI nhé!",
     "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_csv-cleaner#tools"
-  },
-  {
-    "packId": "SEED-20261217-09",
-    "createdAt": "2026-12-17T01:50:39.152Z",
-    "toolFocus": "cv-ats",
-    "theme": "Vì sao CV đẹp mắt của sinh viên/nhân sự vẫn bị hệ thống ATS loại ngay vòng gửi xe & cách tự chấm điểm miễn phí",
-    "engine": "gemini:gemini-3.5-flash-lite",
-    "fbGroupVi": "Hôm qua có bạn intern hỏi mình: \"Em đầu tư thiết kế CV mất cả tuần, Canva đẹp lồng lộn mà sao gửi 10 công ty tạch cả 10?\". Lỗi không phải do năng lực, mà do CV của bạn đang thua trận ngay trước mắt AI.\n\nDưới đây là 3 lý do hệ thống ATS (Applicant Tracking System) loại CV đẹp:\n1. Dùng bảng (table), hộp text hoặc cột dọc: Máy quét không đọc được theo thứ tự ziczac, làm xáo trộn thông tin kinh nghiệm.\n2. Chèn icon kỹ năng/thanh level (ví dụ: Photoshop 4/5 sao): ATS không hiểu đây là gì và thường bỏ qua toàn bộ phần đó.\n3. Sai từ khóa mô tả công việc: ATS tìm kiếm từ khóa chính xác từ Job Description, nếu bạn dùng từ đồng nghĩa quá văn hoa, máy sẽ tính là 0 điểm.\n\nTrước khi gửi CV tiếp theo, hãy thử tự chấm điểm và rà soát lại lỗi định dạng với công cụ check ATS miễn phí của bên mình tại https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_cv-ats#tools nhé. Chúc các bạn sớm pass vòng gửi xe!",
-    "linkedinThreadsEn": "Spent hours on a Canva masterpiece CV, only to get ghosted instantly? The culprit isn't your skills—it's the ATS (Applicant Tracking System) parser.\n\n3 reasons why pretty CVs fail:\n1. Multi-column layouts confuse the text parser.\n2. Skill graphs/icons (e.g., 4/5 stars) translate to blank spaces for AI.\n3. Missing exact-match keywords from the Job Description.\n\nTest your resume against real ATS filters before hitting apply using our free checker tool: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_cv-ats#tools",
-    "tiktok30sScriptVi": "[0-3s Hook] Dừng thiết kế CV Canva kiểu này lại nếu không muốn bị máy tính loại ngay từ vòng gửi xe!\n[3-23s Demo] (Quay màn hình thao tác) Nhiều bạn cứ thích chèn bảng, cột dọc hay icon kỹ năng hình thanh đo thế này. Trông thì đẹp mắt nhưng hệ thống ATS của doanh nghiệp hoàn toàn không đọc được. Thay vào đó, hãy dùng định dạng text đơn giản, một cột dọc sạch sẽ. Các bạn có thể truy cập DocForge AI, vào mục công cụ CV ATS để tải CV lên, hệ thống sẽ tự động quét, chỉ ra lỗi định dạng và chấm điểm chính xác 100% miễn phí cho bạn.\n[23-30s CTA] Link công cụ mình để ở bio hoặc phần mô tả bên dưới nhé, nhớ check lại CV trước khi nộp đơn nha!",
-    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_cv-ats#tools"
   }
 ]
