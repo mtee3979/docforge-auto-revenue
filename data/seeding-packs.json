@@ -1,5 +1,16 @@
 [
   {
+    "packId": "SEED-20270102-31",
+    "createdAt": "2027-01-02T01:52:26.708Z",
+    "toolFocus": "quiz-maker",
+    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
+    "engine": "gemini:gemini-3.5-flash-lite",
+    "fbGroupVi": "Mùa thi cử tới rồi, chia sẻ nhanh với ae 3 mẹo ôn thi cuối kỳ đỡ stress:\n1. Tóm tắt nhanh: Thay vì đọc lại cả sấp slide dày cộp, hãy gom ý chính thành các bullet point ngắn gọn.\n2. Chủ động gợi nhớ (Active Recall): Tự đặt câu hỏi và trả lời thay vì chỉ đọc thụ động.\n3. Lặp lại ngắt quãng (Spaced Repetition): Dùng flashcard để ôn lại kiến thức trước khi não kịp quên.\n\nTrước mình toàn ngồi cắt dán thủ công mất cả tiếng mới xong bộ flashcard Anki hay đề trắc nghiệm ôn tập. Giờ lười hơn nên dùng tool tự động hóa:\n👉 Dán đống ghi chú bài giảng lên https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools\n👉 Bấm một nút là nó tự tạo ra bộ đề trắc nghiệm và thẻ Anki Cloze tương thích bản 2.1.54+ luôn trong 30 giây.\n\nAnh em sinh viên hay ai đang cần học cày chứng chỉ cứ thử xem, tiết kiệm khối thời gian để ngủ đấy!",
+    "linkedinThreadsEn": "Final exams or certification prep is brutal. Instead of spending hours manually making flashcards and practice quizzes from long lecture notes, try this 3-step study workflow:\n1. Dump your messy notes into one place.\n2. Let AI parse core concepts into active-recall questions.\n3. Export directly into Anki Cloze decks for spaced repetition.\n\nI tested a quick tool that turns raw study notes into ready-to-import Anki cards and quizzes in under 30 seconds. Saved me hours of prep time.\n\nTry it here: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
+    "tiktok30sScriptVi": "[0-3s Hook] Ôn thi cuối kỳ mà slide thì dày cộp, thời gian thì eo hẹp? Đừng ngồi cắt dán flashcard thủ công nữa, xem ngay cách này.\n[3-23s Demo] Mở trang DocForge AI lên, dán toàn bộ ghi chú bài giảng hoặc tài liệu ôn thi vào đây. Bấm tạo trắc nghiệm và thẻ Anki Cloze. Chỉ chưa đầy 30 giây, hệ thống tự động bóc tách kiến thức trọng tâm thành bộ đề trắc nghiệm và file flashcard chuẩn Anki 2.1.54+ để anh em tải về học luôn, không mất công soạn thủ công từng câu.\n[23-30s CTA] Link tool mình để ở phần bio/mô tả nhé, chúc anh em mùa thi này điểm cao!",
+    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
+  },
+  {
     "packId": "SEED-20270101-31",
     "createdAt": "2027-01-01T13:53:26.167Z",
     "toolFocus": "quiz-maker",
@@ -317,16 +328,5 @@
     "linkedinThreadsEn": "Most people still lose 30–60 minutes every week fixing formatting manually (invoice-qr).\n\nI built a zero-signup browser toolkit that handles ATS resume keyword gaps, OWASP-safe UTF-8 CSV cleanup (including gmial.com typo auto-fixes), Anki 2.1.54+ Cloze flashcards, and VietQR invoices — updated daily.\n\nTry it free right in your browser: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_invoice-qr#tools",
     "tiktok30sScriptVi": "[0-3s Hook] Đừng ngồi sửa tay 30 phút nữa — thử cách tự động này trong 10 giây!\n[3-23s Demo] Quay màn hình dán dữ liệu thật vào tab invoice-qr trên DocForge AI -> chỉ rõ số lỗi được tự động sửa ngay lập tức -> bấm tải file sạch.\n[23-30s CTA] Dùng thử miễn phí trực tiếp trên trình duyệt tại docforge-auto-revenue.vercel.app (cập nhật tính năng mới mỗi ngày!).",
     "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_invoice-qr#tools"
-  },
-  {
-    "packId": "SEED-20261218-11",
-    "createdAt": "2026-12-18T01:50:13.456Z",
-    "toolFocus": "quiz-maker",
-    "theme": "Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây",
-    "engine": "template-fallback",
-    "fbGroupVi": "Mẹo nhỏ cho anh em hay dính lỗi \"Bí kíp ôn thi cuối kỳ: dán ghi chú bài giảng -> tự tạo đề trắc nghiệm & thẻ Anki Cloze 2.1.54+ trong 30 giây\":\n1) Chuẩn hóa định dạng ngay từ đầu (Unicode UTF-8 / bố cục rõ ràng) thay vì sửa tay từng dòng.\n2) Kiểm tra lại các lỗi hay bị bỏ sót (từ khóa thiếu, dòng trùng lặp, sai tên miền email gmial.com, mất số 0 đầu SĐT).\n3) Dùng thử bộ công cụ chạy thẳng trên trình duyệt (không cần cài phần mềm, không cần đăng ký) mình đang phát triển tại đây: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_fb_quiz-maker#tools\nAnh em dùng thử thấy chỗ nào cần nâng cấp cứ bấm nút Góp ý dưới công cụ, hệ thống tự cập nhật cải tiến mỗi ngày nhé!",
-    "linkedinThreadsEn": "Most people still lose 30–60 minutes every week fixing formatting manually (quiz-maker).\n\nI built a zero-signup browser toolkit that handles ATS resume keyword gaps, OWASP-safe UTF-8 CSV cleanup (including gmial.com typo auto-fixes), Anki 2.1.54+ Cloze flashcards, and VietQR invoices — updated daily.\n\nTry it free right in your browser: https://docforge-auto-revenue.vercel.app/?utm_source=seeding_en_quiz-maker#tools",
-    "tiktok30sScriptVi": "[0-3s Hook] Đừng ngồi sửa tay 30 phút nữa — thử cách tự động này trong 10 giây!\n[3-23s Demo] Quay màn hình dán dữ liệu thật vào tab quiz-maker trên DocForge AI -> chỉ rõ số lỗi được tự động sửa ngay lập tức -> bấm tải file sạch.\n[23-30s CTA] Dùng thử miễn phí trực tiếp trên trình duyệt tại docforge-auto-revenue.vercel.app (cập nhật tính năng mới mỗi ngày!).",
-    "ctaUrl": "https://docforge-auto-revenue.vercel.app/?utm_source=seeding_quiz-maker#tools"
   }
 ]
