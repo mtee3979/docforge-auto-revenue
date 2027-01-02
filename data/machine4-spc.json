@@ -1,5 +1,26 @@
 [
   {
+    "runId": "6S-MYE29GQX",
+    "timestamp": "2027-01-02T06:49:01.044Z",
+    "mode": "github-actions-6sigma",
+    "totalScanned": 32,
+    "bountiesScanned": 13,
+    "gigsScanned": 19,
+    "passedGold": 0,
+    "passedSilver": 0,
+    "rejectedCount": 32,
+    "firstPassYieldPct": 0,
+    "pipelineValueUsd": 0,
+    "defectPareto": {
+      "DEFECT_SCAM_OR_UNPAID": 1,
+      "DEFECT_BOT_SPAM_TRAP": 12,
+      "DEFECT_FULLTIME_NON_FREELANCE": 5,
+      "DEFECT_DUPLICATE": 10,
+      "DEFECT_UNMATCHED_STACK": 4
+    },
+    "auditGateStatus": "PASS"
+  },
+  {
     "runId": "6S-MYDPF8KA",
     "timestamp": "2027-01-02T00:49:35.168Z",
     "mode": "github-actions-6sigma",
@@ -1661,26 +1682,6 @@
       "DEFECT_FULLTIME_NON_FREELANCE": 7,
       "DEFECT_EXPIRED_STALE": 3,
       "DEFECT_UNMATCHED_STACK": 7
-    },
-    "auditGateStatus": "PASS"
-  },
-  {
-    "runId": "6S-MXLUQVDA",
-    "timestamp": "2026-12-13T13:01:51.067Z",
-    "mode": "local-6sigma",
-    "totalScanned": 37,
-    "bountiesScanned": 19,
-    "gigsScanned": 18,
-    "passedGold": 7,
-    "passedSilver": 1,
-    "rejectedCount": 20,
-    "firstPassYieldPct": 21.6,
-    "pipelineValueUsd": 1142,
-    "defectPareto": {
-      "DEFECT_UNMATCHED_STACK": 10,
-      "DEFECT_SCAM_OR_UNPAID": 2,
-      "DEFECT_FULLTIME_NON_FREELANCE": 5,
-      "DEFECT_EXPIRED_STALE": 3
     },
     "auditGateStatus": "PASS"
   }
