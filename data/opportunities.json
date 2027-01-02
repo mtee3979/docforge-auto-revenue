@@ -398,6 +398,37 @@
     "aiEngine": "deterministic-sixsigma"
   },
   {
+    "id": "opp-04fa94a88412",
+    "track": "FREELANCE_GIG",
+    "tier": "GOLD",
+    "source": "RemoteOK (VetsEZ)",
+    "title": "[Hiring] Applied AI Solution Architect (Remote Opportunity) — VetsEZ",
+    "url": "https://remoteOK.com/remote-jobs/remote-applied-ai-solution-architect-remote-opportunity-vetsez-1139624",
+    "publishedAt": "2026-12-31T20:45:02+00:00",
+    "discoveredAt": "2027-01-02T00:49:35.161Z",
+    "estimatedRewardUsd": null,
+    "rewardLabel": "Est. $150 USD",
+    "matchedSkills": [
+      "Python/Automation",
+      "AI/LLM/Agent",
+      "Docs/QA/Testing"
+    ],
+    "ctq": {
+      "rewardClarity": 6,
+      "freshnessLowCompetition": 20,
+      "aiSolvability": 20,
+      "scopeClarity": 15,
+      "payerCredibility": 13,
+      "paymentFit": 10,
+      "total": 84
+    },
+    "blueprintSummary": "1. Audit VetsEZ VA CCDSO portfolio requirements for RAG & agentic AI workflows.\n2. Rapidly prototype secure, cloud-native LLM solutions.\n3. Deploy production-ready evaluation frameworks.\n\nMilestones: 50% upfront, 50% upon delivery.\n\nQuality Checklist: Automated regression testing, strict federal security alignment, zero-hallucination validation, comprehensive documentation.",
+    "proposalOrPrompt": "Hello VetsEZ Team, I specialize in applied AI architecture, Python automation, and rigorous document QA for complex federal systems. I see you need robust LLM, RAG, and agentic solutions for the VA CCDSO portfolio. I can architect, prototype, and operationalize these pipelines securely and at scale. Let’s skip the fluff: review my live document processing engine here: https://docforge-auto-revenue.vercel.app. I am ready to conduct an initial architectural audit for your team. Let's connect.",
+    "recommendedQuoteUsd": 150,
+    "status": "QUALIFIED",
+    "aiEngine": "gemini:gemini-3.5-flash-lite"
+  },
+  {
     "id": "opp-f1c46688f43e",
     "track": "FREELANCE_GIG",
     "tier": "GOLD",
